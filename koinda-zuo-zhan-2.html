@@ -1,0 +1,1627 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>コイン大作戦</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fff6e8; --panel:#ffffff; --panel2:#fff1d6; --ink:#33241a; --sub:#8a6f5c;
+  --line:#f0ddc2; --accent:#ff7a1a; --accent2:#ffb020; --good:#18a957; --bad:#e5484d;
+  --blue:#2f7de1; --purple:#7c4dff; --pink:#ff4d8d; --gold:#f5a300;
+  --shadow:0 3px 0 rgba(120,72,20,.16),0 8px 18px rgba(120,72,20,.10);
+  --r:14px;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#171221;--panel:#241b36;--panel2:#2d2145;--ink:#fff4e6;--sub:#c9b8a8;--line:#3d2f5c;--shadow:0 3px 0 rgba(0,0,0,.35),0 8px 18px rgba(0,0,0,.3)}
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"M PLUS Rounded 1c",system-ui,sans-serif;font-size:14px;line-height:1.45;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button{font:inherit;color:inherit;background:var(--panel);border:2px solid var(--line);border-radius:12px;min-height:38px;padding:6px 10px;font-weight:800;cursor:pointer;touch-action:manipulation}
+button:active{transform:translateY(2px) scale(.98)}
+button:disabled{opacity:.45;cursor:not-allowed;transform:none}
+input,select,textarea{font:inherit;color:var(--ink);background:var(--panel);border:2px solid var(--line);border-radius:12px;min-height:38px;padding:6px 9px}
+.wrap{max-width:980px;margin:0 auto;padding:0 8px 90px}
+/* header */
+header{position:sticky;top:0;z-index:40;background:linear-gradient(90deg,#2b1a4d,#4a1e6e 55%,#7a1e5e);color:#fff;margin:0 -8px;padding:6px 10px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.logo{font-size:17px;font-weight:800;letter-spacing:.02em;white-space:nowrap}
+.logo .coin{display:inline-block;animation:spincoin 2.6s ease-in-out infinite}
+@keyframes spincoin{0%,100%{transform:rotateY(0)}50%{transform:rotateY(180deg) scale(1.15)}}
+.pill{background:rgba(255,255,255,.14);border:1.5px solid rgba(255,255,255,.28);border-radius:11px;padding:2px 8px;font-weight:800;font-size:13px;white-space:nowrap}
+.pill small{opacity:.75;font-weight:700;font-size:10px;display:block;line-height:1.1}
+.pill b{font-size:14px}
+.pill.goldp{color:#ffe08a}.pill.gemp{color:#9be7ff}
+.hspace{flex:1}
+.xpbar{width:74px;height:8px;background:rgba(255,255,255,.25);border-radius:6px;overflow:hidden}
+.xpbar i{display:block;height:100%;background:linear-gradient(90deg,#ffd23e,#ff7a1a);transition:width .4s}
+/* scene */
+.scene{position:relative;height:198px;border-radius:0 0 18px 18px;overflow:hidden;margin:0 -8px;border-bottom:4px solid #8a5a2b;transition:background 1s}
+.scene.day{background:linear-gradient(#6ec6ff 0%,#bdeaff 58%,#ffe9b8 59%,#f7c873 100%)}
+.scene.evening{background:linear-gradient(#5a3d99 0%,#ff8a5c 55%,#ffd29b 59%,#e8a45c 100%)}
+.scene.night{background:linear-gradient(#141433 0%,#2c2a5e 55%,#4a3a6e 59%,#6e4a3a 100%)}
+.scene.rain{background:linear-gradient(#5e7a99 0%,#9db8cc 58%,#d8c9a8 59%,#b89a6a 100%)}
+.sun{pointer-events:none;position:absolute;top:8px;right:16px;font-size:30px;animation:bob 3s ease-in-out infinite}
+.cloud{pointer-events:none;position:absolute;font-size:24px;opacity:.9;animation:drift linear infinite}
+@keyframes drift{from{transform:translateX(-60px)}to{transform:translateX(110vw)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.buildings{position:absolute;left:4px;right:4px;bottom:34px;display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
+.bld{position:relative;border:none;padding:3px 1px 2px;border-radius:10px 10px 4px 4px;min-height:52px;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.45);box-shadow:inset 0 -10px 0 rgba(0,0,0,.18),0 3px 6px rgba(0,0,0,.2);overflow:visible}
+.bld .bi{font-size:21px;line-height:1.05;display:block;filter:drop-shadow(0 2px 2px rgba(0,0,0,.3))}
+.bld .bn{font-size:9px;font-weight:800;display:block;white-space:nowrap;overflow:hidden}
+.bld .bl{font-size:9px;font-weight:800;background:rgba(0,0,0,.32);border-radius:6px;padding:0 4px}
+.bld.locked{filter:grayscale(.85) brightness(.72)}
+.bld.closed{filter:grayscale(.5) brightness(.8)}
+.bld.boom{animation:boombounce .55s ease-in-out infinite alternate;outline:3px solid #ffd23e}
+@keyframes boombounce{from{transform:translateY(0)}to{transform:translateY(-5px)}}
+.boombadge{position:absolute;top:-11px;right:-3px;background:#ff3860;color:#fff;font-size:9px;font-weight:800;border-radius:8px;padding:1px 5px;transform:rotate(8deg);box-shadow:0 2px 5px rgba(0,0,0,.3);z-index:2}
+.lane{position:absolute;left:0;right:0;bottom:0;height:34px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.22) 0 26px,transparent 26px 52px),linear-gradient(#9a6a42,#7d5330)}
+.walker{position:absolute;bottom:3px;font-size:21px;will-change:transform;filter:drop-shadow(0 2px 2px rgba(0,0,0,.35));pointer-events:none}
+.walker .tag{position:absolute;top:-13px;left:50%;transform:translateX(-50%);font-size:10px}
+.scene-pet{position:absolute;bottom:0;left:2px;font-size:26px;animation:bob 1.6s ease-in-out infinite;z-index:3;background:none;border:none;min-height:36px;padding:2px}
+.scene-mascot{position:absolute;bottom:2px;right:6px;pointer-events:none;font-size:26px;animation:bob 1.9s ease-in-out infinite;z-index:3}
+.golden{position:absolute;bottom:36px;font-size:30px;background:none;border:none;z-index:5;animation:goldpulse .5s ease-in-out infinite alternate;padding:4px;min-height:44px}
+@keyframes goldpulse{from{transform:scale(1) rotate(-6deg)}to{transform:scale(1.22) rotate(6deg)}}
+.weatherfx{position:absolute;inset:0;pointer-events:none;font-size:15px;overflow:hidden}
+.weatherfx span{position:absolute;top:-22px;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(190px) translateX(-24px)}}
+.scene-info{pointer-events:none;position:absolute;top:6px;left:8px;z-index:4;display:flex;gap:4px;flex-wrap:wrap;max-width:78%}
+.scene-info span{background:rgba(20,10,40,.55);color:#fff;border-radius:9px;padding:2px 8px;font-size:11.5px;font-weight:800}
+/* action bar */
+.actions{display:grid;grid-template-columns:1.5fr 1.2fr .8fr .8fr;gap:6px;margin:8px 0 6px}
+.big{border:none;color:#fff;font-size:16px;min-height:52px;border-radius:15px;box-shadow:0 4px 0 rgba(0,0,0,.28);line-height:1.15}
+.big small{display:block;font-size:10.5px;font-weight:700;opacity:.92}
+.big.open{background:linear-gradient(180deg,#ffb020,#ff7a1a)}
+.big.call{background:linear-gradient(180deg,#ff6fa5,#ff3860)}
+.big.sub{background:linear-gradient(180deg,#4a7de0,#2f5fc0);font-size:13px}
+.big.sleep{background:linear-gradient(180deg,#6a4dff,#4527a8);font-size:13px}
+.feverwrap{height:12px;background:var(--panel2);border:2px solid var(--line);border-radius:8px;overflow:hidden;position:relative;margin-bottom:6px}
+.feverwrap i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffd23e,#ff3860,#7c4dff);transition:width .18s}
+.feverwrap span{position:absolute;inset:0;text-align:center;font-size:9.5px;font-weight:800;line-height:12px;color:var(--ink)}
+/* tabs */
+.tabs{position:sticky;top:46px;z-index:39;display:grid;grid-template-columns:repeat(6,1fr);gap:4px;background:var(--bg);padding:5px 0}
+.tabs button{border-radius:12px;font-size:12px;padding:5px 1px;min-height:44px;line-height:1.15}
+.tabs button .ti{font-size:17px;display:block}
+.tabs button.on{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 3px 0 rgba(0,0,0,.22)}
+/* cards */
+.card{background:var(--panel);border:2px solid var(--line);border-radius:var(--r);padding:9px;margin:7px 0;box-shadow:var(--shadow)}
+.card h3{margin:0 0 6px;font-size:15px}
+.card h4{margin:8px 0 4px;font-size:13.5px}
+.muted{color:var(--sub);font-size:12px}
+.row{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.grow{flex:1;min-width:0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+@media(min-width:760px){.grid2{grid-template-columns:repeat(3,1fr)}.scene{height:178px}.buildings{grid-template-columns:repeat(12,1fr)}}
+.grid2m{display:grid;grid-template-columns:1fr;gap:7px}.grid4m{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
+@media(min-width:760px){.grid2m{grid-template-columns:1fr 1fr}.grid4m{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:640px){header{position:static}.tabs{top:0}.logo{font-size:14px}.pill{font-size:11.5px;padding:1px 6px}.pill b{font-size:12.5px}.xpbar{width:42px}.big{font-size:14px}.big small{font-size:9.5px}.scene-info span{font-size:10.5px}}
+.chip{border-radius:11px;font-size:12.5px;padding:5px 9px;min-height:38px}
+.chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn-main{background:linear-gradient(180deg,var(--accent2),var(--accent));border-color:var(--accent);color:#fff;box-shadow:0 3px 0 rgba(0,0,0,.22)}
+.btn-good{background:var(--good);border-color:var(--good);color:#fff}
+.btn-blue{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn-purple{background:var(--purple);border-color:var(--purple);color:#fff}
+.btn-pink{background:var(--pink);border-color:var(--pink);color:#fff}
+.btn-danger{background:var(--bad);border-color:var(--bad);color:#fff}
+.price{color:var(--gold);font-weight:800;white-space:nowrap}
+.up{color:var(--good);font-weight:800}.down{color:var(--bad);font-weight:800}
+.badge{display:inline-block;background:var(--panel2);border:1.5px solid var(--line);border-radius:8px;padding:0 6px;font-size:11px;font-weight:800}
+.badge.hot{background:#ffe0e8;border-color:#ffb3c8;color:#c21847}
+@media(prefers-color-scheme:dark){.badge.hot{background:#4d1f33;color:#ffb3c8}}
+.shopcard{text-align:left;width:100%;padding:8px}
+.shopcard .si{font-size:30px;line-height:1}
+.shopcard.sel{outline:3px solid var(--accent)}
+.shopcard.locked{opacity:.78}
+.stars{color:var(--gold);font-size:11px;letter-spacing:1px}
+.bar{height:8px;background:var(--panel2);border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent2),var(--accent))}
+.log{max-height:150px;overflow:auto;font-size:12.5px}
+.log div{padding:3px 0;border-bottom:1px dashed var(--line)}
+/* casino / games */
+.stage{background:radial-gradient(ellipse at 50% 0%,#5b2a86,#2b1a4d 70%);color:#fff;border-radius:16px;padding:12px;text-align:center;border:3px solid #ffd23e;box-shadow:0 6px 20px rgba(43,26,77,.4)}
+.stage .result{font-size:17px;font-weight:800;min-height:26px;color:#ffe08a}
+.reels{display:flex;gap:8px;justify-content:center;margin:8px 0}
+.reel{width:74px;height:84px;background:linear-gradient(#fff,#ffe9c4);border-radius:14px;font-size:46px;display:flex;align-items:center;justify-content:center;border:4px solid #ffb020;box-shadow:inset 0 -12px 0 rgba(0,0,0,.08)}
+.reel.spin{animation:reelshake .12s linear infinite}
+@keyframes reelshake{0%{transform:translateY(-3px)}50%{transform:translateY(3px)}100%{transform:translateY(-3px)}}
+.wheel{width:168px;height:168px;border-radius:50%;margin:8px auto;position:relative;border:8px solid #ffd23e;transition:transform 3.4s cubic-bezier(.12,.8,.16,1);background:conic-gradient(#e5484d 0 27.7deg,#222 27.7deg 55.4deg,#e5484d 55.4deg 83deg,#222 83deg 110.7deg,#e5484d 110.7deg 138.4deg,#222 138.4deg 166deg,#18a957 166deg 193.8deg,#e5484d 193.8deg 221.5deg,#222 221.5deg 249.2deg,#e5484d 249.2deg 276.9deg,#222 276.9deg 304.6deg,#e5484d 304.6deg 332.3deg,#222 332.3deg 360deg)}
+.wheel::after{content:"🎡";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:40px}
+.pointer{font-size:22px;line-height:1;color:#ffd23e}
+.pcard{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;width:52px;height:72px;background:#fff;color:#222;border-radius:10px;font-weight:800;font-size:19px;margin:3px;border:2px solid #ddd;box-shadow:0 3px 6px rgba(0,0,0,.3);animation:cardin .3s}
+.pcard.red{color:#e5484d}.pcard.back{background:repeating-linear-gradient(45deg,#7c4dff 0 8px,#5b2a86 8px 16px);color:#fff}
+@keyframes cardin{from{transform:rotateY(90deg) scale(.7)}to{transform:none}}
+.dice{font-size:64px;line-height:1.1;display:inline-block;margin:0 6px}
+.dice.rolling{animation:diceanim .15s linear infinite}
+@keyframes diceanim{0%{transform:rotate(-14deg) translateY(-5px)}50%{transform:rotate(12deg)}100%{transform:rotate(-14deg) translateY(-5px)}}
+.bigcoin{width:110px;height:110px;border-radius:50%;margin:10px auto;background:radial-gradient(circle at 35% 30%,#ffe98a,#ffb020 60%,#e07b00);border:6px solid #ffd23e;font-size:52px;display:flex;align-items:center;justify-content:center;color:#7a4a00;font-weight:800;box-shadow:0 8px 20px rgba(0,0,0,.35)}
+.bigcoin.flipping{animation:coinflip .18s linear infinite}
+@keyframes coinflip{0%{transform:rotateX(0) translateY(0)}50%{transform:rotateX(90deg) translateY(-16px)}100%{transform:rotateX(180deg) translateY(0)}}
+.race-track{text-align:left;margin:8px 0}
+.racer{position:relative;height:36px;background:rgba(255,255,255,.1);border-radius:10px;margin:5px 0;overflow:hidden}
+.racer .lane-name{position:absolute;left:7px;top:7px;font-size:12px;font-weight:800;opacity:.9;z-index:1}
+.racer .runner{position:absolute;left:0;top:2px;font-size:27px;transition:left .18s linear}
+.racer .goal{position:absolute;right:4px;top:5px}
+.pachinko{position:relative;height:210px;background:rgba(255,255,255,.08);border-radius:14px;overflow:hidden;margin:8px 0}
+.peg{position:absolute;width:7px;height:7px;border-radius:50%;background:#ffd23e;opacity:.75}
+.pball{position:absolute;width:20px;height:20px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#ffb3c8 60%,#ff3860);transition:left .22s,top .22s;z-index:2;box-shadow:0 2px 6px rgba(0,0,0,.4)}
+.pslots{position:absolute;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(5,1fr);height:34px}
+.pslots div{border-top:2px solid #ffd23e;border-right:1px dashed rgba(255,255,255,.4);font-weight:800;font-size:12.5px;padding-top:6px}
+.scratch{display:flex;gap:8px;justify-content:center;margin:10px 0}
+.scratch div{width:72px;height:72px;border-radius:14px;background:linear-gradient(135deg,#c0c8d8,#8a97ad);font-size:34px;display:flex;align-items:center;justify-content:center;font-weight:800;color:#334}
+.scratch div.open{background:#fff7e0;border:3px solid #ffb020}
+/* mini games */
+.timingbar{position:relative;height:36px;background:linear-gradient(90deg,#e5484d,#ffb020 35%,#18a957 46%,#18a957 54%,#ffb020 65%,#e5484d);border-radius:12px;margin:14px 0;overflow:hidden}
+.timingbar .marker{position:absolute;top:0;bottom:0;width:6px;background:#fff;box-shadow:0 0 0 2px #222;left:0}
+.padgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:260px;margin:10px auto}
+.pad{height:78px;font-size:34px;border-radius:16px;border:none;color:#fff;opacity:.82}
+.pad.lit{opacity:1;transform:scale(1.06);box-shadow:0 0 26px currentColor}
+.molegrid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;max-width:300px;margin:10px auto}
+.mole{height:72px;font-size:36px;border-radius:16px;background:linear-gradient(#8a5a2b,#6e4520);border:none}
+.reactbox{height:170px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:800;color:#fff;cursor:pointer;margin:10px 0;border:none;width:100%}
+.fishpond{font-size:64px;padding:16px 0}
+.clawtrack{position:relative;height:120px;background:rgba(255,255,255,.1);border-radius:14px;margin:10px 0;overflow:hidden}
+.claw{position:absolute;top:0;font-size:40px;transform:translateX(-50%)}
+.clawprize{position:absolute;bottom:6px;font-size:34px;transform:translateX(-50%)}
+/* collection / lists */
+.collgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+@media(min-width:760px){.collgrid{grid-template-columns:repeat(6,1fr)}}
+.coll{text-align:center;padding:7px 2px;border-radius:13px}
+.coll .ci{font-size:30px;display:block}
+.coll.locked{opacity:.4;filter:grayscale(1)}
+.coll.equipped{outline:3px solid var(--gold)}
+.rar{font-size:10px;font-weight:800;border-radius:6px;padding:0 5px;color:#fff}
+.r-N{background:#8a97ad}.r-R{background:var(--blue)}.r-SR{background:var(--purple)}.r-SSR{background:linear-gradient(90deg,#ff7a1a,#ff3860)}
+.mission{display:flex;gap:7px;align-items:center;padding:7px 0;border-bottom:1px dashed var(--line)}
+.mission:last-child{border-bottom:none}
+.featgrid{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;font-size:12px}
+@media(min-width:760px){.featgrid{grid-template-columns:repeat(3,1fr)}}
+.featgrid div{background:var(--panel2);border-radius:8px;padding:4px 7px}
+.spark{width:100%;height:44px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td,th{padding:5px 4px;border-bottom:1px dashed var(--line);text-align:left}
+.me-row{background:var(--panel2);font-weight:800}
+/* fx */
+#toasts{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:90;display:flex;flex-direction:column;gap:6px;align-items:center;width:min(94vw,460px);pointer-events:none}
+.toast{background:#2b1a4d;color:#fff;border:2px solid #ffd23e;border-radius:14px;padding:9px 14px;font-weight:800;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.35);animation:toastin .3s}
+@keyframes toastin{from{transform:translateY(18px) scale(.9);opacity:0}}
+.floatnum{position:fixed;z-index:80;font-weight:800;color:var(--gold);text-shadow:0 2px 0 #fff,0 3px 8px rgba(0,0,0,.25);pointer-events:none;animation:floatup 1.15s ease-out forwards;font-size:18px}
+@keyframes floatup{to{transform:translateY(-74px) scale(1.25);opacity:0}}
+.flycoin{position:fixed;z-index:79;font-size:20px;pointer-events:none;transition:all .75s cubic-bezier(.3,.7,.4,1)}
+.confetti{position:fixed;top:-14px;z-index:85;width:9px;height:14px;pointer-events:none;animation:confall linear forwards}
+@keyframes confall{to{transform:translateY(108vh) rotate(720deg)}}
+.modal-bg{position:fixed;inset:0;background:rgba(20,10,40,.6);z-index:95;display:flex;align-items:center;justify-content:center;padding:16px}
+.modal{background:var(--panel);color:var(--ink);border-radius:18px;padding:16px;max-width:440px;width:100%;max-height:86vh;overflow:auto;border:3px solid var(--accent2)}
+.modal h3{margin-top:0}
+textarea.code{width:100%;min-height:74px;font-size:11px;word-break:break-all}
+.kbd{background:var(--panel2);border:1.5px solid var(--line);border-bottom-width:3px;border-radius:6px;padding:0 6px;font-weight:800;font-size:12px}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}}
+/* スマホ用コンパクト表示（PC表示はそのまま） */
+@media(max-width:640px){
+  body{font-size:12.5px;line-height:1.35}
+  .wrap{padding:0 6px 64px}
+  button{border-width:1.5px;border-radius:10px;min-height:34px;padding:4px 7px}
+  input,select,textarea{border-width:1.5px;border-radius:10px;min-height:36px;padding:4px 7px;font-size:16px}
+  /* ヘッダー：ロゴを隠してステータスを1行ずつのピルに */
+  header{margin:0 -6px;padding:5px 7px;gap:4px}
+  .logo{display:none}
+  .hspace{display:none}
+  .pill{border-radius:9px;padding:3px 7px;font-size:11px;line-height:1.25}
+  .pill small{display:inline;font-size:9px;margin-right:3px}
+  .pill b{font-size:12px}
+  .xpbar{display:inline-block;vertical-align:middle;width:34px;height:6px;margin-left:3px}
+  /* 商店街シーンを低く */
+  .scene{height:140px;margin:0 -6px;border-radius:0 0 12px 12px;border-bottom-width:3px}
+  .sun{top:3px;right:8px;font-size:20px}
+  .cloud{font-size:16px}
+  .buildings{left:3px;right:3px;bottom:24px;gap:3px}
+  .bld{height:41px;min-height:41px;padding:2px 1px 1px;border-radius:8px 8px 3px 3px;box-shadow:inset 0 -6px 0 rgba(0,0,0,.18),0 2px 4px rgba(0,0,0,.2)}
+  .bld .bi{font-size:15px;line-height:1}
+  .bld .bn{font-size:8px;line-height:1.15}
+  .bld .bl{font-size:8px;border-radius:5px;padding:0 3px;line-height:1.2}
+  .boombadge{top:-8px;right:-2px;font-size:8px;border-radius:6px;padding:0 4px}
+  .lane{height:24px}
+  .walker{bottom:1px;font-size:16px}
+  .walker .tag{top:-10px;font-size:8px}
+  .scene-pet{font-size:19px;min-height:30px;padding:1px}
+  .scene-mascot{font-size:19px;right:4px}
+  .golden{bottom:24px;font-size:22px;min-height:36px;padding:2px}
+  .weatherfx{font-size:11px}
+  .scene-info{top:3px;left:5px;gap:3px;max-width:86%}
+  .scene-info span{border-radius:7px;padding:0 6px;font-size:9px;line-height:1.5}
+  /* メイン操作ボタン＆タブ */
+  .actions{grid-template-columns:1.45fr 1.15fr .75fr .75fr;gap:4px;margin:6px 0 4px}
+  .big{min-height:44px;padding:4px 2px;font-size:13.5px;border-radius:12px;box-shadow:0 3px 0 rgba(0,0,0,.28);line-height:1.1}
+  .big small{font-size:8.5px}
+  .big.sub,.big.sleep{font-size:12px}
+  .feverwrap{height:10px;border-width:1.5px;border-radius:6px;margin-bottom:4px}
+  .feverwrap span{font-size:8.5px;line-height:10px}
+  .tabs{gap:3px;padding:4px 0}
+  .tabs button{border-radius:10px;font-size:10.5px;padding:3px 0;min-height:38px;line-height:1.1}
+  .tabs button .ti{font-size:14px}
+  /* カード・汎用部品 */
+  .card{border-width:1.5px;border-radius:12px;padding:7px;margin:5px 0}
+  .card h3{margin:0 0 4px;font-size:13.5px}
+  .card h4{margin:6px 0 3px;font-size:12.5px}
+  .muted{font-size:11px}
+  .row{gap:4px}
+  .grid2,.grid3,.grid4,.grid2m,.grid4m{gap:5px}
+  .grid4>div{padding:5px 2px!important;border-radius:9px!important}
+  .chip{border-radius:10px;font-size:11.5px;padding:4px 7px;min-height:34px}
+  .badge{border-radius:6px;padding:0 5px;font-size:10px}
+  .shopcard{padding:6px}
+  .shopcard .si{font-size:22px}
+  .stars{font-size:10px}
+  .bar{height:6px}
+  .log{max-height:110px;font-size:11.5px}
+  .log div{padding:2px 0}
+  .mission{gap:5px;padding:5px 0}
+  .collgrid{gap:5px}
+  .coll{padding:5px 1px;border-radius:11px}
+  .coll .ci{font-size:24px}
+  .featgrid{gap:3px 6px;font-size:11px}
+  .featgrid div{border-radius:6px;padding:3px 5px}
+  .spark{height:34px}
+  table{font-size:12px}
+  td,th{padding:4px 3px}
+  /* カジノ・ミニゲームの舞台 */
+  .stage{border-width:2px;border-radius:13px;padding:9px}
+  .stage .result{font-size:14.5px;min-height:22px}
+  .stage p{margin:6px 0 2px}
+  .reels{gap:6px;margin:6px 0}
+  .reel{width:58px;height:66px;border-width:3px;border-radius:11px;font-size:36px}
+  .wheel{width:132px;height:132px;border-width:6px;margin:6px auto}
+  .wheel::after{font-size:32px}
+  .pointer{font-size:18px}
+  .pcard{width:44px;height:60px;border-radius:8px;font-size:16px;margin:2px}
+  .dice{font-size:48px;margin:0 4px}
+  .bigcoin{width:86px;height:86px;border-width:5px;margin:7px auto;font-size:40px}
+  .race-track{margin:6px 0}
+  .racer{height:30px;border-radius:8px;margin:4px 0}
+  .racer .lane-name{left:6px;top:6px;font-size:11px}
+  .racer .runner{font-size:22px}
+  .pachinko{height:168px;border-radius:11px;margin:6px 0}
+  .pball{width:16px;height:16px}
+  .pslots{height:28px}
+  .pslots div{font-size:11px;padding-top:4px}
+  .scratch{gap:6px;margin:7px 0}
+  .scratch div{width:58px;height:58px;border-radius:11px;font-size:27px}
+  .timingbar{height:30px;border-radius:10px;margin:10px 0}
+  .padgrid{gap:6px;max-width:220px;margin:7px auto}
+  .pad{height:62px;font-size:28px;border-radius:13px}
+  .molegrid{gap:5px;max-width:250px;margin:7px auto}
+  .mole{height:58px;font-size:29px;border-radius:13px}
+  .reactbox{height:132px;border-radius:13px;font-size:17px;margin:7px 0}
+  .fishpond{font-size:50px;padding:10px 0}
+  .clawtrack{height:96px;border-radius:11px;margin:7px 0}
+  .claw{font-size:32px}
+  .clawprize{font-size:27px}
+  /* トースト・モーダル・演出 */
+  #toasts{bottom:calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));gap:4px;width:min(94vw,400px)}
+  .toast{border-radius:12px;padding:7px 10px;font-size:12.5px}
+  .floatnum{font-size:15px}
+  .flycoin{font-size:16px}
+  .modal-bg{padding:10px}
+  .modal{border-radius:15px;padding:12px;max-height:88vh}
+  textarea.code{min-height:60px;font-size:16px}
+  /* JSがインラインで付けている大きな文字・図形もスマホでは縮める */
+  [style*="font-size:76px"]{font-size:52px!important}
+  [style*="font-size:56px"],[style*="font-size:54px"]{font-size:38px!important}
+  [style*="font-size:44px"]{font-size:30px!important}
+  [style*="font-size:22px"]{font-size:17px!important}
+  [style*="font-size:19px"]{font-size:15px!important}
+  [style*="font-size:17px"]{font-size:14px!important}
+  [style*="font-size:16px"]{font-size:13.5px!important}
+  [style*="width:72px"]{width:56px!important;height:78px!important;font-size:24px!important}
+  [style*="height:74px"]{height:52px!important}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header id="header"></header>
+  <div class="scene day" id="scene"></div>
+  <div class="actions">
+    <button class="big open" data-act="open-shop">🏪 営業する！<small id="open-sub">お客さん殺到</small></button>
+    <button class="big call" data-act="call">📣 呼び込み<small id="call-sub">連打でフィーバー</small></button>
+    <button class="big sub" data-act="chest" id="chest-btn">🎁 宝箱<small id="chest-sub">開ける！</small></button>
+    <button class="big sleep" data-act="sleep">🌙 翌日へ<small>体力回復</small></button>
+  </div>
+  <div class="feverwrap"><i id="fever-fill"></i><span id="fever-label">コンボ 0 / 30 でフィーバー！</span></div>
+  <nav class="tabs" id="tabs"></nav>
+  <main id="panel"></main>
+  <p class="muted" style="text-align:center;margin-top:14px">コインも宝石も全部ゲームの中のお金だよ。現実のお金は一切かからないよ🪙</p>
+</div>
+<div id="toasts"></div>
+<div id="modal-root"></div>
+<script>
+"use strict";
+/* ============ データ ============ */
+var SHOPS=[
+ {id:"burger",icon:"🍔",name:"ハンバーグ屋台",cost:0,base:130,color:"#e05252",cat:"food",skill:"焼きたてラッシュ",skillDesc:"今すぐ売上×5をゲット"},
+ {id:"omelette",icon:"🍳",name:"オムライスカフェ",cost:700,base:230,color:"#f2994a",cat:"food",skill:"ふわとろ祭り",skillDesc:"人気度+8＆売上×3"},
+ {id:"ramen",icon:"🍜",name:"ラーメン屋",cost:1800,base:420,color:"#d64545",cat:"food",skill:"行列発生！",skillDesc:"売上×4"},
+ {id:"sweets",icon:"🍰",name:"スイーツ店",cost:4000,base:760,color:"#ff6fa5",cat:"food",skill:"映えスイーツ",skillDesc:"人気度+12＆売上×2"},
+ {id:"game",icon:"🎮",name:"ゲームショップ",cost:9000,base:1400,color:"#4a7de0",cat:"fun",skill:"新作発売日",skillDesc:"売上×4＆宝石+2"},
+ {id:"takoyaki",icon:"🐙",name:"たこ焼き本舗",cost:20000,base:2600,color:"#c96a2c",cat:"food",skill:"ソースの香り",skillDesc:"売上×5"},
+ {id:"sushi",icon:"🍣",name:"お寿司屋",cost:45000,base:5200,color:"#2a9d8f",cat:"food",skill:"大間のマグロ",skillDesc:"売上×5＆人気度+10"},
+ {id:"pizza",icon:"🍕",name:"ピザ屋",cost:100000,base:10500,color:"#e07b39",cat:"food",skill:"窯焼きパーティー",skillDesc:"売上×6"},
+ {id:"karaoke",icon:"🎤",name:"カラオケ",cost:220000,base:21000,color:"#7c4dff",cat:"fun",skill:"満室御礼",skillDesc:"売上×6＆体力+3"},
+ {id:"crepe",icon:"🧁",name:"クレープ塔",cost:500000,base:43000,color:"#ff4d8d",cat:"food",skill:"クレープタワー",skillDesc:"売上×7"},
+ {id:"onsen",icon:"♨️",name:"温泉旅館",cost:1200000,base:95000,color:"#3a86a8",cat:"fun",skill:"貸切露天風呂",skillDesc:"売上×7＆体力全回復"},
+ {id:"space",icon:"🚀",name:"宇宙カフェ",cost:3000000,base:220000,color:"#3d348b",cat:"fun",skill:"宇宙ツアー出発",skillDesc:"売上×10＆宝石+10"}
+];
+var PRICE_MODES=[{n:"安い",m:.7,cust:1.5},{n:"普通",m:1,cust:1},{n:"高い",m:1.65,cust:.72},{n:"プレミアム",m:2.7,cust:.45}];
+var STAFF=[{id:"part",icon:"🧑‍🍳",name:"バイト",costM:.5,boost:.3,auto:.012},{id:"mgr",icon:"👔",name:"店長",costM:1.6,boost:.65,auto:.03},{id:"robot",icon:"🤖",name:"ロボット店員",costM:4.5,boost:1.3,auto:.075}];
+var WEATHERS=[
+ {id:"sunny",icon:"☀️",name:"晴れ",food:1.1,fun:1.1,desc:"お出かけ日和！全店+10%"},
+ {id:"cloudy",icon:"☁️",name:"くもり",food:1,fun:1,desc:"ふつうの日"},
+ {id:"rain",icon:"🌧️",name:"雨",food:.85,fun:1.25,desc:"飲食-15%／遊び系+25%"},
+ {id:"snow",icon:"❄️",name:"雪",food:1.2,fun:.85,desc:"温かい食べ物+20%"},
+ {id:"wind",icon:"🍃",name:"強風",food:.92,fun:.92,desc:"客足が少し減る…"},
+ {id:"rainbow",icon:"🌈",name:"虹！",food:1.35,fun:1.35,desc:"全店+35%のラッキーデー！"}
+];
+var SEASONS=[{icon:"🌸",name:"春",desc:"お花見客で飲食+10%",food:1.1,fun:1},{icon:"🌻",name:"夏",desc:"夏休みで遊び系+15%",food:1,fun:1.15},{icon:"🍁",name:"秋",desc:"食欲の秋！飲食+15%",food:1.15,fun:1},{icon:"⛄",name:"冬",desc:"イベントシーズン全店+10%",food:1.1,fun:1.1}];
+var FORTUNES=[{n:"大吉",luck:30},{n:"中吉",luck:18},{n:"小吉",luck:10},{n:"吉",luck:6},{n:"末吉",luck:3}];
+var LUCKY_COLORS=[{n:"オレンジ",theme:"orange"},{n:"ピンク",theme:"pink"},{n:"ブルー",theme:"blue"},{n:"パープル",theme:"purple"},{n:"グリーン",theme:"green"},{n:"ゴールド",theme:"gold"}];
+var THEMES={orange:{n:"オレンジ",a:"#ff7a1a",a2:"#ffb020"},pink:{n:"ピンク",a:"#ff4d8d",a2:"#ff8fb8"},blue:{n:"ブルー",a:"#2f7de1",a2:"#5cc8ff"},purple:{n:"パープル",a:"#7c4dff",a2:"#b388ff"},green:{n:"グリーン",a:"#18a957",a2:"#5fd68a"},gold:{n:"ゴールド",a:"#d99400",a2:"#ffd23e"}};
+var ITEMS=[
+ {id:"drink",icon:"🥤",name:"エナジードリンク",price:300,desc:"体力+5"},
+ {id:"charm",icon:"🍀",name:"幸運のお守り",price:800,desc:"今日の運+25（カジノ＆クリティカルUP）"},
+ {id:"adticket",icon:"📣",name:"宣伝チケット",price:1200,desc:"人気度+15"},
+ {id:"fever",icon:"🔥",name:"フィーバーチケット",price:2000,desc:"今すぐフィーバー20秒"},
+ {id:"coupon",icon:"🎟️",name:"割引クーポン",price:1500,desc:"次の強化・開店が半額"},
+ {id:"timeskip",icon:"⏩",name:"タイムスキップ",price:2500,desc:"自動売上30分ぶん即ゲット"},
+ {id:"shield",icon:"🛡️",name:"守りのお守り",price:1000,desc:"悪いイベントを1回防ぐ（自動）"},
+ {id:"gembox",icon:"💎",name:"宝石の小箱",price:5000,desc:"宝石+8"}
+];
+var RESEARCH=[
+ {id:"r1",icon:"📱",name:"SNS宣伝",cost:3000,desc:"全売上+15%",m:.15},
+ {id:"r2",icon:"🚲",name:"デリバリー開始",cost:8000,desc:"全売上+15%",m:.15},
+ {id:"r3",icon:"💳",name:"キャッシュレス対応",cost:20000,desc:"全売上+20%",m:.2},
+ {id:"r4",icon:"🎪",name:"商店街まつり",cost:50000,desc:"全売上+25%",m:.25},
+ {id:"r5",icon:"📺",name:"テレビ取材",cost:120000,desc:"全売上+30%",m:.3},
+ {id:"r6",icon:"🏬",name:"アーケード屋根",cost:300000,desc:"全売上+35%",m:.35},
+ {id:"r7",icon:"🚌",name:"観光バス誘致",cost:700000,desc:"全売上+40%",m:.4},
+ {id:"r8",icon:"🌏",name:"海外進出",cost:1500000,desc:"全売上+50%",m:.5},
+ {id:"r9",icon:"🤖",name:"AI接客",cost:3500000,desc:"全売上+60%",m:.6},
+ {id:"r10",icon:"🏙️",name:"駅前再開発",cost:8000000,desc:"全売上+80%",m:.8},
+ {id:"r11",icon:"🛰️",name:"宇宙広告",cost:20000000,desc:"全売上+100%",m:1},
+ {id:"r12",icon:"👑",name:"伝説の商店街",cost:50000000,desc:"全売上+150%",m:1.5}
+];
+var ASSETS=[
+ {id:"vending",icon:"🥫",name:"自販機",cost:2500,per:3},
+ {id:"gacha_m",icon:"🎰",name:"ガチャマシン",cost:9000,per:11},
+ {id:"parking",icon:"🅿️",name:"駐車場",cost:30000,per:36},
+ {id:"apartment",icon:"🏠",name:"アパート",cost:120000,per:150},
+ {id:"building",icon:"🏢",name:"オフィスビル",cost:500000,per:640},
+ {id:"mall",icon:"🛍️",name:"ショッピングモール",cost:2000000,per:2700},
+ {id:"tower",icon:"🗼",name:"タワー",cost:8000000,per:11500},
+ {id:"island",icon:"🏝️",name:"南の島リゾート",cost:30000000,per:46000}
+];
+var STOCKS=[
+ {id:"hbg",icon:"🍔",name:"ハンバーグHD",start:120,vol:.05,div:.004},
+ {id:"ramen_s",icon:"🍜",name:"ラーメン銀行",start:340,vol:.04,div:.006},
+ {id:"game_s",icon:"🎮",name:"ゲームワークス",start:780,vol:.09,div:.002},
+ {id:"sushi_s",icon:"🍣",name:"寿司フィナンシャル",start:1500,vol:.06,div:.005},
+ {id:"space_s",icon:"🚀",name:"宇宙ツーリズム",start:4200,vol:.13,div:0},
+ {id:"coin_s",icon:"🪙",name:"コインコイン",start:60,vol:.18,div:0}
+];
+var PETS=[{id:"cat",icon:"🐱",name:"ねこ"},{id:"dog",icon:"🐶",name:"いぬ"},{id:"rabbit",icon:"🐰",name:"うさぎ"},{id:"panda",icon:"🐼",name:"パンダ"}];
+var COLLECTION=[
+ ["🐣","ひよこ","N",.01],["🐸","かえる","N",.01],["🦊","きつね","N",.015],["🐷","ぶた","N",.015],
+ ["🦉","ふくろう","R",.03],["🐢","かめ","R",.03],["🦄","ユニコーン","SR",.07],["🐙","たこ","N",.015],
+ ["🦀","かに","R",.035],["🐳","くじら","R",.04],["🦁","ライオン","SR",.08],["🐯","とら","SR",.08],
+ ["🦋","ちょうちょ","N",.02],["🐝","みつばち","R",.03],["🦩","フラミンゴ","R",.04],["🐧","ペンギン","SR",.07],
+ ["🦖","きょうりゅう","SSR",.15],["🐲","ドラゴン","SSR",.18],["👑","コイン王","SSR",.2],["🌟","流れ星","SR",.09],
+ ["🍀","四つ葉","R",.05],["🎈","風船","N",.02],["🪙","黄金コイン","SSR",.16],["🏆","トロフィー","SR",.1]
+].map(function(c,i){return{id:"c"+i,icon:c[0],name:c[1],rar:c[2],boost:c[3]}});
+var RIVALS=[{n:"商店街のライバル・ケン",icon:"🧢",base:3000,grow:900},{n:"セレブマダム",icon:"👒",base:9000,grow:2400},{n:"謎の投資家",icon:"🕶️",base:26000,grow:6500},{n:"カジノ王",icon:"🎩",base:80000,grow:18000},{n:"宇宙商人",icon:"👽",base:260000,grow:55000},{n:"伝説の店主",icon:"🧙",base:900000,grow:170000}];
+var EVENTS=[
+ {t:"📺 テレビで紹介された！人気度+10",good:1,fn:function(){S.fame+=10}},
+ {t:"🎉 商店街まつり開催！売上ボーナス",good:1,fn:function(){gain(Math.round(totalIncome()*1.5),"まつりボーナス")}},
+ {t:"🌟 有名人が来店！人気度+15",good:1,fn:function(){S.fame+=15}},
+ {t:"💎 道で宝石を拾った！宝石+3",good:1,fn:function(){S.gems+=3}},
+ {t:"🧧 常連さんから差し入れ（コイン）",good:1,fn:function(){gain(Math.round(totalIncome()*.8)+100,"差し入れ")}},
+ {t:"🍀 ラッキー！宝箱がすぐ開くようになった",good:1,fn:function(){S.chestAt=0}},
+ {t:"⚡ 体力がみなぎる！体力+4",good:1,fn:function(){S.energy=Math.min(maxEnergy(),S.energy+4)}},
+ {t:"🎁 福袋が届いた！アイテム入手",good:1,fn:function(){var it=pick(ITEMS);S.items[it.id]=(S.items[it.id]||0)+1;toast("🎁 "+it.icon+it.name+"を入手！")}},
+ {t:"🌧️ 急な雨で客足ダウン…売上-20%ぶん出費",good:0,fn:function(){lose(Math.round(totalIncome()*.2))}},
+ {t:"🔧 設備が壊れた…修理費がかかった",good:0,fn:function(){lose(Math.round(totalIncome()*.35)+50)}},
+ {t:"😴 スタッフが寝坊！人気度-3",good:0,fn:function(){S.fame=Math.max(0,S.fame-3)}},
+ {t:"🦟 虫が大量発生！駆除費…",good:0,fn:function(){lose(Math.round(totalIncome()*.15)+30)}},
+ {t:"📦 仕入れミスで在庫ロス…",good:0,fn:function(){lose(Math.round(totalIncome()*.25)+40)}},
+ {t:"🎈 風船配りが大成功！人気度+6",good:1,fn:function(){S.fame+=6}},
+ {t:"🏆 商店街コンテスト入賞！宝石+5",good:1,fn:function(){S.gems+=5;S.fame+=8}},
+ {t:"🐱 招き猫が現れた！運+10（今日）",good:1,fn:function(){S.luckToday+=10}},
+ {t:"🚧 工事で道が混雑…",good:0,fn:function(){lose(Math.round(totalIncome()*.1)+20)}},
+ {t:"💌 ファンレターが届いた！XP+30",good:1,fn:function(){addXP(30)}},
+ {t:"🎵 路上ライブで人が集まった！",good:1,fn:function(){gain(Math.round(totalIncome()*.6)+80,"路上ライブ")}},
+ {t:"🛸 UFO目撃で観光客殺到！",good:1,fn:function(){S.fame+=12;gain(Math.round(totalIncome()),"UFO観光")}}
+];
+var TITLES=[[0,"見習い店主"],[5,"駆け出し店主"],[15,"人気店主"],[35,"商店街の顔"],[70,"商店街の星"],[130,"コイン長者"],[240,"コイン大富豪"],[450,"カジノ王"],[800,"伝説の店主"],[1500,"コインの神様"]];
+var QUIZ=[
+ {q:"1,000コインの商品を20%引きで買うといくら？",a:["800","200","980","1,200"],ok:0},
+ {q:"お店の売上 = 客単価 × 何？",a:["客数","天気","店の広さ","気分"],ok:0},
+ {q:"500コインを年利10%で1年預けると利息は？",a:["50","5","500","10"],ok:0},
+ {q:"サイコロ2個の合計で一番出やすいのは？",a:["7","2","12","6"],ok:0},
+ {q:"3,000コインを3人で割ると1人いくら？",a:["1,000","300","900","1,500"],ok:0},
+ {q:"株が上がる前に買って下がる前に売るのは…？",a:["理想だけど難しい","絶対できる","違法","簡単"],ok:0},
+ {q:"ルーレットの赤と黒、当たりやすいのは？",a:["同じくらい","赤","黒","緑"],ok:0},
+ {q:"1万円札は何枚で10万円？",a:["10枚","100枚","5枚","20枚"],ok:0}
+];
+function missionDefs(){
+  var m=[],defs=[
+   ["opens","営業した回数",[1,10,30,80,200,500]],["taps","呼び込みタップ",[30,150,600,2000,6000]],
+   ["earned","累計売上コイン",[5000,30000,150000,800000,4000000,20000000]],
+   ["shopsOwned","開店したお店の数",[2,4,6,9,12]],["customers","来店したお客さん",[100,600,3000,15000,70000]],
+   ["casinoWins","カジノ勝利回数",[3,15,50,150,400]],["miniWins","ミニゲーム勝利",[3,15,40,120]],
+   ["gacha","ガチャ回数",[1,10,30,80]],["level","レベル",[3,6,10,16,25]],
+   ["fame","人気度",[20,60,150,400,1000]],["days","経過日数",[3,7,15,30,60]],
+   ["collection","コレクション数",[3,8,15,24]]
+  ];
+  defs.forEach(function(d){d[2].forEach(function(v,i){m.push({id:d[0]+"_"+i,key:d[0],label:d[1]+" "+fmt(v)+" 達成",target:v,reward:Math.round(200*Math.pow(2.6,i)*(d[0]==="earned"?2:1))})})});
+  return m;
+}
+var MISSIONS=missionDefs();
+var ACHIEVEMENTS=[];
+(function(){
+  var defs=[["earned","累計売上",[10000,100000,1000000,10000000,100000000]],["opens","営業回数",[50,300,1000]],["taps","呼び込み",[1000,10000]],["casinoWins","カジノ勝利",[30,200]],["bigWin","カジノ最大勝利額",[5000,50000,500000]],["comboMax","最大コンボ",[30,80,200]],["shopsOwned","店舗数",[6,12]],["level","レベル",[10,20,35]],["days","日数",[14,50,100]],["collection","コレクション",[12,24]],["golden","黄金客タップ",[1,10,50]],["prestiges","転生回数",[1,3,7]],["stockProfit","株の利益",[10000,200000]],["petLevel","ペットレベル",[3,7,12]]];
+  defs.forEach(function(d){d[2].forEach(function(v,i){ACHIEVEMENTS.push({id:d[0]+"_"+i,key:d[0],label:d[1]+" "+fmt(v),target:v,gems:3+i*4})})});
+})();
+var FEATURES=["動く商店街","歩くお客さん","VIP客","黄金客タップ","飛ぶコイン","営業ラッシュ","呼び込み連打","コンボ","フィーバー","クリティカル売上","今日のブーム店","天気システム","季節システム","ランダムイベント20種","お店12軒","店舗レベル強化","価格設定4段階","バイト雇用","店長雇用","ロボット店員","メニュー強化","内装強化","看板宣伝","店舗スキル","開店/休業切替","店名変更","店舗スター評価","自動売上","体力システム","睡眠で翌日","今日の占い","ラッキーナンバー","ラッキーカラー","デイリーボーナス","宝箱","福袋アイテム","ミッション","実績","称号10段階","レベル＆XP","人気度","ライバルランキング","ペット育成","ペットにえさ","ペットをなでる","マスコット装備","ガチャ","コレクション24種","レアリティ","重複は宝石に変換","スロット","ルーレット","ブラックジャック","サイコロ大小","コイン裏表","ハイ＆ロー","宝くじスクラッチ","ミニレース","パチンコ","じゃんけん勝負","タイミングゲーム","反応速度ゲーム","記憶ゲーム","暗算ゲーム","数字当て","釣りゲーム","クレーンゲーム","もぐらたたき","クイズ","ミニゲーム報酬","株6銘柄","株価チャート","株の配当","銀行預金","預金利息","ローン","自販機などの資産","不動産投資","研究12種","転生（スター）","アイテム8種","エナジードリンク","幸運のお守り","宣伝チケット","フィーバーチケット","割引クーポン","タイムスキップ","守りのお守り","宝石通貨","コイン⇄宝石両替","テーマ6色","効果音","バイブレーション","統計画面","売上グラフ","イベントログ","引き継ぎコード","キーボード操作","コンパクト表示","この機能図鑑100"];
+/* ============ 状態 ============ */
+function defaultState(){
+  var shops={};SHOPS.forEach(function(s,i){shops[s.id]={owned:i===0,lv:1,price:1,menu:0,interior:0,ad:0,open:true,nick:"",skillDay:0,staff:{part:0,mgr:0,robot:0},served:0}});
+  var stocks={};STOCKS.forEach(function(s){stocks[s.id]={price:s.start,hold:0,avg:0,hist:[s.start]}});
+  var assets={};ASSETS.forEach(function(a){assets[a.id]=0});
+  return {coins:2000,gems:12,day:1,phase:0,xp:0,level:1,fame:0,energy:10,stars:0,
+    shops:shops,stocks:stocks,assets:assets,items:{drink:1,charm:0,adticket:0,fever:0,coupon:0,timeskip:0,shield:1,gembox:0},
+    research:{},collection:{},mascot:"",pet:{type:"cat",lv:1,happy:60,xp:0},
+    bank:0,loan:0,boom:"burger",weather:"sunny",fortune:null,luckyNum:7,luckyColor:"orange",luckToday:0,
+    dailyBonus:false,fortuneDone:false,chestAt:0,couponOn:false,
+    missionsClaimed:{},achieved:{},theme:"orange",sound:true,vibrate:true,
+    stats:{opens:0,taps:0,earned:0,spent:0,customers:0,casinoWins:0,casinoPlays:0,bigWin:0,miniWins:0,gacha:0,golden:0,comboMax:0,prestiges:0,stockProfit:0},
+    history:[],log:[]};
+}
+var S=defaultState();
+var tab="home",dexTab="missions",casinoGame="slot",playGame="timing",selectedShop="burger",bet=100,busy=false;
+var combo=0,comboUntil=0,feverUntil=0,walkers=[],goldenAt=0;
+function $(id){return document.getElementById(id)}
+function fmt(n){n=Math.round(n);if(Math.abs(n)>=1e8)return (n/1e8).toFixed(2).replace(/\.?0+$/,"")+"億";if(Math.abs(n)>=1e4)return (n/1e4).toFixed(1).replace(/\.0$/,"")+"万";return n.toLocaleString("ja-JP")}
+function pick(a){return a[Math.floor(Math.random()*a.length)]}
+function rand(a,b){return a+Math.random()*(b-a)}
+function shopDef(id){return SHOPS.filter(function(s){return s.id===id})[0]}
+function weatherDef(){return WEATHERS.filter(function(w){return w.id===S.weather})[0]||WEATHERS[0]}
+function seasonDef(){return SEASONS[Math.floor((S.day-1)/7)%4]}
+function maxEnergy(){return 10+Math.floor(S.level/3)+(S.research.r4?3:0)}
+function title(){var t=TITLES[0][1];TITLES.forEach(function(x){if(S.fame+S.level*3>=x[0])t=x[1]});return t}
+function researchMult(){var m=1;RESEARCH.forEach(function(r){if(S.research[r.id])m+=r.m});return m}
+function mascotBoost(){if(!S.mascot)return 1;var c=COLLECTION.filter(function(x){return x.id===S.mascot})[0];return c?1+c.boost:1}
+function petBoost(){return 1+(S.pet.lv-1)*.02+(S.pet.happy>=80?.05:0)}
+function isFever(){return Date.now()<feverUntil}
+function globalMult(){
+  var m=researchMult()*mascotBoost()*petBoost()*(1+S.stars*.25)*(1+Math.min(S.fame,500)*.0006);
+  if(isFever())m*=2;
+  if(S.theme===S.luckyColor)m*=1.05;
+  return m;
+}
+function staffBoost(st){var b=1;STAFF.forEach(function(t){b+=st.staff[t.id]*t.boost});return b}
+function shopIncome(id){
+  var d=shopDef(id),st=S.shops[id];if(!st.owned||!st.open)return 0;
+  var w=weatherDef(),se=seasonDef();
+  var v=d.base*(1+(st.lv-1)*.55)*PRICE_MODES[st.price].m*staffBoost(st)*(1+st.menu*.25)*(1+st.interior*.2)*(1+st.ad*.15);
+  v*=d.cat==="food"?w.food*se.food:w.fun*se.fun;
+  if(S.boom===id)v*=3;
+  return v*globalMult();
+}
+function totalIncome(){return SHOPS.reduce(function(a,s){return a+shopIncome(s.id)},0)}
+function autoPerSec(){
+  var v=0;SHOPS.forEach(function(d){var st=S.shops[d.id];if(!st.owned||!st.open)return;var rate=0;STAFF.forEach(function(t){rate+=st.staff[t.id]*t.auto});v+=shopIncome(d.id)*rate});
+  ASSETS.forEach(function(a){v+=S.assets[a.id]*a.per*(1+S.stars*.25)});
+  return v;
+}
+function ownedCount(){return SHOPS.filter(function(s){return S.shops[s.id].owned}).length}
+function collectionCount(){return Object.keys(S.collection).length}
+function statVal(key){
+  if(key==="shopsOwned")return ownedCount();
+  if(key==="level")return S.level;
+  if(key==="fame")return S.fame;
+  if(key==="days")return S.day;
+  if(key==="collection")return collectionCount();
+  if(key==="petLevel")return S.pet.lv;
+  return S.stats[key]||0;
+}
+function logMsg(t){S.log.unshift("【"+S.day+"日目】"+t);S.log=S.log.slice(0,40)}
+function toast(t){var d=document.createElement("div");d.className="toast";d.textContent=t;$("toasts").appendChild(d);setTimeout(function(){d.remove()},3200)}
+function floatNum(x,y,text,color){var d=document.createElement("div");d.className="floatnum";d.textContent=text;if(color)d.style.color=color;d.style.left=x+"px";d.style.top=y+"px";document.body.appendChild(d);setTimeout(function(){d.remove()},1200)}
+function confetti(n){var colors=["#ff7a1a","#ffd23e","#ff3860","#2f7de1","#18a957","#7c4dff"];for(var i=0;i<(n||36);i++){var d=document.createElement("div");d.className="confetti";d.style.left=Math.random()*100+"vw";d.style.background=pick(colors);d.style.animationDuration=rand(1.4,2.6)+"s";d.style.borderRadius="3px";document.body.appendChild(d);setTimeout(function(el){return function(){el.remove()}}(d),2800)}}
+function flyCoins(fromEl,n){
+  var target=$("coin-pill");if(!target||!fromEl)return;var tr=target.getBoundingClientRect(),fr=fromEl.getBoundingClientRect();
+  for(var i=0;i<Math.min(n||7,12);i++){(function(i){var c=document.createElement("div");c.className="flycoin";c.textContent="🪙";c.style.left=(fr.left+fr.width/2+rand(-40,40))+"px";c.style.top=(fr.top+rand(-8,20))+"px";document.body.appendChild(c);
+    requestAnimationFrame(function(){setTimeout(function(){c.style.left=(tr.left+14)+"px";c.style.top=(tr.top+8)+"px";c.style.transform="scale(.45) rotate(360deg)";c.style.opacity=".25"},i*55)});
+    setTimeout(function(){c.remove()},1050+i*55)})(i)}
+}
+var audioCtx=null;
+function beep(freq,dur,type,vol){
+  if(!S.sound)return;
+  try{audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==="suspended")audioCtx.resume();
+  var o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type=type||"sine";o.frequency.value=freq;g.gain.setValueAtTime(vol||.08,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+(dur||.12));
+  o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+(dur||.12))}catch(e){}
+}
+function sfx(name){
+  if(name==="coin"){beep(1180,.09,"square",.05);setTimeout(function(){beep(1560,.14,"square",.05)},70)}
+  else if(name==="win"){[523,659,784,1046].forEach(function(f,i){setTimeout(function(){beep(f,.16,"triangle",.09)},i*95)})}
+  else if(name==="lose"){beep(300,.22,"sawtooth",.05);setTimeout(function(){beep(210,.3,"sawtooth",.05)},140)}
+  else if(name==="tap")beep(rand(700,950),.05,"triangle",.04);
+  else if(name==="level"){[440,554,659,880,1108].forEach(function(f,i){setTimeout(function(){beep(f,.18,"triangle",.09)},i*85)})}
+  else if(name==="pop")beep(520,.07,"sine",.07);
+  if(S.vibrate&&navigator.vibrate&&(name==="win"||name==="level"))navigator.vibrate([30,40,60]);
+}
+function gain(n,label){n=Math.round(n);if(n<=0)return 0;S.coins+=n;S.stats.earned+=n;checkAchievements();return n}
+function spend(n){n=Math.round(n);if(S.coins<n)return false;S.coins-=n;S.stats.spent+=n;return true}
+function lose(n){n=Math.min(S.coins,Math.round(n));S.coins-=n;return n}
+function addXP(n){
+  S.xp+=n;var need=S.level*60;
+  while(S.xp>=need){S.xp-=need;S.level++;S.energy=maxEnergy();S.gems+=3;toast("🎉 レベル"+S.level+"になった！宝石+3・体力全回復");sfx("level");confetti(30);need=S.level*60}
+}
+function checkAchievements(){
+  ACHIEVEMENTS.forEach(function(a){
+    if(!S.achieved[a.id]&&statVal(a.key)>=a.target){S.achieved[a.id]=true;S.gems+=a.gems;toast("🏆 実績「"+a.label+"」達成！宝石+"+a.gems);logMsg("実績達成："+a.label)}
+  });
+}
+function modal(html){$("modal-root").innerHTML='<div class="modal-bg" data-act="modal-bg"><div class="modal" role="dialog">'+html+"</div></div>"}
+function closeModal(){$("modal-root").innerHTML=""}
+function confirmModal(title,body,act,btnLabel){
+  modal("<h3>"+title+"</h3><p>"+body+'</p><div class="row"><button class="grow" data-act="close-modal">やめる</button><button class="grow btn-danger" data-act="'+act+'">'+btnLabel+"</button></div>");
+}
+/* ============ 描画：ヘッダー＆商店街 ============ */
+var TABS=[["home","🏠","商店街"],["shops","🏪","お店"],["casino","🎰","カジノ"],["play","🎲","あそぶ"],["invest","📈","投資"],["dex","📖","図鑑"]];
+function renderHeader(){
+  var need=S.level*60;
+  $("header").innerHTML='<span class="logo"><span class="coin">🪙</span>コイン大作戦</span>'+
+   '<span class="pill goldp" id="coin-pill"><small>コイン</small><b>'+fmt(S.coins)+"</b></span>"+
+   '<span class="pill gemp"><small>宝石</small><b>💎'+fmt(S.gems)+"</b></span>"+
+   '<span class="pill"><small>'+S.day+"日目・"+seasonDef().icon+seasonDef().name+"・"+["朝","昼","夕","夜"][S.phase]+'</small><b>'+weatherDef().icon+" "+weatherDef().name+"</b></span>"+
+   '<span class="hspace"></span>'+
+   '<span class="pill"><small>Lv.'+S.level+" "+title()+'</small><span class="xpbar"><i style="width:'+Math.min(100,S.xp/need*100)+'%"></i></span></span>'+
+   '<span class="pill"><small>人気度／体力</small><b>⭐'+fmt(S.fame)+" ⚡"+S.energy+"/"+maxEnergy()+"</b></span>"+
+   (S.stars?'<span class="pill goldp"><small>転生スター</small><b>★'+S.stars+"</b></span>":"");
+  $("open-sub").textContent="予想 "+fmt(totalIncome())+"〜・体力1";
+  $("call-sub").textContent="コンボ "+combo+(isFever()?" 🔥フィーバー中！":"");
+  var left=Math.ceil((S.chestAt-Date.now())/1000);
+  $("chest-sub").textContent=left>0?("あと"+left+"秒"):"開ける！";
+  var pct=isFever()?100:Math.min(100,combo/30*100);
+  $("fever-fill").style.width=pct+"%";
+  $("fever-label").textContent=isFever()?("🔥フィーバー中！売上2倍 あと"+Math.ceil((feverUntil-Date.now())/1000)+"秒"):("コンボ "+combo+" / 30 でフィーバー！");
+  document.documentElement.style.setProperty("--accent",THEMES[S.theme].a);
+  document.documentElement.style.setProperty("--accent2",THEMES[S.theme].a2);
+}
+function renderTabs(){
+  $("tabs").innerHTML=TABS.map(function(t){return '<button class="'+(tab===t[0]?"on":"")+'" data-act="tab" data-v="'+t[0]+'"><span class="ti">'+t[1]+"</span>"+t[2]+"</button>"}).join("");
+}
+var CUSTOMERS=["🧑","👩","👨","👵","👴","🧒","👧","👦","🧕","👱‍♀️","🧔","👩‍🦰"];
+function renderScene(){
+  var phaseClass=S.weather==="rain"?"rain":(S.phase===3?"night":S.phase===2?"evening":"day");
+  var scene=$("scene");scene.className="scene "+phaseClass;
+  var boomDef=shopDef(S.boom);
+  var fx="";
+  if(S.weather==="rain"||S.weather==="snow"){for(var i=0;i<22;i++)fx+='<span style="left:'+(i*4.6)+'%;animation-duration:'+rand(.7,1.4)+'s;animation-delay:'+rand(0,1)+'s">'+(S.weather==="rain"?"💧":"❄️")+"</span>"}
+  if(S.weather==="rainbow")fx='<span style="left:38%;top:2px;font-size:44px;animation:none">🌈</span>';
+  var pet=PETS.filter(function(p){return p.id===S.pet.type})[0];
+  var mascot=S.mascot?COLLECTION.filter(function(c){return c.id===S.mascot})[0]:null;
+  scene.innerHTML=
+   '<div class="scene-info"><span>'+weatherDef().icon+" "+weatherDef().name+'</span><span>🔥ブーム：'+boomDef.icon+boomDef.name+" 売上3倍</span></div>"+
+   '<div class="sun">'+(S.phase===3?"🌙":S.phase===2?"🌇":"☀️")+"</div>"+
+   '<div class="cloud" style="top:26px;animation-duration:46s">☁️</div><div class="cloud" style="top:6px;animation-duration:64s;animation-delay:-30s">☁️</div>'+
+   '<div class="weatherfx">'+fx+"</div>"+
+   '<div class="buildings">'+SHOPS.map(function(d){
+      var st=S.shops[d.id];
+      return '<button class="bld '+(st.owned?"":"locked")+(st.owned&&!st.open?" closed":"")+(S.boom===d.id&&st.owned?" boom":"")+'" style="background:linear-gradient(180deg,'+d.color+","+d.color+'cc)" data-act="scene-shop" data-v="'+d.id+'" aria-label="'+d.name+'">'+
+      (S.boom===d.id&&st.owned?'<span class="boombadge">ブーム!</span>':"")+
+      '<span class="bi">'+d.icon+'</span><span class="bn">'+(st.nick||d.name)+'</span><span class="bl">'+(st.owned?("Lv."+st.lv+(st.open?"":" 休業")):"🔒"+fmt(d.cost))+"</span></button>";
+   }).join("")+"</div>"+
+   '<button class="scene-pet" data-act="pet-tap" title="ペットをなでる">'+pet.icon+"</button>"+
+   (mascot?'<div class="scene-mascot">'+mascot.icon+"</div>":"")+
+   '<div class="lane" id="lane"></div><div id="walker-layer"></div><div id="golden-layer"></div>';
+  drawWalkers();
+}
+function spawnWalker(vip,golden){
+  if(walkers.length>26)return;
+  var w={icon:golden?"🤴":vip?"👸":pick(CUSTOMERS),x:Math.random()<.5?-4:92,dir:0,speed:rand(.35,.85),vip:!!vip,golden:!!golden,bob:Math.random()*6};
+  w.dir=w.x<0?1:-1;walkers.push(w);
+}
+function drawWalkers(){
+  var layer=$("walker-layer");if(!layer)return;
+  layer.innerHTML=walkers.map(function(w){
+    return '<div class="walker" style="left:'+w.x+'%;transform:scaleX('+(w.dir>0?1:-1)+') translateY('+Math.sin(w.bob)*2.5+'px)">'+(w.vip?'<span class="tag">✨</span>':"")+w.icon+"</div>";
+  }).join("");
+  var gl=$("golden-layer");
+  if(gl&&Date.now()<goldenAt){gl.innerHTML='<button class="golden" style="left:'+rand(18,72)+'%" data-act="golden">🤴💰</button>'}
+  else if(gl)gl.innerHTML="";
+}
+setInterval(function(){
+  walkers.forEach(function(w){w.x+=w.dir*w.speed;w.bob+=.35});
+  walkers=walkers.filter(function(w){return w.x>-10&&w.x<100});
+  if(Math.random()<.5)spawnWalker(Math.random()<.06);
+  if(Math.random()<.004&&Date.now()>goldenAt){goldenAt=Date.now()+7000;toast("🤴💰 黄金客が来た！商店街でタップ！")}
+  drawWalkers();
+},160);
+/* ============ コア行動 ============ */
+function doOpen(ev){
+  if(S.energy<1){toast("⚡ 体力が足りない！🌙翌日へ進むかエナドリを使おう");sfx("lose");return}
+  if(totalIncome()<=0){toast("営業中のお店がないよ。お店を開店状態にしてね");return}
+  S.energy--;S.stats.opens++;S.phase=(S.phase+1)%4;
+  var total=0,crits=0,cust=0;
+  SHOPS.forEach(function(d){
+    var inc=shopIncome(d.id);if(inc<=0)return;
+    var v=inc*rand(.8,1.45);
+    var critChance=.08+(S.luckToday+(S.fortune?S.fortune.luck:0))*.002;
+    if(Math.random()<critChance){v*=3;crits++}
+    total+=v;
+    var c=Math.round(rand(4,14)*PRICE_MODES[S.shops[d.id].price].cust*(S.boom===d.id?2.2:1));
+    cust+=c;S.shops[d.id].served+=c;
+  });
+  total=Math.round(total);gain(total,"営業");S.stats.customers+=cust;
+  S.fame+=Math.max(1,Math.round(cust/18));addXP(8+ownedCount()*2);
+  for(var i=0;i<Math.min(16,4+cust/4);i++)spawnWalker(Math.random()<.1);
+  flyCoins(ev&&ev.target,10);sfx(crits?"win":"coin");
+  if(crits)confetti(24);
+  toast("🏪 営業売上 +"+fmt(total)+"コイン！お客さん"+cust+"人"+(crits?" 💥クリティカル×"+crits:""));
+  logMsg("営業売上 +"+fmt(total)+"（客"+cust+"人）");
+  if(Math.random()<.16)setTimeout(randomEvent,650);
+  if(Math.random()<.25)goldenAt=Date.now()+7000;
+  renderAll();
+}
+function doCall(ev){
+  var now=Date.now();
+  combo=now<comboUntil?combo+1:1;comboUntil=now+2600;
+  S.stats.comboMax=Math.max(S.stats.comboMax,combo);S.stats.taps++;
+  var base=6+S.level*2+totalIncome()*.012;
+  var v=Math.round(base*(1+combo*.06)*(isFever()?2:1)*rand(.8,1.3));
+  gain(v,"呼び込み");addXP(1);
+  if(combo>=30&&!isFever()){feverUntil=now+20000;combo=0;toast("🔥 フィーバータイム！20秒間売上2倍！");sfx("win");confetti(40)}
+  else sfx("tap");
+  if(ev)floatNum(ev.clientX-14,ev.clientY-10,"+"+fmt(v));
+  if(Math.random()<.6)spawnWalker(false);
+  renderHeader();checkAchievements();
+}
+function randomEvent(){
+  var e=pick(EVENTS);
+  if(!e.good&&S.items.shield>0){S.items.shield--;toast("🛡️ 守りのお守りがイベントを防いだ！（"+e.t+"）");logMsg("守りのお守り発動");renderAll();return}
+  e.fn();toast(e.t);logMsg(e.t);sfx(e.good?"win":"lose");if(e.good)confetti(18);renderAll();
+}
+function doSleep(){
+  var div=0;STOCKS.forEach(function(s){var st=S.stocks[s.id];div+=st.hold*st.price*s.div});
+  var interest=Math.round(S.bank*.02);S.bank+=interest;
+  var loanInt=Math.round(S.loan*.05);S.loan+=loanInt;
+  if(div>0)gain(div,"配当");
+  S.history.push({day:S.day,earned:S.stats.earned});S.history=S.history.slice(-14);
+  S.day++;S.phase=0;S.energy=maxEnergy();S.dailyBonus=false;S.fortuneDone=false;S.fortune=null;S.luckToday=0;
+  S.weather=pick(WEATHERS.concat(WEATHERS.slice(0,3))).id;
+  var owned=SHOPS.filter(function(s){return S.shops[s.id].owned});
+  S.boom=pick(owned.length?owned:SHOPS).id;
+  S.luckyNum=1+Math.floor(Math.random()*12);S.luckyColor=pick(LUCKY_COLORS).theme;
+  S.pet.happy=Math.max(10,S.pet.happy-12);
+  addXP(10);
+  var msgs=["☀️ "+S.day+"日目スタート！ブームは"+shopDef(S.boom).icon+shopDef(S.boom).name];
+  if(div>0)msgs.push("配当+"+fmt(div));
+  if(interest>0)msgs.push("預金利息+"+fmt(interest));
+  if(loanInt>0)msgs.push("ローン利息+"+fmt(loanInt));
+  toast(msgs.join("／"));logMsg(msgs.join("／"));sfx("level");
+  if(Math.random()<.4)setTimeout(randomEvent,700);
+  renderAll();
+}
+function doChest(ev){
+  if(Date.now()<S.chestAt){toast("🎁 宝箱はあと"+Math.ceil((S.chestAt-Date.now())/1000)+"秒で開くよ");return}
+  S.chestAt=Date.now()+60000;
+  var roll=Math.random();
+  if(roll<.55){var v=Math.round((150+S.level*60+totalIncome()*.35)*rand(.8,1.6));gain(v);toast("🎁 宝箱から +"+fmt(v)+"コイン！")}
+  else if(roll<.75){var g=2+Math.floor(Math.random()*5);S.gems+=g;toast("🎁 宝箱から宝石+"+g+"！")}
+  else if(roll<.92){var it=pick(ITEMS);S.items[it.id]=(S.items[it.id]||0)+1;toast("🎁 宝箱から"+it.icon+it.name+"！")}
+  else{S.energy=maxEnergy();toast("🎁 宝箱から元気いっぱい！体力全回復")}
+  flyCoins(ev&&ev.target,8);sfx("win");confetti(22);renderAll();
+}
+/* ============ パネル：商店街ホーム ============ */
+function itemRowHTML(){
+  return '<div class="card"><h3>🎒 アイテム</h3><div class="grid4m">'+ITEMS.map(function(it){
+    var n=S.items[it.id]||0;
+    return '<button class="chip" data-act="use-item" data-v="'+it.id+'" '+(n?"":"disabled")+' title="'+it.desc+'">'+it.icon+" "+it.name.split("・")[0]+'<br><small>×'+n+" "+it.desc+"</small></button>";
+  }).join("")+'</div><p class="muted">アイテムは図鑑タブのショップや宝箱・福袋で手に入るよ。</p></div>';
+}
+function homeHTML(){
+  var w=weatherDef(),se=seasonDef(),boom=shopDef(S.boom);
+  var lc=LUCKY_COLORS.filter(function(c){return c.theme===S.luckyColor})[0];
+  var nextMissions=MISSIONS.filter(function(m){return !S.missionsClaimed[m.id]}).slice(0,3);
+  var rivals=RIVALS.map(function(r){return{n:r.n,icon:r.icon,coins:Math.round(r.base+r.grow*(S.day-1)*rand(.92,1.08))}});
+  var board=rivals.concat([{n:"あなた（"+title()+"）",icon:"🪙",coins:S.coins+S.bank,me:true}]).sort(function(a,b){return b.coins-a.coins});
+  var pet=PETS.filter(function(p){return p.id===S.pet.type})[0];
+  return ''+
+  '<div class="grid2m">'+
+   '<div class="card" style="margin:0"><h3>📅 今日の情報</h3>'+
+   "<div>"+se.icon+" "+se.name+"："+se.desc+"<br>"+w.icon+" 天気 "+w.name+"："+w.desc+"<br>🔥 ブーム："+boom.icon+boom.name+"（売上3倍）<br>🔢 ラッキーナンバー：<b>"+S.luckyNum+"</b>（カジノで出るとボーナス）<br>🎨 ラッキーカラー：<b>"+lc.n+"</b>"+(S.theme===S.luckyColor?" ✅テーマ一致で売上+5%":"（テーマを合わせると+5%）")+"</div>"+
+   '<div class="row" style="margin-top:7px">'+
+   '<button class="chip btn-main grow" data-act="daily-bonus" '+(S.dailyBonus?"disabled":"")+">🎁 デイリーボーナス"+(S.dailyBonus?"（受取済）":"")+"</button>"+
+   '<button class="chip btn-purple grow" data-act="fortune" '+(S.fortuneDone?"disabled":"")+">🔮 今日の占い"+(S.fortuneDone&&S.fortune?"："+S.fortune.n:"")+"</button></div></div>"+
+   '<div class="card" style="margin:0"><h3>'+pet.icon+" ペット Lv."+S.pet.lv+"</h3>"+
+   '<div class="row"><span style="font-size:44px">'+pet.icon+'</span><div class="grow">ごきげん度 '+S.pet.happy+'%<div class="bar"><i style="width:'+S.pet.happy+'%"></i></div><span class="muted">売上ボーナス ×'+petBoost().toFixed(2)+"（ごきげん80%以上でさらに+5%）</span></div></div>"+
+   '<div class="row" style="margin-top:6px"><button class="chip grow" data-act="pet-feed">🍖 えさ（'+fmt(80+S.pet.lv*40)+'）</button><button class="chip grow" data-act="pet-tap">💗 なでる</button>'+
+   '<select id="pet-select" aria-label="ペット変更">'+PETS.map(function(p){return '<option value="'+p.id+'"'+(S.pet.type===p.id?" selected":"")+">"+p.icon+p.name+"</option>"}).join("")+"</select></div></div>"+
+  "</div>"+
+  '<div class="card"><h3>💰 経営サマリー</h3><div class="grid4">'+
+   [["営業1回の予想",fmt(totalIncome())+"〜"],["自動売上/秒",fmt(autoPerSec())],["開店中",ownedCount()+" / 12軒"],["運（今日）",(S.luckToday+(S.fortune?S.fortune.luck:0))],
+    ["累計売上",fmt(S.stats.earned)],["来店客数",fmt(S.stats.customers)+"人"],["預金",fmt(S.bank)],["ローン",fmt(S.loan)]]
+    .map(function(x){return '<div style="background:var(--panel2);border-radius:11px;padding:7px;text-align:center"><small class="muted">'+x[0]+"</small><br><b>"+x[1]+"</b></div>"}).join("")+
+  "</div></div>"+
+  itemRowHTML()+
+  '<div class="card"><h3>🎯 次のミッション</h3>'+nextMissions.map(function(m){
+     var cur=Math.min(statVal(m.key),m.target),done=cur>=m.target;
+     return '<div class="mission"><div class="grow"><b>'+m.label+'</b><div class="bar"><i style="width:'+(cur/m.target*100)+'%"></i></div><small class="muted">'+fmt(cur)+" / "+fmt(m.target)+"　報酬 "+fmt(m.reward)+'コイン</small></div><button class="chip '+(done?"btn-good":"")+'" data-act="claim-mission" data-v="'+m.id+'" '+(done?"":"disabled")+">受け取る</button></div>";
+   }).join("")+'<button class="chip" data-act="goto-dex" data-v="missions">ミッション全部見る →</button></div>'+
+  '<div class="card"><h3>🏆 ライバルランキング（所持コイン）</h3><table>'+board.map(function(r,i){
+     return '<tr class="'+(r.me?"me-row":"")+'"><td>'+(i+1)+"位</td><td>"+r.icon+" "+r.n+"</td><td style='text-align:right'><b>"+fmt(r.coins)+"</b></td></tr>";
+   }).join("")+"</table><p class='muted'>ライバルは日が進むと稼いでいくよ。追い抜こう！</p></div>"+
+  '<div class="card"><h3>📰 イベントログ</h3><div class="log">'+(S.log.length?S.log.map(function(l){return "<div>"+l+"</div>"}).join(""):'<div class="muted">まだ何も起きてないよ。営業してみよう！</div>')+"</div></div>";
+}
+/* ============ パネル：お店 ============ */
+function shopStars(st){var s=1+Math.floor((st.lv-1)/4)+Math.floor(st.menu/3)+Math.floor(st.interior/3);return Math.min(5,s)}
+function upgradeCost(d,st){return Math.round(d.cost*.55*Math.pow(1.55,st.lv-1)+120*Math.pow(1.55,st.lv-1))}
+function staffCost(d,st,t){return Math.round((d.cost*t.costM+200)*Math.pow(1.7,st.staff[t.id]))}
+function subCost(d,lv,kind){return Math.round((d.cost*.3+150)*Math.pow(1.8,lv))}
+function applyCoupon(cost){return S.couponOn?Math.ceil(cost/2):cost}
+function shopsHTML(){
+  var d=shopDef(selectedShop),st=S.shops[selectedShop];
+  var detail="";
+  if(st.owned){
+    detail='<div class="card" style="border-color:'+d.color+'"><div class="row"><span style="font-size:44px">'+d.icon+'</span><div class="grow"><h3 style="margin:0">'+(st.nick||d.name)+' <span class="stars">'+"★".repeat(shopStars(st))+"☆".repeat(5-shopStars(st))+'</span></h3>'+
+    '<span class="muted">Lv.'+st.lv+"／営業1回 約"+fmt(shopIncome(d.id))+"コイン／累計客数 "+fmt(st.served)+"人"+(S.boom===d.id?' <span class="badge hot">🔥ブーム中 売上3倍</span>':"")+"</span></div>"+
+    '<button class="chip '+(st.open?"btn-good":"")+'" data-act="toggle-open" data-v="'+d.id+'">'+(st.open?"営業中":"休業中")+"</button></div>"+
+    '<div class="row" style="margin:7px 0"><input id="nick-input" class="grow" maxlength="12" placeholder="店名を変更（12文字まで）" value="'+(st.nick||"").replace(/"/g,"&quot;")+'"><button class="chip" data-act="rename" data-v="'+d.id+'">店名変更</button></div>'+
+    "<h4>💲 価格設定</h4><div class='grid4'>"+PRICE_MODES.map(function(p,i){return '<button class="chip '+(st.price===i?"on":"")+'" data-act="price" data-v="'+d.id+":"+i+'">'+p.n+"<br><small>売上×"+p.m+" 客×"+p.cust+"</small></button>"}).join("")+"</div>"+
+    '<h4>⬆️ 強化 '+(S.couponOn?'<span class="badge hot">🎟️クーポンで半額中</span>':"")+'</h4><div class="grid2m">'+
+     '<button class="chip btn-main" data-act="upgrade" data-v="'+d.id+'">店舗レベルUP Lv.'+(st.lv+1)+'<br><span class="price">🪙'+fmt(applyCoupon(upgradeCost(d,st)))+"</span></button>"+
+     '<button class="chip" data-act="sub-up" data-v="'+d.id+':menu">🍽️ メニュー強化 Lv.'+st.menu+'<br><span class="price">🪙'+fmt(applyCoupon(subCost(d,st.menu)))+"</span></button>"+
+     '<button class="chip" data-act="sub-up" data-v="'+d.id+':interior">🪑 内装強化 Lv.'+st.interior+'<br><span class="price">🪙'+fmt(applyCoupon(subCost(d,st.interior)))+"</span></button>"+
+     '<button class="chip" data-act="sub-up" data-v="'+d.id+':ad">📣 看板宣伝 Lv.'+st.ad+'<br><span class="price">🪙'+fmt(applyCoupon(subCost(d,st.ad)))+"</span></button></div>"+
+    "<h4>🧑‍🤝‍🧑 スタッフ（自動売上＆売上UP）</h4><div class='grid3'>"+STAFF.map(function(t){
+      return '<button class="chip" data-act="hire" data-v="'+d.id+":"+t.id+'">'+t.icon+" "+t.name+" ×"+st.staff[t.id]+'<br><small>売上+'+Math.round(t.boost*100)+'%</small><br><span class="price">🪙'+fmt(staffCost(d,st,t))+"</span></button>";
+    }).join("")+"</div>"+
+    '<button class="chip btn-purple" style="width:100%;margin-top:8px" data-act="skill" data-v="'+d.id+'" '+(st.skillDay===S.day?"disabled":"")+">✨ スキル「"+d.skill+"」"+(st.skillDay===S.day?"（今日は使用済み）":"："+d.skillDesc)+"</button></div>";
+  }else{
+    detail='<div class="card" style="border-color:'+d.color+'"><div class="row"><span style="font-size:44px">'+d.icon+'</span><div class="grow"><h3 style="margin:0">'+d.name+'</h3><span class="muted">営業1回 約'+fmt(d.base)+"コイン〜／スキル「"+d.skill+"」</span></div></div>"+
+    '<button class="chip btn-main" style="width:100%;margin-top:8px" data-act="buy-shop" data-v="'+d.id+'">🏪 開店する <span class="price">🪙'+fmt(applyCoupon(d.cost))+"</span>"+(S.couponOn?"（クーポン半額）":"")+"</button></div>";
+  }
+  return detail+'<div class="grid2">'+SHOPS.map(function(s){
+    var x=S.shops[s.id];
+    return '<button class="shopcard '+(selectedShop===s.id?"sel":"")+(x.owned?"":" locked")+'" data-act="select-shop" data-v="'+s.id+'"><span class="si">'+s.icon+"</span> <b>"+(x.nick||s.name)+"</b>"+
+    (S.boom===s.id&&x.owned?' <span class="badge hot">🔥ブーム</span>':"")+"<br>"+
+    (x.owned?'<span class="stars">'+"★".repeat(shopStars(x))+'</span> <span class="muted">Lv.'+x.lv+" 約"+fmt(shopIncome(s.id))+"コイン/回"+(x.open?"":"（休業）")+"</span>"
+            :'<span class="price">開店 🪙'+fmt(s.cost)+'</span> <span class="muted">約'+fmt(s.base)+"コイン/回</span>")+"</button>";
+  }).join("")+"</div>";
+}
+function useSkill(id){
+  var d=shopDef(id),st=S.shops[id];
+  if(st.skillDay===S.day)return;st.skillDay=S.day;
+  var inc=Math.max(shopIncome(id),d.base);
+  if(id==="burger")gain(inc*5);else if(id==="omelette"){S.fame+=8;gain(inc*3)}
+  else if(id==="ramen")gain(inc*4);else if(id==="sweets"){S.fame+=12;gain(inc*2)}
+  else if(id==="game"){gain(inc*4);S.gems+=2}else if(id==="takoyaki")gain(inc*5);
+  else if(id==="sushi"){gain(inc*5);S.fame+=10}else if(id==="pizza")gain(inc*6);
+  else if(id==="karaoke"){gain(inc*6);S.energy=Math.min(maxEnergy(),S.energy+3)}
+  else if(id==="crepe")gain(inc*7);else if(id==="onsen"){gain(inc*7);S.energy=maxEnergy()}
+  else if(id==="space"){gain(inc*10);S.gems+=10}
+  toast("✨ "+d.icon+"「"+d.skill+"」発動！"+d.skillDesc);logMsg(d.name+"のスキル発動");sfx("win");confetti(26);renderAll();
+}
+/* ============ カジノ ============ */
+var CASINO_GAMES=[["slot","🎰","スロット"],["roulette","🎡","ルーレット"],["bj","🃏","ブラックジャック"],["dice","🎲","サイコロ"],["coin","🪙","裏表"],["hilo","🔼","ハイ＆ロー"],["lottery","🎟️","宝くじ"],["race","🏇","レース"],["pachinko","🔮","パチンコ"],["janken","✊","じゃんけん"],["gacha","🎁","ガチャ"]];
+var rouletteBet="red",diceBet="big",coinChoice="表",racePick=0,wheelRot=0,coinStreak=0;
+var bj=null,hilo=null,lotto=null;
+function luckBonus(){return Math.min(.07,(S.luckToday+(S.fortune?S.fortune.luck:0))*.0012)}
+function placeBet(amount){
+  amount=Math.round(amount);
+  if(amount<=0){toast("ベット額を入れてね");return false}
+  if(!spend(amount)){toast("🪙 コインが足りない！お店で稼いでこよう");sfx("lose");return false}
+  S.stats.casinoPlays++;renderHeader();return true;
+}
+function payout(amount,betAmt,label){
+  amount=Math.round(amount);
+  if(amount>0){gain(amount);if(amount>betAmt){S.stats.casinoWins++;S.stats.bigWin=Math.max(S.stats.bigWin,amount-betAmt)}}
+  checkAchievements();renderHeader();return amount;
+}
+function casinoHTML(){
+  return '<div class="card"><h3>🎰 カジノ <span class="muted">全部ゲーム内コイン。負けても現実のお金は減らないよ</span></h3>'+
+  '<div class="row"><b>ベット</b>'+[10,50,100,500,1000,5000].map(function(v){return '<button class="chip '+(bet===v?"on":"")+'" data-act="bet" data-v="'+v+'">'+fmt(v)+"</button>"}).join("")+
+  '<input id="bet-input" type="number" min="1" value="'+bet+'" style="width:110px" aria-label="ベット額"><button class="chip" data-act="bet-max">全額</button><button class="chip" data-act="bet-half">半分</button></div>'+
+  '<div class="grid4" style="margin-top:7px">'+CASINO_GAMES.map(function(g){return '<button class="chip '+(casinoGame===g[0]?"on":"")+'" data-act="casino-game" data-v="'+g[0]+'">'+g[1]+"<br>"+g[2]+"</button>"}).join("")+"</div></div>"+
+  '<div id="casino-stage"></div>';
+}
+function stage(html){var el=$("casino-stage");if(el)el.innerHTML='<div class="stage">'+html+"</div>"}
+function renderCasinoStage(){
+  if(casinoGame==="slot")stage('<div class="result" id="slot-result">777で大当たり！ベット'+fmt(bet)+'</div><div class="reels"><div class="reel" id="reel0">🍒</div><div class="reel" id="reel1">🪙</div><div class="reel" id="reel2">7️⃣</div></div><button class="big open" style="width:min(320px,90%)" data-act="slot-spin">🎰 回す（'+fmt(bet)+'）</button><p>3つ揃い：🍒×8 🍋×10 🔔×14 ⭐×20 💎×35 7️⃣×77／2つ揃い×1.5</p>');
+  else if(casinoGame==="roulette")stage('<div class="result" id="roul-result">赤・黒・偶数・奇数は×2、緑（0）は×12</div><div class="pointer">▼</div><div class="wheel" id="wheel" style="transform:rotate('+wheelRot+'deg)"></div><div class="row" style="justify-content:center">'+[["red","🔴 赤"],["black","⚫ 黒"],["even","偶数"],["odd","奇数"],["green","🟢 緑0"]].map(function(b){return '<button class="chip '+(rouletteBet===b[0]?"on":"")+'" data-act="roul-bet" data-v="'+b[0]+'">'+b[1]+"</button>"}).join("")+'</div><button class="big open" style="width:min(320px,90%);margin-top:8px" data-act="roul-spin">🎡 回す（'+fmt(bet)+"）</button>");
+  else if(casinoGame==="bj")renderBJ();
+  else if(casinoGame==="dice")stage('<div class="result" id="dice-result">大（8〜12）・小（2〜6）は×2、ゾロ目は×6。合計'+S.luckyNum+'はラッキーボーナス！</div><div><span class="dice" id="dice0">🎲</span><span class="dice" id="dice1">🎲</span></div><div class="row" style="justify-content:center">'+[["big","大 8〜12 ×2"],["small","小 2〜6 ×2"],["pair","ゾロ目 ×6"]].map(function(b){return '<button class="chip '+(diceBet===b[0]?"on":"")+'" data-act="dice-bet" data-v="'+b[0]+'">'+b[1]+"</button>"}).join("")+'</div><button class="big open" style="width:min(320px,90%);margin-top:8px" data-act="dice-roll">🎲 振る（'+fmt(bet)+"）</button>");
+  else if(casinoGame==="coin")stage('<div class="result" id="coin-result">当てたら×1.9！連続正解 '+coinStreak+'（5連勝で宝石+5）</div><div class="bigcoin" id="bigcoin">🪙</div><div class="row" style="justify-content:center">'+["表","裏"].map(function(c){return '<button class="chip '+(coinChoice===c?"on":"")+'" data-act="coin-choice" data-v="'+c+'">'+c+"</button>"}).join("")+'</div><button class="big open" style="width:min(320px,90%);margin-top:8px" data-act="coin-flip">🪙 投げる（'+fmt(bet)+"）</button>");
+  else if(casinoGame==="hilo")renderHiLo();
+  else if(casinoGame==="lottery")renderLotto();
+  else if(casinoGame==="race")stage('<div class="result" id="race-result">勝者を当てたらオッズ倍！</div><div class="race-track">'+[["🐎","サラブレッド",2.2],["🦄","ユニコーン",3.2],["🐢","カメ仙人",6],["🚀","ロケット馬",4.5]].map(function(r,i){return '<div class="racer"><span class="lane-name">'+r[1]+" ×"+r[2]+'</span><span class="runner" id="runner'+i+'">'+r[0]+'</span><span class="goal">🏁</span></div>'}).join("")+'</div><div class="row" style="justify-content:center">'+["🐎","🦄","🐢","🚀"].map(function(e,i){return '<button class="chip '+(racePick===i?"on":"")+'" data-act="race-pick" data-v="'+i+'">'+e+" に賭ける</button>"}).join("")+'</div><button class="big open" style="width:min(320px,90%);margin-top:8px" data-act="race-start">🏇 スタート（'+fmt(bet)+"）</button>");
+  else if(casinoGame==="pachinko"){
+    var pegs="";for(var r=0;r<6;r++)for(var c=0;c<7;c++)pegs+='<span class="peg" style="left:'+(8+c*14+(r%2?7:0))+'%;top:'+(34+r*24)+'px"></span>';
+    stage('<div class="result" id="pachi-result">玉が落ちたマスの倍率がもらえる！</div><div class="pachinko">'+pegs+'<div class="pball" id="pball" style="left:48%;top:4px"></div><div class="pslots"><div>×0</div><div>×1</div><div>×5</div><div>×1</div><div>×0.5</div></div></div><button class="big open" style="width:min(320px,90%)" data-act="pachi-drop">🔮 玉を打つ（'+fmt(bet)+"）</button>");
+  }
+  else if(casinoGame==="janken")stage('<div class="result" id="janken-result">勝ったら×2、あいこは返金</div><div style="font-size:56px" id="janken-face">🤖</div><div class="row" style="justify-content:center">'+[["✊","グー"],["✌️","チョキ"],["✋","パー"]].map(function(j){return '<button class="chip" style="font-size:22px" data-act="janken" data-v="'+j[0]+'">'+j[0]+" "+j[1]+"</button>"}).join("")+'</div><p>ベット '+fmt(bet)+"</p>");
+  else if(casinoGame==="gacha")stage('<div class="result" id="gacha-result">マスコットを集めよう！装備すると売上UP</div><div style="font-size:76px" id="gacha-icon">🎁</div><div class="row" style="justify-content:center"><button class="big open" data-act="gacha" data-v="coin">1回 🪙300</button><button class="big call" data-act="gacha" data-v="gem">1回 💎3</button><button class="big sub" data-act="gacha10">10連 🪙2,700</button></div><p>SSR 5%／SR 15%／R 35%／N 45%　重複は宝石に変換</p>');
+}
+function slotSpin(){
+  if(busy||!placeBet(bet))return;busy=true;
+  var syms=["🍒","🍒","🍒","🍋","🍋","🔔","🔔","⭐","💎","7️⃣"];
+  var reels=[$("reel0"),$("reel1"),$("reel2")];reels.forEach(function(r){r.classList.add("spin")});
+  var iv=setInterval(function(){reels.forEach(function(r){r.textContent=pick(syms)});beep(rand(600,900),.04,"square",.03)},90);
+  setTimeout(function(){
+    clearInterval(iv);
+    var res=[pick(syms),pick(syms),pick(syms)];
+    if(Math.random()<luckBonus())res[2]=res[1];
+    reels.forEach(function(r,i){r.classList.remove("spin");r.textContent=res[i]});
+    var pay=0,msg="";
+    if(res[0]===res[1]&&res[1]===res[2]){var table={"🍒":8,"🍋":10,"🔔":14,"⭐":20,"💎":35,"7️⃣":77};pay=bet*table[res[0]];msg="🎉 "+res[0]+" 3つ揃い！ +"+fmt(pay)}
+    else if(res[0]===res[1]||res[1]===res[2]||res[0]===res[2]){pay=bet*1.5;msg="✨ 2つ揃い！ +"+fmt(pay)}
+    else msg="😢 はずれ…";
+    payout(pay,bet);$("slot-result").textContent=msg;
+    if(pay>bet){sfx("win");confetti(pay>bet*10?60:24)}else sfx("lose");
+    busy=false;
+  },1150);
+}
+function rouletteSpin(){
+  if(busy||!placeBet(bet))return;busy=true;
+  var num=Math.floor(Math.random()*13);
+  var reds=[1,3,5,7,9,12];
+  var color=num===0?"green":reds.indexOf(num)>=0?"red":"black";
+  wheelRot+=1440+Math.random()*360;
+  var wheel=$("wheel");if(wheel)wheel.style.transform="rotate("+wheelRot+"deg)";
+  $("roul-result").textContent="🎡 回転中…";
+  setTimeout(function(){
+    var win=false,mult=2;
+    if(rouletteBet==="red"||rouletteBet==="black")win=color===rouletteBet;
+    else if(rouletteBet==="green"){win=num===0;mult=12}
+    else if(rouletteBet==="even")win=num>0&&num%2===0;
+    else if(rouletteBet==="odd")win=num%2===1;
+    var pay=win?bet*mult:0;
+    var bonus=num===S.luckyNum?bet:0;pay+=bonus;
+    payout(pay,bet);
+    $("roul-result").textContent="結果は "+num+"（"+(color==="red"?"🔴赤":color==="black"?"⚫黒":"🟢緑")+"）"+(win?"🎉 +"+fmt(pay):bonus?"🔢ラッキーナンバー！ +"+fmt(pay):"😢 はずれ");
+    if(pay>bet){sfx("win");confetti(30)}else sfx("lose");
+    busy=false;
+  },3450);
+}
+function newDeck(){var d=[];["♠","♥","♦","♣"].forEach(function(s){for(var v=1;v<=13;v++)d.push({s:s,v:v})});return d.sort(function(){return Math.random()-.5})}
+function cardHTML(c,back){
+  if(back)return '<span class="pcard back">🪙</span>';
+  var label=c.v===1?"A":c.v===11?"J":c.v===12?"Q":c.v===13?"K":c.v;
+  return '<span class="pcard '+((c.s==="♥"||c.s==="♦")?"red":"")+'"><span>'+label+'</span><span>'+c.s+"</span></span>";
+}
+function handValue(hand){var v=0,aces=0;hand.forEach(function(c){v+=Math.min(c.v,10);if(c.v===1)aces++});while(v<=11&&aces>0){v+=10;aces--}return v}
+function renderBJ(){
+  if(!bj){stage('<div class="result">21に近づけよう。ブラックジャックは×2.5</div><div style="font-size:54px">🃏🂡</div><button class="big open" style="width:min(320px,90%)" data-act="bj-start">配る（'+fmt(bet)+"）</button>");return}
+  var pv=handValue(bj.player),dv=handValue(bj.dealer);
+  stage('<div class="result">'+bj.msg+'</div><div>ディーラー '+(bj.over?dv:"?")+"<br>"+bj.dealer.map(function(c,i){return cardHTML(c,!bj.over&&i===1)}).join("")+"</div>"+
+  '<div style="margin-top:8px">あなた '+pv+"<br>"+bj.player.map(function(c){return cardHTML(c)}).join("")+"</div>"+
+  (bj.over?'<button class="big open" style="width:min(320px,90%);margin-top:8px" data-act="bj-start">もう1回（'+fmt(bet)+'）</button>'
+          :'<div class="row" style="justify-content:center;margin-top:8px"><button class="chip btn-good" data-act="bj-hit">ヒット</button><button class="chip btn-blue" data-act="bj-stand">スタンド</button><button class="chip btn-pink" data-act="bj-double">ダブル</button></div>'));
+}
+function bjStart(){
+  if(busy||!placeBet(bet))return;
+  var deck=newDeck();
+  bj={deck:deck,player:[deck.pop(),deck.pop()],dealer:[deck.pop(),deck.pop()],over:false,betAmt:bet,msg:"ヒット or スタンド？"};
+  if(handValue(bj.player)===21)bjFinish(true);
+  renderBJ();
+}
+function bjFinish(natural){
+  bj.over=true;
+  var pv=handValue(bj.player);
+  if(pv<=21&&!natural){while(handValue(bj.dealer)<17)bj.dealer.push(bj.deck.pop())}
+  var dv=handValue(bj.dealer),pay=0;
+  if(pv>21)bj.msg="💥 バースト！負け…";
+  else if(natural&&dv!==21){pay=bj.betAmt*2.5;bj.msg="🎉 ブラックジャック！ +"+fmt(pay)}
+  else if(dv>21){pay=bj.betAmt*2;bj.msg="🎉 ディーラーがバースト！ +"+fmt(pay)}
+  else if(pv>dv){pay=bj.betAmt*2;bj.msg="🎉 勝ち！ +"+fmt(pay)}
+  else if(pv===dv){pay=bj.betAmt;bj.msg="🤝 引き分け（返金）"}
+  else bj.msg="😢 負け…";
+  payout(pay,bj.betAmt);
+  if(pay>bj.betAmt){sfx("win");confetti(30)}else if(pay===0)sfx("lose");
+}
+function diceRoll(){
+  if(busy||!placeBet(bet))return;busy=true;
+  var faces=["⚀","⚁","⚂","⚃","⚄","⚅"],d0=$("dice0"),d1=$("dice1");
+  d0.classList.add("rolling");d1.classList.add("rolling");
+  var iv=setInterval(function(){d0.textContent=pick(faces);d1.textContent=pick(faces)},90);
+  setTimeout(function(){
+    clearInterval(iv);d0.classList.remove("rolling");d1.classList.remove("rolling");
+    var a=1+Math.floor(Math.random()*6),b=1+Math.floor(Math.random()*6);
+    if(Math.random()<luckBonus())b=a;
+    d0.textContent=faces[a-1];d1.textContent=faces[b-1];
+    var sum=a+b,win=false,mult=2;
+    if(diceBet==="big")win=sum>=8;else if(diceBet==="small")win=sum<=6;else{win=a===b;mult=6}
+    var pay=win?bet*mult:0;var bonus=sum===S.luckyNum?bet:0;pay+=bonus;
+    payout(pay,bet);
+    $("dice-result").textContent="合計 "+sum+"！"+(win?"🎉 +"+fmt(pay):bonus?"🔢ラッキーナンバー！ +"+fmt(pay):"😢 はずれ");
+    if(pay>bet)sfx("win");else sfx("lose");busy=false;
+  },900);
+}
+function coinFlip(){
+  if(busy||!placeBet(bet))return;busy=true;
+  var el=$("bigcoin");el.classList.add("flipping");el.textContent="🪙";
+  setTimeout(function(){
+    el.classList.remove("flipping");
+    var winChance=.5+luckBonus();
+    var result=Math.random()<winChance?coinChoice:(coinChoice==="表"?"裏":"表");
+    el.textContent=result==="表"?"🪙":"⭐";
+    if(result===coinChoice){coinStreak++;var pay=bet*1.9;var extra="";
+      if(coinStreak%5===0){S.gems+=5;extra=" 💎5連勝ボーナス宝石+5"}
+      payout(pay,bet);$("coin-result").textContent="🎉 "+result+"！ +"+fmt(pay)+"（"+coinStreak+"連勝）"+extra;sfx("win");confetti(18);
+    }else{coinStreak=0;$("coin-result").textContent="😢 "+result+"…はずれ";sfx("lose")}
+    busy=false;
+  },950);
+}
+function hiloCard(){return 1+Math.floor(Math.random()*13)}
+function renderHiLo(){
+  if(!hilo||!hilo.active){
+    stage('<div class="result">次のカードは大きい？小さい？連勝でポットが増える。いつでも受け取れるよ</div><div style="font-size:54px">🃏</div><button class="big open" style="width:min(320px,90%)" data-act="hilo-start">始める（'+fmt(bet)+"）</button>");return;
+  }
+  var label=hilo.card===1?"A":hilo.card===11?"J":hilo.card===12?"Q":hilo.card===13?"K":hilo.card;
+  stage('<div class="result">'+hilo.msg+'</div><div><span class="pcard" style="width:72px;height:100px;font-size:30px"><span>'+label+'</span><span>♠</span></span></div>'+
+  "<p>ポット <b>"+fmt(hilo.pot)+"</b>コイン／"+hilo.streak+"連勝中</p>"+
+  '<div class="row" style="justify-content:center"><button class="chip btn-good" data-act="hilo-guess" data-v="high">🔼 大きい</button><button class="chip btn-blue" data-act="hilo-guess" data-v="low">🔽 小さい</button><button class="chip btn-pink" data-act="hilo-cash">💰 受け取る</button></div>');
+}
+function hiloStart(){if(!placeBet(bet))return;hilo={card:hiloCard(),pot:bet,streak:0,active:true,betAmt:bet,msg:"次のカードは？"};renderHiLo()}
+function hiloGuess(dir){
+  if(!hilo||!hilo.active)return;
+  var next=hiloCard();
+  var win=(dir==="high"&&next>hilo.card)||(dir==="low"&&next<hilo.card);
+  if(next===hilo.card){hilo.msg="同じ数字！ポットそのまま、もう1回";renderHiLo();return}
+  hilo.card=next;
+  if(win){hilo.streak++;hilo.pot=Math.round(hilo.pot*1.8);hilo.msg="🎉 正解！ポットが増えた";sfx("coin")}
+  else{hilo.active=false;hilo.msg="😢 はずれ…ポット没収";sfx("lose");stage('<div class="result">'+hilo.msg+'</div><div style="font-size:54px">💸</div><button class="big open" style="width:min(320px,90%)" data-act="hilo-start">もう1回（'+fmt(bet)+"）</button>");return}
+  renderHiLo();
+}
+function renderLotto(){
+  if(!lotto){
+    stage('<div class="result">3つの数字を削ろう。同じ数字2つで×2、3つで×20、777で×100！</div><div class="scratch"><div>?</div><div>?</div><div>?</div></div><button class="big open" style="width:min(320px,90%)" data-act="lotto-buy">🎟️ 買う（'+fmt(bet)+"）</button>");return;
+  }
+  stage('<div class="result">'+lotto.msg+'</div><div class="scratch">'+lotto.nums.map(function(n,i){return '<div class="'+(i<lotto.revealed?"open":"")+'">'+(i<lotto.revealed?n:"?")+"</div>"}).join("")+"</div>"+
+  (lotto.revealed<3?'<button class="big open" style="width:min(320px,90%)" data-act="lotto-scratch">✨ 削る</button>'
+                   :'<button class="big open" style="width:min(320px,90%)" data-act="lotto-buy">🎟️ もう1枚（'+fmt(bet)+"）</button>"));
+}
+function lottoBuy(){
+  if(!placeBet(bet))return;
+  var nums=[1+Math.floor(Math.random()*9),1+Math.floor(Math.random()*9),1+Math.floor(Math.random()*9)];
+  if(Math.random()<.06+luckBonus())nums[2]=nums[1];
+  if(Math.random()<.015)nums=[7,7,7];
+  lotto={nums:nums,revealed:0,betAmt:bet,msg:"タップして削ろう！"};renderLotto();
+}
+function lottoScratch(){
+  if(!lotto||lotto.revealed>=3)return;
+  lotto.revealed++;sfx("pop");
+  if(lotto.revealed===3){
+    var n=lotto.nums,pay=0;
+    if(n[0]===7&&n[1]===7&&n[2]===7)pay=lotto.betAmt*100;
+    else if(n[0]===n[1]&&n[1]===n[2])pay=lotto.betAmt*20;
+    else if(n[0]===n[1]||n[1]===n[2]||n[0]===n[2])pay=lotto.betAmt*2;
+    payout(pay,lotto.betAmt);
+    lotto.msg=pay?"🎉 当たり！ +"+fmt(pay):"😢 はずれ…";
+    if(pay>lotto.betAmt){sfx("win");confetti(pay>lotto.betAmt*10?60:26)}else sfx("lose");
+  }
+  renderLotto();
+}
+function raceStart(){
+  if(busy||!placeBet(bet))return;busy=true;
+  var odds=[2.2,3.2,6,4.5],speeds=[1,0.82,0.55,0.68];
+  var pos=[0,0,0,0];
+  $("race-result").textContent="🏇 スタート！";
+  var iv=setInterval(function(){
+    for(var i=0;i<4;i++){pos[i]+=rand(1.2,4.6)*speeds[i]+(Math.random()<.12?rand(2,6):0);
+      var el=$("runner"+i);if(el)el.style.left=Math.min(88,pos[i])+"%";}
+    beep(rand(500,700),.03,"triangle",.02);
+    var winner=pos.indexOf(Math.max.apply(null,pos));
+    if(pos[winner]>=88){
+      clearInterval(iv);busy=false;
+      var names=["🐎サラブレッド","🦄ユニコーン","🐢カメ仙人","🚀ロケット馬"];
+      if(winner===racePick){var pay=bet*odds[winner];payout(pay,bet);$("race-result").textContent="🎉 "+names[winner]+"優勝！ +"+fmt(pay);sfx("win");confetti(36)}
+      else{$("race-result").textContent="🏁 "+names[winner]+"優勝…はずれ";sfx("lose")}
+    }
+  },170);
+}
+function pachiDrop(){
+  if(busy||!placeBet(bet))return;busy=true;
+  var ball=$("pball"),x=50,y=4,step=0;
+  var iv=setInterval(function(){
+    step++;y+=24;x+=pick([-7,-3.5,0,3.5,7])+(50-x)*.03;x=Math.max(4,Math.min(94,x));
+    if(ball){ball.style.left=x+"%";ball.style.top=y+"px"}
+    beep(rand(800,1200),.04,"sine",.03);
+    if(step>=7){
+      clearInterval(iv);busy=false;
+      var slot=Math.min(4,Math.floor(x/20)),mults=[0,1,5,1,.5],pay=bet*mults[slot];
+      payout(pay,bet);
+      $("pachi-result").textContent=pay>bet?"🎉 ×"+mults[slot]+"！ +"+fmt(pay):pay===bet?"返金（×1）":pay>0?"×0.5で +"+fmt(pay):"😢 ×0 はずれ…";
+      if(pay>bet){sfx("win");confetti(30)}else if(pay===0)sfx("lose");
+    }
+  },240);
+}
+function jankenPlay(choice){
+  if(busy||!placeBet(bet))return;
+  var hands=["✊","✌️","✋"],cpu=pick(hands);
+  if(Math.random()<luckBonus())cpu=choice==="✊"?"✌️":choice==="✌️"?"✋":"✊";
+  $("janken-face").textContent=cpu;
+  var win=(choice==="✊"&&cpu==="✌️")||(choice==="✌️"&&cpu==="✋")||(choice==="✋"&&cpu==="✊");
+  if(choice===cpu){payout(bet,bet);$("janken-result").textContent="🤝 あいこ（返金）"}
+  else if(win){payout(bet*2,bet);$("janken-result").textContent="🎉 勝ち！ +"+fmt(bet*2);sfx("win");confetti(20)}
+  else{$("janken-result").textContent="😢 負け…";sfx("lose")}
+}
+var gachaFree=0;
+function gachaDraw(useGem){
+  if(gachaFree>0)gachaFree--;
+  else if(useGem){if(S.gems<3){toast("💎 宝石が足りない");return}S.gems-=3}
+  else if(!spend(300)){toast("🪙 コインが足りない（300必要）");return}
+  S.stats.gacha++;
+  var roll=Math.random(),rar=roll<.05?"SSR":roll<.2?"SR":roll<.55?"R":"N";
+  var pool=COLLECTION.filter(function(c){return c.rar===rar});
+  var c=pick(pool);
+  var dup=!!S.collection[c.id];
+  if(dup){var g=rar==="SSR"?10:rar==="SR"?5:rar==="R"?2:1;S.gems+=g;toast("🎁 "+c.icon+c.name+"（重複→宝石+"+g+"）")}
+  else{S.collection[c.id]=true;if(!S.mascot)S.mascot=c.id;toast("🎁 "+rar+" "+c.icon+c.name+" ゲット！売上+"+Math.round(c.boost*100)+"%")}
+  var icon=$("gacha-icon");if(icon)icon.textContent=c.icon;
+  var res=$("gacha-result");if(res)res.textContent=rar+" "+c.icon+" "+c.name+(dup?"（重複）":" NEW!");
+  sfx(rar==="SSR"||rar==="SR"?"win":"coin");if(rar==="SSR"||rar==="SR")confetti(44);
+  checkAchievements();renderHeader();renderScene();
+}
+/* ============ ミニゲーム ============ */
+var PLAY_GAMES=[["timing","🎯","タイミング"],["reaction","⚡","反応速度"],["memory","🧠","記憶"],["math","🧮","暗算"],["guess","🔢","数字当て"],["fishing","🎣","釣り"],["crane","🕹️","クレーン"],["mole","🐹","もぐら"],["quiz","❓","クイズ"]];
+var miniTimers=[];
+function every(fn,ms){var id=setInterval(fn,ms);miniTimers.push(id);return id}
+function later(fn,ms){var id=setTimeout(fn,ms);miniTimers.push(id);return id}
+function clearMini(){miniTimers.forEach(function(id){clearInterval(id);clearTimeout(id)});miniTimers=[]}
+function miniReward(base,label){
+  var v=Math.round(base*(1+S.level*.12)+totalIncome()*.03);
+  gain(v);S.stats.miniWins++;addXP(6);sfx("win");confetti(20);
+  toast("🎉 "+label+" +"+fmt(v)+"コイン！");checkAchievements();renderHeader();return v;
+}
+function playHTML(){
+  return '<div class="card"><h3>🎲 ミニゲーム <span class="muted">勝つとコイン＆XP。レベルが上がると報酬UP</span></h3>'+
+  '<div class="grid3">'+PLAY_GAMES.map(function(g){return '<button class="chip '+(playGame===g[0]?"on":"")+'" data-act="play-game" data-v="'+g[0]+'">'+g[1]+" "+g[2]+"</button>"}).join("")+"</div></div>"+
+  '<div id="play-stage"></div>';
+}
+function pstage(html){var el=$("play-stage");if(el)el.innerHTML='<div class="stage">'+html+"</div>"}
+var timingPos=0,timingDir=1,reactionState="idle",reactionAt=0,memorySeq=[],memoryInput=[],memoryBusy=false,guessNum=0,guessLeft=0,fishState="idle",clawPos=0,clawDir=1,clawPrize=50,moleScore=0,moleLeft=0,mathQ=null,quizQ=null;
+function renderPlayStage(){
+  clearMini();
+  if(playGame==="timing"){
+    pstage('<div class="result" id="timing-result">真ん中の緑で止めよう！</div><div class="timingbar"><div class="marker" id="timing-marker"></div></div><button class="big open" style="width:min(320px,90%)" data-act="timing-stop">🎯 ストップ！</button>');
+    timingPos=0;timingDir=1;
+    every(function(){timingPos+=timingDir*2.4;if(timingPos>=99||timingPos<=1)timingDir*=-1;var m=$("timing-marker");if(m)m.style.left=timingPos+"%"},16);
+  }else if(playGame==="reaction"){
+    reactionState="idle";
+    pstage('<div class="result" id="reaction-result">緑になったらすぐタップ！</div><button class="reactbox" id="reactbox" style="background:#2f7de1" data-act="reaction-tap">タップでスタート</button>');
+  }else if(playGame==="memory"){
+    pstage('<div class="result" id="memory-result">光る順番を覚えて同じ順に押そう</div><div class="padgrid">'+[["🔴","#e5484d"],["🔵","#2f7de1"],["🟢","#18a957"],["🟡","#f5a300"]].map(function(p,i){return '<button class="pad" id="pad'+i+'" style="background:'+p[1]+';color:'+p[1]+'" data-act="memory-pad" data-v="'+i+'">'+p[0]+"</button>"}).join("")+'</div><button class="big open" style="width:min(320px,90%)" data-act="memory-start">🧠 スタート</button>');
+  }else if(playGame==="math"){
+    var a=3+Math.floor(Math.random()*40),b=3+Math.floor(Math.random()*40),op=pick(["+","×","-"]);
+    var ans=op==="+"?a+b:op==="×"?a*b:a-b;
+    var opts=[ans,ans+pick([1,2,10,-1,-2]),ans+pick([5,20,-5]),ans+pick([3,11,-3])].sort(function(){return Math.random()-.5});
+    mathQ={ans:ans};
+    pstage('<div class="result">'+a+" "+op+" "+b+" = ?</div><div class='grid2' style='max-width:320px;margin:10px auto'>"+opts.map(function(o){return '<button class="chip" style="font-size:19px" data-act="math-answer" data-v="'+o+'">'+o+"</button>"}).join("")+"</div>");
+  }else if(playGame==="guess"){
+    guessNum=1+Math.floor(Math.random()*20);guessLeft=5;
+    pstage('<div class="result" id="guess-result">1〜20の数字を当てよう（あと5回）</div><div class="row" style="justify-content:center"><input id="guess-input" type="number" min="1" max="20" style="width:110px;font-size:19px" placeholder="数字"><button class="chip btn-main" data-act="guess-submit">答える</button></div>');
+  }else if(playGame==="fishing"){
+    fishState="idle";
+    pstage('<div class="result" id="fish-result">竿を投げて、魚がかかったらすぐタップ！</div><div class="fishpond" id="fish-icon">🎣🌊</div><button class="big open" style="width:min(320px,90%)" data-act="fish-tap" id="fish-btn">🎣 竿を投げる</button>');
+  }else if(playGame==="crane"){
+    clawPos=0;clawDir=1;clawPrize=15+Math.random()*70;
+    pstage('<div class="result" id="crane-result">クレーンを景品の真上で止めよう！</div><div class="clawtrack"><div class="claw" id="claw">🕹️</div><div class="clawprize" style="left:'+clawPrize+'%">🧸</div></div><button class="big open" style="width:min(320px,90%)" data-act="crane-stop">⬇️ 下ろす！</button>');
+    every(function(){clawPos+=clawDir*1.5;if(clawPos>=97||clawPos<=3)clawDir*=-1;var c=$("claw");if(c)c.style.left=clawPos+"%"},16);
+  }else if(playGame==="mole"){
+    pstage('<div class="result" id="mole-result">15秒でもぐらを叩こう！</div><div class="molegrid">'+[0,1,2,3,4,5,6,7,8].map(function(i){return '<button class="mole" id="mole'+i+'" data-act="mole-hit" data-v="'+i+'">🕳️</button>'}).join("")+'</div><button class="big open" style="width:min(320px,90%)" data-act="mole-start">🐹 スタート</button>');
+  }else if(playGame==="quiz"){
+    quizQ=pick(QUIZ);
+    pstage('<div class="result" style="font-size:16px">'+quizQ.q+"</div><div style='display:grid;gap:7px;max-width:380px;margin:10px auto'>"+quizQ.a.map(function(a,i){return '<button class="chip" data-act="quiz-answer" data-v="'+i+'">'+a+"</button>"}).join("")+"</div>");
+  }
+}
+function timingStop(){
+  clearMini();
+  var dist=Math.abs(timingPos-50);
+  if(dist<=4)miniReward(600,"ど真ん中！");
+  else if(dist<=11)miniReward(320,"緑ゾーン！");
+  else if(dist<=24)miniReward(130,"惜しい！");
+  else{toast("😢 外れた…真ん中を狙おう");sfx("lose")}
+  later(renderPlayStage,900);
+}
+function reactionTap(){
+  var box=$("reactbox"),res=$("reaction-result");
+  if(reactionState==="idle"){
+    reactionState="waiting";box.style.background="#e5484d";box.textContent="まだ…緑になるまで待って";
+    later(function(){if(reactionState!=="waiting")return;reactionState="ready";reactionAt=Date.now();box.style.background="#18a957";box.textContent="今だ！タップ！"},rand(1200,3600));
+  }else if(reactionState==="waiting"){
+    clearMini();reactionState="idle";box.style.background="#2f7de1";box.textContent="早すぎ！タップで再挑戦";res.textContent="😢 フライング！";sfx("lose");
+  }else if(reactionState==="ready"){
+    var ms=Date.now()-reactionAt;reactionState="idle";
+    box.style.background="#2f7de1";box.textContent=ms+"ms！タップで再挑戦";
+    if(ms<260)miniReward(550,"神反応 "+ms+"ms！");
+    else if(ms<400)miniReward(320,"速い！"+ms+"ms");
+    else if(ms<650)miniReward(150,ms+"ms");
+    else{res.textContent="🐢 "+ms+"ms…もう少し速く！";sfx("lose");return}
+    res.textContent="⚡ "+ms+"ms！";
+  }
+}
+function memoryStart(){
+  memorySeq=[];memoryInput=[];
+  var len=3+Math.floor(Math.random()*3);
+  for(var i=0;i<len;i++)memorySeq.push(Math.floor(Math.random()*4));
+  memoryBusy=true;$("memory-result").textContent="よく見てね…";
+  memorySeq.forEach(function(p,i){
+    later(function(){var el=$("pad"+p);if(el){el.classList.add("lit");beep(440+p*140,.18,"sine",.08)}},650*(i+1));
+    later(function(){var el=$("pad"+p);if(el)el.classList.remove("lit")},650*(i+1)+420);
+  });
+  later(function(){memoryBusy=false;var r=$("memory-result");if(r)r.textContent="同じ順番に押して！（"+memorySeq.length+"個）"},650*(len+1));
+}
+function memoryPad(i){
+  if(memoryBusy||!memorySeq.length)return;
+  var el=$("pad"+i);if(el){el.classList.add("lit");setTimeout(function(){el.classList.remove("lit")},220)}
+  beep(440+i*140,.15,"sine",.08);
+  memoryInput.push(i);
+  var idx=memoryInput.length-1;
+  if(memoryInput[idx]!==memorySeq[idx]){$("memory-result").textContent="😢 間違えた…もう1回！";memorySeq=[];sfx("lose");return}
+  if(memoryInput.length===memorySeq.length){miniReward(180+memorySeq.length*90,"記憶成功！");memorySeq=[];$("memory-result").textContent="🎉 正解！"}
+}
+function fishTap(){
+  var btn=$("fish-btn"),res=$("fish-result"),icon=$("fish-icon");
+  if(fishState==="idle"){
+    fishState="waiting";btn.textContent="…待つ";res.textContent="魚が来るのを待って…";icon.textContent="🎣🌊";
+    later(function(){
+      if(fishState!=="waiting")return;fishState="bite";icon.textContent="🐟💦";res.textContent="かかった！今タップ！";btn.textContent="🎣 引く！";beep(900,.15,"square",.07);
+      later(function(){if(fishState==="bite"){fishState="idle";icon.textContent="🌊";res.textContent="😢 逃げられた…";btn.textContent="🎣 竿を投げる";sfx("lose")}},750);
+    },rand(1400,4200));
+  }else if(fishState==="waiting"){
+    clearMini();fishState="idle";res.textContent="😢 早すぎて魚が逃げた";btn.textContent="🎣 竿を投げる";sfx("lose");
+  }else if(fishState==="bite"){
+    clearMini();fishState="idle";
+    var fish=pick([["🐟","アジ",160],["🐠","熱帯魚",320],["🦑","イカ",420],["🐙","タコ",560],["🦈","サメ！",1100],["🐳","クジラ！？",2200]]);
+    icon.textContent=fish[0];btn.textContent="🎣 もう1回";
+    miniReward(fish[2],fish[1]+"を釣った！");res.textContent=fish[0]+" "+fish[1]+"ゲット！";
+  }
+}
+function craneStop(){
+  clearMini();
+  var dist=Math.abs(clawPos-clawPrize);
+  if(dist<=5)miniReward(800,"景品ゲット！🧸");
+  else if(dist<=12)miniReward(300,"かすって景品が落ちた！");
+  else{toast("😢 空振り…");sfx("lose")}
+  later(renderPlayStage,1000);
+}
+function moleStart(){
+  clearMini();moleScore=0;moleLeft=15;
+  var active={};
+  every(function(){
+    var i=Math.floor(Math.random()*9);active[i]=true;
+    var el=$("mole"+i);if(el)el.textContent=Math.random()<.12?"💎":"🐹";
+    later(function(){active[i]=false;var e=$("mole"+i);if(e)e.textContent="🕳️"},820);
+  },480);
+  every(function(){
+    moleLeft--;var r=$("mole-result");if(r)r.textContent="残り"+moleLeft+"秒／スコア "+moleScore;
+    if(moleLeft<=0){clearMini();if(moleScore>=8)miniReward(moleScore*55,"もぐら"+moleScore+"匹！");else{toast("🐹 "+moleScore+"匹！8匹以上で報酬だよ");sfx("lose")}later(renderPlayStage,1100)}
+  },1000);
+  window._moleActive=active;
+}
+function moleHit(i){
+  var el=$("mole"+i);if(!el)return;
+  if(el.textContent==="🐹"){moleScore++;el.textContent="💫";beep(700,.06,"square",.05)}
+  else if(el.textContent==="💎"){moleScore+=3;S.gems+=1;el.textContent="✨";toast("💎 宝石+1！");renderHeader()}
+  var r=$("mole-result");if(r)r.textContent="残り"+moleLeft+"秒／スコア "+moleScore;
+}
+/* ============ 投資 ============ */
+function sparkSVG(hist){
+  var min=Math.min.apply(null,hist),max=Math.max.apply(null,hist),range=(max-min)||1;
+  var pts=hist.map(function(v,i){return (i/(Math.max(1,hist.length-1))*100)+","+(40-(v-min)/range*34)}).join(" ");
+  var up=hist[hist.length-1]>=hist[0];
+  return '<svg class="spark" viewBox="0 0 100 44" preserveAspectRatio="none"><polyline points="'+pts+'" fill="none" stroke="'+(up?"#18a957":"#e5484d")+'" stroke-width="2.5"/></svg>';
+}
+function investHTML(){
+  var loanMax=5000+S.level*4000+S.fame*120;
+  return '<div class="card"><h3>📈 株 <span class="muted">価格は数秒ごとに変動。翌日に配当が出る銘柄もあるよ</span></h3><div class="grid2m">'+
+  STOCKS.map(function(s){
+    var st=S.stocks[s.id],prev=st.hist.length>1?st.hist[st.hist.length-2]:st.price;
+    var diff=prev?((st.price-prev)/prev*100):0;
+    var profit=st.hold?Math.round((st.price-st.avg)*st.hold):0;
+    return '<div style="background:var(--panel2);border-radius:13px;padding:8px"><b>'+s.icon+" "+s.name+'</b><br><span style="font-size:17px;font-weight:800">🪙'+fmt(st.price)+'</span> <span class="'+(diff>=0?"up":"down")+'">'+(diff>=0?"▲":"▼")+Math.abs(diff).toFixed(1)+"%</span>"+
+    sparkSVG(st.hist)+
+    '<small class="muted">保有 '+st.hold+"株"+(st.hold?"（平均"+fmt(st.avg)+"／損益 "+(profit>=0?"+":"")+fmt(profit)+"）":"")+(s.div?"／配当 "+(s.div*100).toFixed(1)+"%":"／配当なし")+"</small>"+
+    '<div class="row" style="margin-top:5px"><button class="chip btn-good grow" data-act="stock-buy" data-v="'+s.id+':1">1株買う</button><button class="chip btn-good grow" data-act="stock-buy" data-v="'+s.id+':10">10株</button><button class="chip grow" data-act="stock-sell" data-v="'+s.id+'" '+(st.hold?"":"disabled")+">全部売る</button></div></div>";
+  }).join("")+"</div></div>"+
+  '<div class="grid2m">'+
+  '<div class="card" style="margin:0"><h3>🏦 銀行</h3><p>預金 <b>🪙'+fmt(S.bank)+'</b>（翌日に利息2%）<br>ローン <b>🪙'+fmt(S.loan)+'</b>（翌日に利息5%／上限 '+fmt(loanMax)+'）</p>'+
+  '<div class="row"><button class="chip grow" data-act="bank-deposit" data-v="0.5">半分預ける</button><button class="chip grow" data-act="bank-deposit" data-v="1">全部預ける</button><button class="chip grow" data-act="bank-withdraw">全部引き出す</button></div>'+
+  '<div class="row" style="margin-top:6px"><button class="chip grow" data-act="loan-borrow">💸 借りる（上限まで）</button><button class="chip grow" data-act="loan-repay" '+(S.loan?"":"disabled")+">返す</button></div></div>"+
+  '<div class="card" style="margin:0"><h3>💱 両替</h3><p class="muted">宝石はガチャや実績でも手に入るよ</p>'+
+  '<div class="row"><button class="chip grow" data-act="exchange" data-v="g2c">💎1 → 🪙'+fmt(400+S.level*40)+'</button><button class="chip grow" data-act="exchange" data-v="c2g">🪙'+fmt(900+S.level*60)+" → 💎1</button></div>"+
+  '<h4>🎁 福袋</h4><button class="chip btn-pink" style="width:100%" data-act="fukubukuro">🧧 福袋を開ける 🪙1,000（アイテム3個＋おまけ）</button></div></div>'+
+  '<div class="card"><h3>🏠 資産（自動収入）</h3><div class="grid2m">'+ASSETS.map(function(a){
+    var n=S.assets[a.id],cost=Math.round(a.cost*Math.pow(1.6,n));
+    return '<button class="chip" style="text-align:left" data-act="buy-asset" data-v="'+a.id+'">'+a.icon+" <b>"+a.name+"</b> ×"+n+'<br><small>自動 +'+fmt(a.per)+"/秒</small><br><span class='price'>🪙"+fmt(cost)+"</span></button>";
+  }).join("")+"</div></div>"+
+  '<div class="card"><h3>🔬 研究（永続ボーナス）</h3><div class="grid2m">'+RESEARCH.map(function(r){
+    var owned=S.research[r.id];
+    return '<button class="chip" style="text-align:left" data-act="research" data-v="'+r.id+'" '+(owned?"disabled":"")+">"+r.icon+" <b>"+r.name+"</b>"+(owned?" ✅":"")+'<br><small>'+r.desc+"</small>"+(owned?"":'<br><span class="price">🪙'+fmt(r.cost)+"</span>")+"</button>";
+  }).join("")+"</div></div>";
+}
+function tickStocks(){
+  STOCKS.forEach(function(s){
+    var st=S.stocks[s.id];
+    var drift=(Math.random()-.495)*2*s.vol+(S.boom&&shopDef(S.boom).icon===s.icon?.01:0);
+    st.price=Math.max(5,Math.round(st.price*(1+drift)));
+    st.hist.push(st.price);st.hist=st.hist.slice(-24);
+  });
+  if(tab==="invest")renderPanel();
+}
+/* ============ 図鑑 ============ */
+function dexHTML(){
+  var sub=[["missions","🎯 ミッション"],["achievements","🏆 実績"],["collection","🎁 コレクション"],["shop","🛒 アイテム屋"],["more","⚙️ その他"]];
+  var head='<div class="row" style="margin:7px 0">'+sub.map(function(s){return '<button class="chip grow '+(dexTab===s[0]?"on":"")+'" data-act="dex-tab" data-v="'+s[0]+'">'+s[1]+"</button>"}).join("")+"</div>";
+  if(dexTab==="missions"){
+    return head+'<div class="card"><h3>🎯 ミッション（達成 '+Object.keys(S.missionsClaimed).length+" / "+MISSIONS.length+'）</h3>'+
+    MISSIONS.map(function(m){
+      var cur=Math.min(statVal(m.key),m.target),done=cur>=m.target,claimed=S.missionsClaimed[m.id];
+      return '<div class="mission"><div class="grow"><b>'+(claimed?"✅ ":"")+m.label+'</b><div class="bar"><i style="width:'+(cur/m.target*100)+'%"></i></div><small class="muted">'+fmt(cur)+" / "+fmt(m.target)+"　報酬 "+fmt(m.reward)+'コイン</small></div>'+
+      (claimed?'<span class="badge">受取済</span>':'<button class="chip '+(done?"btn-good":"")+'" data-act="claim-mission" data-v="'+m.id+'" '+(done?"":"disabled")+">受け取る</button>")+"</div>";
+    }).join("")+"</div>";
+  }
+  if(dexTab==="achievements"){
+    return head+'<div class="card"><h3>🏆 実績（達成 '+Object.keys(S.achieved).length+" / "+ACHIEVEMENTS.length+'）<span class="muted">達成すると自動で宝石がもらえる</span></h3>'+
+    ACHIEVEMENTS.map(function(a){
+      var cur=Math.min(statVal(a.key),a.target),done=S.achieved[a.id];
+      return '<div class="mission"><div class="grow"><b>'+(done?"🏆 ":"🔒 ")+a.label+'</b><div class="bar"><i style="width:'+(cur/a.target*100)+'%"></i></div><small class="muted">'+fmt(cur)+" / "+fmt(a.target)+"　報酬 💎"+a.gems+"</small></div>"+(done?'<span class="badge">達成</span>':"")+"</div>";
+    }).join("")+"</div>";
+  }
+  if(dexTab==="collection"){
+    return head+'<div class="card"><h3>🎁 コレクション '+collectionCount()+" / "+COLLECTION.length+' <span class="muted">タップでマスコット装備（売上UP）</span></h3><div class="collgrid">'+
+    COLLECTION.map(function(c){
+      var owned=S.collection[c.id];
+      return '<button class="coll '+(owned?"":"locked")+(S.mascot===c.id?" equipped":"")+'" data-act="equip" data-v="'+c.id+'" '+(owned?"":"disabled")+'><span class="ci">'+(owned?c.icon:"❓")+'</span><b style="font-size:12px">'+(owned?c.name:"？？？")+'</b><br><span class="rar r-'+c.rar+'">'+c.rar+'</span><br><small class="muted">売上+'+Math.round(c.boost*100)+"%</small>"+(S.mascot===c.id?'<br><span class="badge hot">装備中</span>':"")+"</button>";
+    }).join("")+'</div><button class="chip btn-main" style="width:100%;margin-top:8px" data-act="goto-casino" data-v="gacha">🎁 ガチャを回しに行く</button></div>';
+  }
+  if(dexTab==="shop"){
+    return head+'<div class="card"><h3>🛒 アイテム屋</h3><div class="grid2m">'+ITEMS.map(function(it){
+      return '<button class="chip" style="text-align:left" data-act="buy-item" data-v="'+it.id+'">'+it.icon+" <b>"+it.name+"</b> ×"+(S.items[it.id]||0)+'<br><small>'+it.desc+'</small><br><span class="price">🪙'+fmt(it.price)+"</span></button>";
+    }).join("")+"</div></div>"+itemRowHTML();
+  }
+  var prestigeGain=Math.floor(Math.sqrt(S.stats.earned/500000));
+  var histMax=Math.max.apply(null,S.history.map(function(h){return h.earned}).concat([1]));
+  return head+
+  '<div class="card"><h3>📊 統計</h3><div class="grid4">'+
+   [["日数",S.day+"日"],["レベル",S.level],["称号",title()],["人気度",fmt(S.fame)],
+    ["営業回数",fmt(S.stats.opens)],["呼び込み",fmt(S.stats.taps)],["累計売上",fmt(S.stats.earned)],["累計支出",fmt(S.stats.spent)],
+    ["来店客数",fmt(S.stats.customers)],["カジノ勝利",fmt(S.stats.casinoWins)],["カジノ最大勝ち",fmt(S.stats.bigWin)],["ミニゲーム勝利",fmt(S.stats.miniWins)],
+    ["ガチャ",fmt(S.stats.gacha)],["黄金客",fmt(S.stats.golden)],["最大コンボ",fmt(S.stats.comboMax)],["転生回数",fmt(S.stats.prestiges)]]
+   .map(function(x){return '<div style="background:var(--panel2);border-radius:11px;padding:7px;text-align:center"><small class="muted">'+x[0]+"</small><br><b>"+x[1]+"</b></div>"}).join("")+
+   (S.history.length?'<h4>📈 累計売上の推移</h4><div style="display:flex;align-items:flex-end;gap:3px;height:74px">'+S.history.map(function(h){return '<div title="'+h.day+'日目" style="flex:1;background:linear-gradient(180deg,var(--accent2),var(--accent));border-radius:5px 5px 0 0;height:'+Math.max(6,h.earned/histMax*100)+'%"></div>'}).join("")+"</div>":"")+
+  "</div>"+
+  '<div class="card"><h3>⭐ 転生</h3><p>お店とコインをリセットして「スター」を得る。スター1つで全売上+25%（永続）。コレクション・実績・研究は残るよ。<br>今転生すると <b>★+'+prestigeGain+"</b>（累計売上50万ごとに増える）</p>"+
+  '<button class="chip btn-purple" data-act="prestige" '+(prestigeGain<1?"disabled":"")+">⭐ 転生する"+(prestigeGain<1?"（累計売上50万で解放）":"")+"</button></div>"+
+  '<div class="card"><h3>🎨 テーマ＆設定</h3><div class="row">'+Object.keys(THEMES).map(function(k){return '<button class="chip '+(S.theme===k?"on":"")+'" data-act="theme" data-v="'+k+'">'+THEMES[k].n+"</button>"}).join("")+"</div>"+
+  '<div class="row" style="margin-top:7px"><button class="chip grow" data-act="toggle-sound">🔊 効果音：'+(S.sound?"ON":"OFF")+'</button><button class="chip grow" data-act="toggle-vibrate">📳 バイブ：'+(S.vibrate?"ON":"OFF")+'</button><button class="chip grow" data-act="help">❓ あそびかた</button></div>'+
+  '<p class="muted">キーボード：<span class="kbd">Space</span> 営業／<span class="kbd">C</span> 呼び込み／<span class="kbd">1</span>〜<span class="kbd">6</span> タブ切替</p></div>'+
+  '<div class="card"><h3>💾 引き継ぎコード</h3><p class="muted">コードをコピーしてメモしておくと、別の端末や次回に続きから遊べるよ。</p>'+
+  '<textarea class="code" id="save-code" placeholder="ここにコードが表示される／貼り付けて読み込む"></textarea>'+
+  '<div class="row" style="margin-top:6px"><button class="chip grow btn-main" data-act="export-save">コードを作る</button><button class="chip grow" data-act="copy-save">コピー</button><button class="chip grow btn-blue" data-act="import-save">読み込む</button></div></div>'+
+  '<div class="card"><h3>✨ 機能図鑑（全'+FEATURES.length+'個）</h3><div class="featgrid">'+FEATURES.map(function(f,i){return "<div>"+(i+1)+". "+f+"</div>"}).join("")+"</div></div>"+
+  '<div class="card"><h3>⚠️ リセット</h3><button class="chip btn-danger" data-act="reset">最初からやり直す</button></div>';
+}
+function exportSave(){
+  try{return btoa(unescape(encodeURIComponent(JSON.stringify(S))))}catch(e){return ""}
+}
+function importSave(code){
+  try{
+    var data=JSON.parse(decodeURIComponent(escape(atob(code.trim()))));
+    var base=defaultState();
+    Object.keys(base).forEach(function(k){if(data[k]!==undefined)base[k]=data[k]});
+    SHOPS.forEach(function(s){if(!base.shops[s.id])base.shops[s.id]=defaultState().shops[s.id]});
+    S=base;combo=0;feverUntil=0;bj=null;hilo=null;lotto=null;
+    toast("💾 読み込み完了！続きから遊べるよ");renderAll();return true;
+  }catch(e){toast("😢 コードが読み込めなかった…");return false}
+}
+function doPrestige(){
+  var gainStars=Math.floor(Math.sqrt(S.stats.earned/500000));
+  if(gainStars<1)return;
+  var keep={stars:S.stars+gainStars,collection:S.collection,mascot:S.mascot,achieved:S.achieved,research:S.research,theme:S.theme,sound:S.sound,vibrate:S.vibrate,pet:S.pet,gems:S.gems,level:S.level,xp:S.xp,stats:S.stats};
+  keep.stats.prestiges++;
+  var fresh=defaultState();
+  Object.keys(keep).forEach(function(k){fresh[k]=keep[k]});
+  fresh.stats.earned=0;fresh.fame=Math.floor(S.fame/2);
+  S=fresh;combo=0;feverUntil=0;
+  toast("⭐ 転生完了！スター★"+S.stars+"で売上+"+(S.stars*25)+"%");logMsg("転生した（★"+S.stars+"）");
+  sfx("level");confetti(70);closeModal();renderAll();
+}
+/* ============ 描画まとめ＆操作 ============ */
+function renderPanel(){
+  var el=$("panel");
+  if(tab==="home")el.innerHTML=homeHTML();
+  else if(tab==="shops")el.innerHTML=shopsHTML();
+  else if(tab==="casino"){el.innerHTML=casinoHTML();renderCasinoStage()}
+  else if(tab==="play"){el.innerHTML=playHTML();renderPlayStage()}
+  else if(tab==="invest")el.innerHTML=investHTML();
+  else if(tab==="dex")el.innerHTML=dexHTML();
+}
+function renderAll(){renderHeader();renderTabs();renderScene();renderPanel()}
+function insufficient(){toast("🪙 コインが足りない！営業やカジノで稼ごう");sfx("lose")}
+function useItem(id){
+  if(!(S.items[id]>0))return;
+  var it=ITEMS.filter(function(x){return x.id===id})[0];
+  S.items[id]--;
+  if(id==="drink"){S.energy=Math.min(maxEnergy(),S.energy+5);toast("🥤 体力+5！")}
+  else if(id==="charm"){S.luckToday+=25;toast("🍀 今日の運+25！カジノとクリティカルが当たりやすく")}
+  else if(id==="adticket"){S.fame+=15;toast("📣 人気度+15！")}
+  else if(id==="fever"){feverUntil=Date.now()+20000;toast("🔥 フィーバー20秒！売上2倍");confetti(36)}
+  else if(id==="coupon"){S.couponOn=true;toast("🎟️ 次の開店・強化が半額！お店タブへGO")}
+  else if(id==="timeskip"){var v=Math.round(autoPerSec()*1800+totalIncome()*2+300);gain(v);toast("⏩ タイムスキップ！ +"+fmt(v)+"コイン")}
+  else if(id==="shield"){S.items[id]++;toast("🛡️ 守りのお守りは持ってるだけで自動で守ってくれるよ");return}
+  else if(id==="gembox"){S.gems+=8;toast("💎 宝石+8！")}
+  logMsg(it.name+"を使った");sfx("win");renderAll();
+}
+function petTap(ev){
+  S.pet.happy=Math.min(100,S.pet.happy+3);S.pet.xp+=2;
+  if(S.pet.xp>=S.pet.lv*30){S.pet.xp=0;S.pet.lv++;toast("🐾 ペットがLv."+S.pet.lv+"になった！売上ボーナスUP");confetti(20)}
+  if(ev)floatNum(ev.clientX-10,ev.clientY-14,"💗","#ff4d8d");
+  sfx("pop");renderHeader();
+  if(tab==="home")renderPanel();
+}
+document.addEventListener("click",function(ev){
+  var btn=ev.target.closest("[data-act]");if(!btn)return;
+  var act=btn.getAttribute("data-act"),v=btn.getAttribute("data-v");
+  if(act==="modal-bg"){if(ev.target===btn)closeModal();return}
+  if(act==="close-modal")closeModal();
+  else if(act==="open-shop")doOpen(ev);
+  else if(act==="call")doCall(ev);
+  else if(act==="chest")doChest(ev);
+  else if(act==="sleep")doSleep();
+  else if(act==="tab"){tab=v;clearMini();renderAll();window.scrollTo({top:0,behavior:"smooth"})}
+  else if(act==="scene-shop"){selectedShop=v;tab="shops";renderAll()}
+  else if(act==="golden"){
+    goldenAt=0;S.stats.golden++;
+    var gv=Math.round(400+S.level*120+totalIncome()*.8);gain(gv);S.gems+=2;
+    toast("🤴💰 黄金客からチップ +"+fmt(gv)+"コイン＆宝石+2！");sfx("win");confetti(44);flyCoins(btn,10);renderAll();
+  }
+  else if(act==="pet-tap")petTap(ev);
+  else if(act==="pet-feed"){
+    var cost=80+S.pet.lv*40;
+    if(!spend(cost)){insufficient();return}
+    S.pet.happy=Math.min(100,S.pet.happy+30);S.pet.xp+=12;
+    if(S.pet.xp>=S.pet.lv*30){S.pet.xp=0;S.pet.lv++;toast("🐾 ペットがLv."+S.pet.lv+"になった！")}
+    else toast("🍖 ごきげん度アップ！");
+    sfx("coin");renderAll();
+  }
+  else if(act==="daily-bonus"){
+    if(S.dailyBonus)return;S.dailyBonus=true;
+    var dv=Math.round(500+S.day*80+totalIncome()*.5);gain(dv);S.gems+=3;
+    toast("🎁 デイリーボーナス +"+fmt(dv)+"コイン＆宝石+3");sfx("win");confetti(30);renderAll();
+  }
+  else if(act==="fortune"){
+    if(S.fortuneDone)return;S.fortuneDone=true;
+    S.fortune=pick(FORTUNES.concat(FORTUNES.slice(1)));
+    toast("🔮 今日の運勢は「"+S.fortune.n+"」運+"+S.fortune.luck+"！");logMsg("占い："+S.fortune.n);sfx("level");renderAll();
+  }
+  else if(act==="use-item")useItem(v);
+  else if(act==="claim-mission"){
+    var m=MISSIONS.filter(function(x){return x.id===v})[0];
+    if(m&&!S.missionsClaimed[m.id]&&statVal(m.key)>=m.target){S.missionsClaimed[m.id]=true;gain(m.reward);toast("🎯 ミッション報酬 +"+fmt(m.reward)+"コイン！");sfx("win");confetti(24);renderAll()}
+  }
+  else if(act==="goto-dex"){tab="dex";dexTab=v;renderAll()}
+  else if(act==="goto-casino"){tab="casino";casinoGame=v;renderAll()}
+  /* お店 */
+  else if(act==="select-shop"){selectedShop=v;renderPanel()}
+  else if(act==="buy-shop"){
+    var d=shopDef(v),cost=applyCoupon(d.cost);
+    if(!spend(cost)){insufficient();return}
+    if(S.couponOn)S.couponOn=false;
+    S.shops[v].owned=true;S.fame+=5;addXP(20);
+    toast("🎉 "+d.icon+d.name+" 開店！");logMsg(d.name+"を開店");sfx("level");confetti(50);checkAchievements();renderAll();
+  }
+  else if(act==="toggle-open"){S.shops[v].open=!S.shops[v].open;toast(S.shops[v].open?"🏪 営業再開！":"😴 休業したよ");renderAll()}
+  else if(act==="rename"){
+    var input=$("nick-input");if(input){S.shops[v].nick=input.value.replace(/[<>&"]/g,"").trim().slice(0,12);toast("✏️ 店名を変更したよ");renderAll()}
+  }
+  else if(act==="price"){var p=v.split(":");S.shops[p[0]].price=parseInt(p[1],10);toast("💲 価格を「"+PRICE_MODES[S.shops[p[0]].price].n+"」にしたよ");renderAll()}
+  else if(act==="upgrade"){
+    var d2=shopDef(v),st=S.shops[v],c2=applyCoupon(upgradeCost(d2,st));
+    if(!spend(c2)){insufficient();return}
+    if(S.couponOn)S.couponOn=false;
+    st.lv++;addXP(6);toast("⬆️ "+d2.name+" Lv."+st.lv+"！");sfx("coin");confetti(16);renderAll();
+  }
+  else if(act==="sub-up"){
+    var p2=v.split(":"),d3=shopDef(p2[0]),st3=S.shops[p2[0]],c3=applyCoupon(subCost(d3,st3[p2[1]]));
+    if(!spend(c3)){insufficient();return}
+    if(S.couponOn)S.couponOn=false;
+    st3[p2[1]]++;toast("⬆️ 強化完了！Lv."+st3[p2[1]]);sfx("coin");renderAll();
+  }
+  else if(act==="hire"){
+    var p3=v.split(":"),d4=shopDef(p3[0]),st4=S.shops[p3[0]],t=STAFF.filter(function(x){return x.id===p3[1]})[0];
+    if(!spend(staffCost(d4,st4,t))){insufficient();return}
+    st4.staff[t.id]++;toast(t.icon+" "+t.name+"を雇った！（"+st4.staff[t.id]+"人）");sfx("coin");renderAll();
+  }
+  else if(act==="skill")useSkill(v);
+  /* カジノ */
+  else if(act==="bet"){bet=parseInt(v,10);renderPanel()}
+  else if(act==="bet-max"){bet=Math.max(1,S.coins);renderPanel()}
+  else if(act==="bet-half"){bet=Math.max(1,Math.floor(S.coins/2));renderPanel()}
+  else if(act==="casino-game"){casinoGame=v;renderPanel()}
+  else if(act==="slot-spin")slotSpin();
+  else if(act==="roul-bet"){rouletteBet=v;renderCasinoStage()}
+  else if(act==="roul-spin")rouletteSpin();
+  else if(act==="bj-start")bjStart();
+  else if(act==="bj-hit"){if(bj&&!bj.over){bj.player.push(bj.deck.pop());if(handValue(bj.player)>21)bjFinish(false);renderBJ()}}
+  else if(act==="bj-stand"){if(bj&&!bj.over){bjFinish(false);renderBJ()}}
+  else if(act==="bj-double"){
+    if(bj&&!bj.over&&bj.player.length===2){
+      if(!spend(bj.betAmt)){insufficient();return}
+      bj.betAmt*=2;bj.player.push(bj.deck.pop());bjFinish(false);renderBJ();
+    }
+  }
+  else if(act==="dice-bet"){diceBet=v;renderCasinoStage()}
+  else if(act==="dice-roll")diceRoll();
+  else if(act==="coin-choice"){coinChoice=v;renderCasinoStage()}
+  else if(act==="coin-flip")coinFlip();
+  else if(act==="hilo-start")hiloStart();
+  else if(act==="hilo-guess")hiloGuess(v);
+  else if(act==="hilo-cash"){
+    if(hilo&&hilo.active){var pay=hilo.pot;hilo.active=false;payout(pay,hilo.betAmt);
+      stage('<div class="result">💰 '+fmt(pay)+'コイン受け取った！</div><div style="font-size:54px">🪙</div><button class="big open" style="width:min(320px,90%)" data-act="hilo-start">もう1回（'+fmt(bet)+"）</button>");
+      sfx("win");confetti(24)}
+  }
+  else if(act==="lotto-buy")lottoBuy();
+  else if(act==="lotto-scratch")lottoScratch();
+  else if(act==="race-pick"){racePick=parseInt(v,10);renderCasinoStage()}
+  else if(act==="race-start")raceStart();
+  else if(act==="pachi-drop")pachiDrop();
+  else if(act==="janken")jankenPlay(v);
+  else if(act==="gacha")gachaDraw(v==="gem");
+  else if(act==="gacha10"){
+    if(!spend(2700)){insufficient();return}
+    gachaFree=10;for(var i=0;i<10;i++)gachaDraw(false);
+    toast("🎁 10連ガチャ完了！コレクションは図鑑で確認");renderScene();
+  }
+  /* ミニゲーム */
+  else if(act==="play-game"){playGame=v;renderPanel()}
+  else if(act==="timing-stop")timingStop();
+  else if(act==="reaction-tap")reactionTap();
+  else if(act==="memory-start")memoryStart();
+  else if(act==="memory-pad")memoryPad(parseInt(v,10));
+  else if(act==="math-answer"){
+    if(mathQ&&parseInt(v,10)===mathQ.ans){miniReward(260,"暗算正解！");later(renderPlayStage,800)}
+    else{toast("😢 ちがうよ…");sfx("lose");later(renderPlayStage,800)}
+  }
+  else if(act==="guess-submit"){
+    var gi=$("guess-input"),gv2=gi?parseInt(gi.value,10):NaN;
+    if(isNaN(gv2)){toast("数字を入れてね");return}
+    guessLeft--;
+    if(gv2===guessNum){miniReward(200+guessLeft*110,"数字当て成功！");later(renderPlayStage,900)}
+    else if(guessLeft<=0){toast("😢 正解は "+guessNum+" でした");sfx("lose");later(renderPlayStage,1000)}
+    else{$("guess-result").textContent=(gv2<guessNum?"もっと大きい！":"もっと小さい！")+"（あと"+guessLeft+"回）";sfx("pop")}
+  }
+  else if(act==="fish-tap")fishTap();
+  else if(act==="crane-stop")craneStop();
+  else if(act==="mole-start")moleStart();
+  else if(act==="mole-hit")moleHit(parseInt(v,10));
+  else if(act==="quiz-answer"){
+    if(quizQ&&parseInt(v,10)===quizQ.ok){miniReward(300,"クイズ正解！");later(renderPlayStage,800)}
+    else{toast("😢 不正解…正解は「"+quizQ.a[quizQ.ok]+"」");sfx("lose");later(renderPlayStage,1100)}
+  }
+  /* 投資 */
+  else if(act==="stock-buy"){
+    var p4=v.split(":"),stk=S.stocks[p4[0]],qty=parseInt(p4[1],10),cost4=stk.price*qty;
+    if(!spend(cost4)){insufficient();return}
+    stk.avg=stk.hold?Math.round((stk.avg*stk.hold+cost4)/(stk.hold+qty)):stk.price;
+    stk.hold+=qty;toast("📈 "+qty+"株買ったよ");sfx("coin");renderAll();
+  }
+  else if(act==="stock-sell"){
+    var stk2=S.stocks[v];if(!stk2.hold)return;
+    var proceeds=stk2.price*stk2.hold,profit=proceeds-stk2.avg*stk2.hold;
+    if(profit>0)S.stats.stockProfit+=profit;
+    gain(proceeds);toast("📉 売却 +"+fmt(proceeds)+"コイン（損益 "+(profit>=0?"+":"")+fmt(profit)+"）");
+    stk2.hold=0;stk2.avg=0;sfx(profit>=0?"win":"lose");checkAchievements();renderAll();
+  }
+  else if(act==="bank-deposit"){
+    var amt=Math.floor(S.coins*parseFloat(v));if(amt<=0){toast("預けるコインがないよ");return}
+    S.coins-=amt;S.bank+=amt;toast("🏦 "+fmt(amt)+"コイン預けたよ");sfx("coin");renderAll();
+  }
+  else if(act==="bank-withdraw"){
+    if(S.bank<=0){toast("預金がないよ");return}
+    gain(S.bank);S.bank=0;toast("🏦 全部引き出したよ");sfx("coin");renderAll();
+  }
+  else if(act==="loan-borrow"){
+    var max=5000+S.level*4000+S.fame*120,room=max-S.loan;
+    if(room<=0){toast("💸 これ以上借りられないよ");return}
+    S.loan+=room;S.coins+=room;toast("💸 "+fmt(room)+"コイン借りた（翌日に利息5%）");sfx("coin");renderAll();
+  }
+  else if(act==="loan-repay"){
+    var payAmt=Math.min(S.coins,S.loan);if(payAmt<=0){insufficient();return}
+    S.coins-=payAmt;S.loan-=payAmt;toast("💸 "+fmt(payAmt)+"コイン返したよ");sfx("coin");renderAll();
+  }
+  else if(act==="exchange"){
+    if(v==="g2c"){if(S.gems<1){toast("💎 宝石がないよ");return}S.gems--;gain(400+S.level*40);toast("💱 宝石→コイン両替！")}
+    else{var c5=900+S.level*60;if(!spend(c5)){insufficient();return}S.gems++;toast("💱 コイン→宝石両替！")}
+    sfx("coin");renderAll();
+  }
+  else if(act==="fukubukuro"){
+    if(!spend(1000)){insufficient();return}
+    var got=[];for(var j=0;j<3;j++){var it2=pick(ITEMS);S.items[it2.id]=(S.items[it2.id]||0)+1;got.push(it2.icon+it2.name)}
+    var bonus=Math.round(rand(200,1500));gain(bonus);
+    toast("🧧 福袋："+got.join("、")+"＋"+fmt(bonus)+"コイン！");sfx("win");confetti(36);renderAll();
+  }
+  else if(act==="buy-asset"){
+    var a=ASSETS.filter(function(x){return x.id===v})[0],cost6=Math.round(a.cost*Math.pow(1.6,S.assets[v]));
+    if(!spend(cost6)){insufficient();return}
+    S.assets[v]++;toast(a.icon+" "+a.name+"を買った！自動収入UP");sfx("coin");renderAll();
+  }
+  else if(act==="research"){
+    var r=RESEARCH.filter(function(x){return x.id===v})[0];
+    if(!spend(r.cost)){insufficient();return}
+    S.research[v]=true;toast("🔬 "+r.name+" 完了！"+r.desc);sfx("level");confetti(30);renderAll();
+  }
+  /* 図鑑・設定 */
+  else if(act==="dex-tab"){dexTab=v;renderPanel()}
+  else if(act==="equip"){
+    S.mascot=S.mascot===v?"":v;
+    toast(S.mascot?"🎁 マスコット装備！商店街にも出てくるよ":"マスコットを外したよ");renderAll();
+  }
+  else if(act==="buy-item"){
+    var it3=ITEMS.filter(function(x){return x.id===v})[0];
+    if(!spend(it3.price)){insufficient();return}
+    S.items[v]=(S.items[v]||0)+1;toast(it3.icon+" "+it3.name+"を買ったよ");sfx("coin");renderAll();
+  }
+  else if(act==="prestige")confirmModal("⭐ 転生する？","お店・コイン・資産がリセットされて、スター★+"+Math.floor(Math.sqrt(S.stats.earned/500000))+"（全売上+"+(Math.floor(Math.sqrt(S.stats.earned/500000))*25)+"%）が手に入るよ。コレクション・実績・研究・レベルは残るよ。","prestige-confirm","転生する");
+  else if(act==="prestige-confirm")doPrestige();
+  else if(act==="theme"){S.theme=v;toast("🎨 テーマを"+THEMES[v].n+"にしたよ"+(S.theme===S.luckyColor?"（ラッキーカラー一致で売上+5%！）":""));renderAll()}
+  else if(act==="toggle-sound"){S.sound=!S.sound;renderPanel();if(S.sound)sfx("coin")}
+  else if(act==="toggle-vibrate"){S.vibrate=!S.vibrate;renderPanel()}
+  else if(act==="help"){
+    modal("<h3>❓ あそびかた</h3><p>🪙 <b>営業する</b>：お店全部の売上をゲット。体力を1使うよ。<br>📣 <b>呼び込み</b>：連打でコンボ、30でフィーバー（売上2倍）！<br>🏪 <b>お店</b>：12軒を開店・強化。スタッフを雇うと自動でも稼ぐよ。<br>🔥 <b>ブーム店</b>は毎日変わって売上3倍。天気と季節でも売上が変わるよ。<br>🎰 <b>カジノ</b>：スロット・ルーレット・BJなど11種。全部ゲーム内コイン。<br>🎲 <b>あそぶ</b>：ミニゲーム9種でコイン稼ぎ。<br>📈 <b>投資</b>：株・銀行・ローン・資産・研究。<br>⭐ <b>転生</b>：リセットして永続ボーナス。<br>💾 続きは図鑑タブの引き継ぎコードで保存してね。</p><button class='chip btn-main' style='width:100%' data-act='close-modal'>わかった！</button>");
+  }
+  else if(act==="export-save"){$("save-code").value=exportSave();toast("💾 コードを作ったよ。コピーしてメモしてね")}
+  else if(act==="copy-save"){
+    var ta=$("save-code");if(!ta.value)ta.value=exportSave();
+    ta.select();
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(ta.value).then(function(){toast("📋 コピーしたよ！")},function(){toast("コードを選択したよ。長押しでコピーしてね")});
+    else toast("コードを選択したよ。長押しでコピーしてね");
+  }
+  else if(act==="import-save"){var code=$("save-code").value;if(code)importSave(code);else toast("コードを貼り付けてね")}
+  else if(act==="reset")confirmModal("⚠️ 最初からやり直す？","今のデータは全部消えるよ。引き継ぎコードを作っておくと戻せるよ。","reset-confirm","全部消して最初から");
+  else if(act==="reset-confirm"){S=defaultState();combo=0;feverUntil=0;bj=null;hilo=null;lotto=null;tab="home";closeModal();toast("🌱 新しい商店街スタート！");renderAll()}
+});
+document.addEventListener("change",function(ev){
+  if(ev.target.id==="bet-input"){var n=parseInt(ev.target.value,10);if(n>0){bet=n;renderPanel()}}
+  if(ev.target.id==="pet-select"){S.pet.type=ev.target.value;toast("🐾 ペットを変更したよ");renderAll()}
+});
+document.addEventListener("keydown",function(ev){
+  if(ev.target.tagName==="INPUT"||ev.target.tagName==="TEXTAREA"||ev.target.tagName==="SELECT")return;
+  if(ev.code==="Space"){ev.preventDefault();doOpen(null)}
+  else if(ev.key==="c"||ev.key==="C")doCall(null);
+  else if(ev.key>="1"&&ev.key<="6"){tab=TABS[parseInt(ev.key,10)-1][0];clearMini();renderAll()}
+});
+/* ============ 時間経過 ============ */
+var autoAcc=0;
+setInterval(function(){
+  autoAcc+=autoPerSec();
+  if(autoAcc>=1){var whole=Math.floor(autoAcc);autoAcc-=whole;S.coins+=whole;S.stats.earned+=whole}
+  if(combo>0&&Date.now()>comboUntil&&!isFever())combo=0;
+  renderHeader();
+},1000);
+setInterval(tickStocks,6000);
+/* ============ 初期化 ============ */
+logMsg("商店街オープン！ハンバーグ屋台からスタート");
+for(var i=0;i<7;i++)spawnWalker(i===0);
+renderAll();
+setTimeout(function(){toast("🪙 ようこそ！「営業する」で売上ゲット、呼び込み連打でフィーバーだよ")},600);
+</script>
+</body>
+</html>
