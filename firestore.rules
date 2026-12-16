@@ -1,0 +1,120 @@
+rules_version = '2';
+
+// 深夜2時のコンビニ・サバイバル（Firebaseプロジェクト: konbini-survival）
+// - 一般ユーザーは自分の users/{uid} だけ読み書きできる
+// - 管理者は admins/{uid} ドキュメントが存在する人、または
+//   カスタムクレーム admin:true の人だけ。全ユーザーを管理できる
+// - admins コレクションはクライアントから一切書き込めない
+//   （管理者付与は Firebase コンソール / Admin SDK からのみ）
+// - お知らせ announcements/current は誰でも読めるが、書けるのは管理者だけ
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return signedIn() &&
+        (request.auth.token.get('admin', false) == true ||
+         exists(/databases/$(database)/documents/admins/$(request.auth.uid)));
+    }
+
+    function isOwner(uid) {
+      return signedIn() && request.auth.uid == uid;
+    }
+
+    // セーブデータの形と上限チェック（極端な値の書き込みを防ぐ）
+    function validSave(s) {
+      return s is map &&
+        s.keys().hasOnly(['coins', 'gems', 'owned', 'equipped', 'unlocked',
+                          'stars', 'best', 'totalKills', 'totalClears',
+                          'gachaPulls', 'playerLevel', 'playerXp',
+                          'weapons', 'equippedWeapon']) &&
+        s.keys().hasAll(['coins', 'gems', 'owned', 'equipped', 'unlocked',
+                         'stars', 'best', 'totalKills', 'totalClears',
+                         'gachaPulls', 'playerLevel', 'playerXp',
+                         'weapons', 'equippedWeapon']) &&
+        s.coins is int && s.coins >= 0 && s.coins <= 99999999 &&
+        s.gems is int && s.gems >= 0 && s.gems <= 9999999 &&
+        s.unlocked is int && s.unlocked >= 1 && s.unlocked <= 6 &&
+        s.best is int && s.best >= 0 && s.best <= 999999999 &&
+        s.totalKills is int && s.totalKills >= 0 && s.totalKills <= 999999999 &&
+        s.totalClears is int && s.totalClears >= 0 && s.totalClears <= 999999999 &&
+        s.gachaPulls is int && s.gachaPulls >= 0 && s.gachaPulls <= 999999999 &&
+        s.playerLevel is int && s.playerLevel >= 1 && s.playerLevel <= 99 &&
+        s.playerXp is int && s.playerXp >= 0 && s.playerXp <= 1000000 &&
+        s.owned is map && s.owned.size() <= 12 &&
+        s.weapons is map && s.weapons.size() <= 12 &&
+        s.stars is map && s.stars.size() <= 6 &&
+        s.equipped is string && s.equipped.size() <= 32 &&
+        s.equippedWeapon is string && s.equippedWeapon.size() <= 32;
+    }
+
+    function validUserDoc(d) {
+      return d.keys().hasOnly(['email', 'displayName', 'nameLower', 'save',
+                               'banned', 'createdAt', 'updatedAt']) &&
+        d.keys().hasAll(['email', 'displayName', 'nameLower', 'save', 'banned']) &&
+        d.email is string && d.email.size() >= 3 && d.email.size() <= 254 &&
+        d.displayName is string && d.displayName.size() <= 64 &&
+        d.nameLower is string && d.nameLower.size() <= 64 &&
+        d.banned is bool &&
+        validSave(d.save) &&
+        (!('createdAt' in d) || d.createdAt is timestamp) &&
+        (!('updatedAt' in d) || d.updatedAt is timestamp);
+    }
+
+    match /users/{uid} {
+      // 自分のセーブだけ読める。管理者は全員分を読める／検索できる
+      allow get: if isOwner(uid) || isAdmin();
+      allow list: if isAdmin();
+
+      // 新規作成は本人のみ。BAN状態で作ることはできない
+      allow create: if isOwner(uid) &&
+        request.resource.data.banned == false &&
+        request.resource.data.email == request.auth.token.get('email', '') &&
+        validUserDoc(request.resource.data);
+
+      // 本人は自分のセーブを更新できるが、BAN状態・作成日時は変えられない。
+      // BAN中のアカウントは書き込み自体ができない。
+      allow update: if isAdmin() && validUserDoc(request.resource.data)
+        || (isOwner(uid) &&
+            resource.data.get('banned', false) == false &&
+            request.resource.data.get('banned', false) ==
+              resource.data.get('banned', false) &&
+            request.resource.data.get('createdAt', null) ==
+              resource.data.get('createdAt', null) &&
+            request.resource.data.email ==
+              request.auth.token.get('email', '') &&
+            validUserDoc(request.resource.data));
+
+      allow delete: if isAdmin();
+    }
+
+    // 管理者名簿。自分の分だけ存在確認でき、書き込みは誰もできない
+    // （Firebase コンソール / Admin SDK はルールをバイパスするので付与できる）
+    match /admins/{uid} {
+      allow get: if isOwner(uid) || isAdmin();
+      allow list, create, update, delete: if false;
+    }
+
+    // お知らせ。ゲスト含め誰でも読める。投稿できるのは管理者だけ
+    match /announcements/{docId} {
+      allow get: if true;
+      allow list: if isAdmin();
+      allow create, update: if isAdmin() &&
+        request.resource.data.keys().hasOnly(['text', 'updatedAt']) &&
+        request.resource.data.keys().hasAll(['text']) &&
+        request.resource.data.text is string &&
+        request.resource.data.text.size() <= 500 &&
+        (!('updatedAt' in request.resource.data) ||
+         request.resource.data.updatedAt is timestamp);
+      allow delete: if isAdmin();
+    }
+
+    // 上記以外はすべて拒否
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

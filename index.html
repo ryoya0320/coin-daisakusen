@@ -394,13 +394,14 @@
           <p>全ユーザーのホーム上部に表示されます。空にして投稿すると消えます。</p>
           <textarea class="field" id="adminAnnounce" placeholder="例: 新ステージ追加！ ガチャ確率アップ中"></textarea>
           <div class="adminRow"><button class="miniBtn primary" id="adminAnnounceBtn">お知らせを投稿</button></div>
+          <p id="adminAnnounceMsg" style="margin-top:10px;color:#ffe45e"></p>
         </div>
         <div class="adminBox">
           <h3>ガチャ確率</h3>
           <p id="adminRates"></p>
           <p style="margin-top:6px">10連はR以上1体確定。ダブりはレベルアップ（最大Lv.5）、Lv.5のダブりは40コイン返還。</p>
         </div>
-        <p class="fine">安全のため、Firestoreのセキュリティルールで「このゲーム専用の管理者（カスタムクレーム admin、または admins コレクション登録者）だけが他ユーザーのデータを書き換えられる」設定にしてください。管理者の付与はFirebaseコンソール／Admin SDKからのみ行い、アプリ内の登録では付与されません。パスワードはFirebase Authが管理し、このアプリでは保存しません。</p>
+        <p class="fine">Firestoreのセキュリティルール全文と管理者付与の手順は、リポジトリの README.md（firestore.rules）にあります。ルールをFirebaseコンソールで公開するまではクラウドセーブと管理操作は権限エラーになります。管理者の付与はFirebaseコンソール／Admin SDKからのみで、アプリ内の登録では付与されません。パスワードはFirebase Authが管理し、このアプリでは保存しません。</p>
       </div>
 
       <nav class="nav" id="homeNav">
@@ -494,22 +495,28 @@
    ・画面よりずっと広いワールドをカメラが追うサバイバル
    ・ステージ6つ / ホーム / 店員ガチャ / コレクション
    ・成長はゆっくりめ。カード1枚で無双はできないバランス
-   ・アカウント: Firebase Auth + Firestore（下の FIREBASE_CONFIG
-     に自分のプロジェクト設定を入れるとクラウドセーブ有効化。
-     未設定の間はゲストとしてこの端末にローカルセーブ）
+   ・アカウント: Firebase Auth + Firestore（ゲーム専用プロジェクト
+     konbini-survival に接続済み。ゲストはこの端末にローカルセーブ、
+     ログイン中はクラウドセーブ。Firestore ルール未反映の間は
+     クラウド保存が権限エラーになるので README の手順で反映すること）
    ・管理者画面: 管理者アカウント（カスタムクレーム admin:true
      または Firestore の admins/{uid} ドキュメントがある人）
      にだけ表示。一般ユーザー・ゲストには一切見えない。
    ・パスワードは Firebase Auth が管理し、ここでは保存しない。
    ============================================================ */
-var FIREBASE_CONFIG = null;
-/* 例:
+/* ゲーム専用 Firebase プロジェクト「konbini-survival」の Web クライアント設定。
+   これは公開前提のクライアント設定で、秘密鍵ではない。アクセス制御は
+   Firestore セキュリティルール（README.md / firestore.rules 参照）で行う。
+   ルールが未反映（全面拒否）の間は、アカウント作成・ログイン自体はできても
+   クラウドセーブ・管理者判定・お知らせ取得は権限エラーになる。 */
 var FIREBASE_CONFIG = {
-  apiKey: "AIza...", authDomain: "xxxx.firebaseapp.com",
-  projectId: "xxxx", storageBucket: "xxxx.appspot.com",
-  messagingSenderId: "000000000000", appId: "1:000:web:xxxx"
+  apiKey: "AIzaSyC-qdYPPzXN1jk7QqE0c_s6axobvWEwDy4",
+  authDomain: "konbini-survival.firebaseapp.com",
+  projectId: "konbini-survival",
+  storageBucket: "konbini-survival.firebasestorage.app",
+  messagingSenderId: "418438738140",
+  appId: "1:418438738140:web:8ada26f257271381eac419"
 };
-*/
 
 var cv=document.getElementById("cv"),ctx=cv.getContext("2d");
 var W=0,H=0,DPR=1,S=1;
@@ -726,12 +733,14 @@ var META=loadGuestSave();
    - Firestore セキュリティルールでも、他ユーザーのデータ書き換えは
      管理者だけに許可すること（クライアント表示だけに頼らない）。
 */
-var fb={ready:false,auth:null,db:null,user:null,isAdmin:false,banned:false,cloudTimer:null};
+var fb={ready:false,auth:null,db:null,user:null,isAdmin:false,banned:false,cloudTimer:null,unsub:null};
 function setSaveState(text,warn){
   var el=$("saveState");el.textContent=text;el.classList.toggle("warn",!!warn);
 }
 function persist(){
-  try{localStorage.setItem(SAVE_KEY,JSON.stringify(META))}catch(e){}
+  /* ゲストのローカルセーブはログイン中のデータで上書きしない。
+     ログアウトしたらゲストの続きに戻れるようにするため。 */
+  if(!fb.user){try{localStorage.setItem(SAVE_KEY,JSON.stringify(META))}catch(e){}}
   if(fb.ready&&fb.user){
     setSaveState("クラウドへ保存中…");
     clearTimeout(fb.cloudTimer);
@@ -750,7 +759,11 @@ function saveToCloud(){
   },{merge:true}).then(function(){
     var d=new Date();
     setSaveState("クラウド保存済み "+d.getHours()+":"+("0"+d.getMinutes()).slice(-2));
-  }).catch(function(){setSaveState("クラウド保存に失敗（端末には保存済み）",true)});
+  }).catch(function(e){
+    setSaveState(e&&e.code==="permission-denied"
+      ?"クラウド保存できません（Firestoreルール未反映の可能性）"
+      :"クラウド保存に失敗しました",true);
+  });
 }
 function updateAccountUI(){
   var loggedIn=!!fb.user;
@@ -772,6 +785,7 @@ function fetchAnnouncement(){
   }).catch(function(){});
 }
 function onAuthUser(user){
+  if(fb.unsub){fb.unsub();fb.unsub=null}
   fb.user=user;fb.isAdmin=false;fb.banned=false;
   if(!user){
     META=loadGuestSave();
@@ -790,7 +804,12 @@ function onAuthUser(user){
       ref.set({email:user.email||"",displayName:user.displayName||"",
         nameLower:(user.displayName||"").toLowerCase(),save:META,banned:false,
         createdAt:firebase.firestore.FieldValue.serverTimestamp(),
-        updatedAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true});
+        updatedAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true})
+        .catch(function(e){
+          setSaveState(e&&e.code==="permission-denied"
+            ?"クラウド保存できません（Firestoreルール未反映の可能性）"
+            :"クラウド保存に失敗しました",true);
+        });
     }
     if(fb.banned){
       var el=$("announce");
@@ -799,6 +818,17 @@ function onAuthUser(user){
     }
     setSaveState("クラウド保存済み");
     updateAccountUI();renderHome();fetchAnnouncement();
+    /* 管理者にBAN／解除されたら再ログインなしで反映する（セーブ自体は上書きしない） */
+    fb.unsub=ref.onSnapshot(function(snap){
+      if(!snap.exists)return;
+      var b=!!snap.data().banned;
+      if(b!==fb.banned){
+        fb.banned=b;
+        var el=$("announce");
+        if(b){el.textContent="このアカウントは利用停止（BAN）されています。プレイできません。";el.hidden=false}
+        else fetchAnnouncement();
+      }
+    },function(){});
     /* 管理者判定: カスタムクレーム or admins/{uid} */
     user.getIdTokenResult().then(function(res){
       if(res.claims&&res.claims.admin===true){fb.isAdmin=true;updateAccountUI();return}
@@ -806,8 +836,10 @@ function onAuthUser(user){
         fb.isAdmin=adoc.exists;updateAccountUI();
       });
     }).catch(function(){});
-  }).catch(function(){
-    setSaveState("クラウド読み込み失敗（ゲスト保存で継続）",true);
+  }).catch(function(e){
+    setSaveState(e&&e.code==="permission-denied"
+      ?"クラウドセーブを読めません（Firestoreルール未反映の可能性）"
+      :"クラウド読み込み失敗（ゲスト保存で継続）",true);
     updateAccountUI();renderHome();
   });
 }
@@ -850,6 +882,10 @@ function authErrorText(e){
   if(c.indexOf("user-not-found")>=0)return "そのアカウントは見つからなかったよ。先に作成してね。";
   if(c.indexOf("popup")>=0)return "ポップアップが開けなかったよ。ブラウザで直接開いて試してね。";
   if(c.indexOf("network")>=0)return "通信エラー。電波のいい所で試してね。";
+  if(c.indexOf("unauthorized-domain")>=0)return "このドメインではGoogleログインが許可されていないよ。メールでログインしてね。";
+  if(c.indexOf("operation-not-allowed")>=0)return "このログイン方法はまだ有効化されていないよ。";
+  if(c.indexOf("too-many-requests")>=0)return "試行回数が多すぎるみたい。少し待ってから試してね。";
+  if(c.indexOf("user-disabled")>=0)return "このアカウントは無効化されているよ。";
   return "うまくいかなかった… もう一度試してね。";
 }
 function submitAuth(){
@@ -862,7 +898,11 @@ function submitAuth(){
         if(name)return cred.user.updateProfile({displayName:name});
       })
     :fb.auth.signInWithEmailAndPassword(email,pass);
-  p.then(function(){$("auth").hidden=true;sfx.heart()})
+  p.then(function(){
+      $("auth").hidden=true;sfx.heart();
+      /* 登録直後は表示名が付く前に初回保存が走ることがあるので同期し直す */
+      if(fb.user){updateAccountUI();saveToCloud()}
+    })
    .catch(function(e){$("authErr").textContent=authErrorText(e)})
    .then(function(){$("authSubmit").disabled=false});
 }
@@ -2215,8 +2255,8 @@ function bindAdmin(){
     var text=$("adminAnnounce").value.trim();
     fb.db.collection("announcements").doc("current").set({
       text:text,updatedAt:firebase.firestore.FieldValue.serverTimestamp()
-    }).then(function(){adminMsg("お知らせを投稿しました");fetchAnnouncement()})
-      .catch(function(){adminMsg("投稿に失敗しました。権限設定を確認してください。")});
+    }).then(function(){$("adminAnnounceMsg").textContent="お知らせを投稿しました";fetchAnnouncement()})
+      .catch(function(){$("adminAnnounceMsg").textContent="投稿に失敗しました。Firestoreルールと管理者権限を確認してください。"});
   };
 }
 
