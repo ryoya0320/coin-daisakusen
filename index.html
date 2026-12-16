@@ -44,6 +44,10 @@
   .iconbtn{pointer-events:auto;width:44px;height:44px;flex:0 0 44px;border-radius:14px;border:1.5px solid rgba(255,255,255,.2);background:rgba(8,12,38,.72);color:#fff;font-size:19px;font-weight:800;backdrop-filter:blur(6px)}
   .iconbtn:active{transform:scale(.93)}
   .pbar{display:inline-block;width:5px;height:16px;background:#fff;border-radius:2px;margin:0 2.5px;vertical-align:middle}
+  #quitPlayBtn{pointer-events:auto;position:absolute;left:12px;top:118px;border:1.5px solid rgba(255,140,160,.65);background:rgba(60,10,26,.72);color:#ffd7de;border-radius:14px;padding:10px 16px;font-weight:800;font-size:14.5px;min-height:44px;backdrop-filter:blur(6px)}
+  #quitPlayBtn:active{transform:scale(.94)}
+  @media(min-width:680px){#quitPlayBtn{top:88px}}
+  #quitConfirm{z-index:12}
   #build{position:absolute;left:10px;bottom:calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));display:flex;flex-wrap:wrap;gap:5px;max-width:56%}
   .chip{background:rgba(8,12,38,.72);border:1.5px solid rgba(255,255,255,.2);border-radius:99px;padding:3px 9px;font-size:12px;font-weight:800}
   .chip b{color:#ffe45e}
@@ -270,6 +274,7 @@
       <button class="iconbtn" id="muteBtn" aria-label="音のオン・オフ">♪</button>
       <button class="iconbtn" id="pauseBtn" aria-label="一時停止"><span class="pbar"></span><span class="pbar"></span></button>
     </div>
+    <button id="quitPlayBtn" aria-label="ゲームをやめてホームへ戻る">✕ やめる</button>
     <div id="build"></div>
     <div id="combo"><small>COMBO</small><span id="comboNum">0</span></div>
     <div id="hint">ドラッグで移動！ 広いエリアを逃げ回ろう</div>
@@ -453,9 +458,24 @@
       <button class="bigbtn" id="resumeBtn">▶ 勤務にもどる</button>
       <div class="btnrow">
         <button class="subbtn" id="restartBtn1">最初からやり直す</button>
-        <button class="subbtn" id="quitBtn">ホームへ帰る</button>
+        <button class="subbtn" id="quitBtn">✕ やめてホームへ帰る</button>
       </div>
-      <p class="fine">ホームへ帰っても、集めたコインはもらえるよ</p>
+      <p class="fine">やめても、ここまでに集めたコイン・宝石・経験値は精算してもらえるよ</p>
+    </div>
+  </div>
+
+  <!-- やめる確認 -->
+  <div class="overlay" id="quitConfirm" hidden>
+    <div class="panel" style="width:min(430px,100%)">
+      <h2 class="lvup" style="color:#ffb3c2;text-shadow:0 0 20px rgba(255,92,122,.6),0 4px 0 rgba(0,0,0,.35)">やめる？</h2>
+      <p class="lvsub" id="quitConfirmText">ここまでの獲得分を精算してホームへ戻ります。</p>
+      <div class="coinGain"><span class="coinIc">¥</span><span id="quitGainText">+0 コイン</span></div>
+      <div class="btnrow">
+        <button class="bigbtn" id="quitYesBtn">やめてホームへ</button>
+      </div>
+      <div class="btnrow">
+        <button class="subbtn" id="quitNoBtn">つづける</button>
+      </div>
     </div>
   </div>
 
@@ -944,7 +964,7 @@ function newGame(stageIdx){
     hp:100+(bonus.hp||0),maxhp:100+(bonus.hp||0),
     face:1,walk:0,invuln:0,shield:bonus.shield?1:0,shieldTimer:0,
     level:1,xp:0,xpNext:8,kills:0,score:0,combo:0,comboTimer:0,gemChain:0,gemTimer:0,
-    runCoins:0,runGems:0,settledCoins:0,settledGems:0,clearBonus:0,firstClear:false,
+    runCoins:0,runGems:0,settledCoins:0,settledGems:0,settledKills:0,settledPlayerXp:0,clearBonus:0,firstClear:false,
     fireTimer:0,zapTimer:1.4,auraTick:0,orbitAngle:0,shake:0,flash:0,slowmo:0,
     cards:{},synergy:{},
     enemies:[],shots:[],gems:[],parts:[],floats:[],bolts:[],pickups:[],
@@ -1862,7 +1882,7 @@ function startGame(stageIdx){
   G=newGame(currentStage);pendingLevels=0;joy=null;
   state="playing";
   $("home").hidden=true;$("over").hidden=true;$("pause").hidden=true;
-  $("levelup").hidden=true;$("auth").hidden=true;
+  $("levelup").hidden=true;$("auth").hidden=true;$("quitConfirm").hidden=true;
   $("hud").hidden=false;
   $("hint").style.opacity="1";
   for(var oi=0;oi<3;oi++)spawnEnemy("ghost",false);
@@ -1891,6 +1911,9 @@ function gameOver(cleared){
   var settled=settleRun(extraCoins,extraGems);
   var pxp=G.kills+Math.floor(G.t/5)+(cleared?40+G.stageIdx*20:0)+(G.bossKilled?25:0);
   var lv=grantPlayerXp(pxp);
+  /* エンドレス継続後にやめても二重計上しないよう精算済み分を記録 */
+  G.settledKills=G.kills;
+  G.settledPlayerXp=G.kills+Math.floor(G.t/5);
   persist();
   if(cleared){sfx.win();burst(G.px,G.py,"#ffe45e",80,340,6);burst(G.px,G.py,"#22e6c8",50,260,5)}
   else{sfx.over();burst(G.px,G.py,"#ff5c7a",50,280,6);if(navigator.vibrate)navigator.vibrate([80,60,120])}
@@ -1932,13 +1955,37 @@ function togglePause(force){
   }
 }
 function quitToHome(){
+  $("quitConfirm").hidden=true;
   if(G&&(state==="playing"||state==="pause")){
     settleRun(0,0);
-    grantPlayerXp(G.kills+Math.floor(G.t/5));
-    META.totalKills+=G.kills;
+    var xpDue=Math.max(0,(G.kills+Math.floor(G.t/5))-(G.settledPlayerXp||0));
+    if(xpDue>0)grantPlayerXp(xpDue);
+    META.totalKills+=Math.max(0,G.kills-(G.settledKills||0));
+    G.settledKills=G.kills;
+    G.settledPlayerXp=G.kills+Math.floor(G.t/5);
     persist();
   }
   showHome("home");
+}
+var quitReturnState="playing";
+function openQuitConfirm(){
+  if(!G||(state!=="playing"&&state!=="pause"))return;
+  audio();
+  quitReturnState=state;
+  if(state==="playing")state="pause"; /* 確認中はゲームを止める */
+  var dueC=Math.max(0,G.runCoins-G.settledCoins);
+  var dueG=Math.max(0,G.runGems-G.settledGems);
+  var xpDue=Math.max(0,(G.kills+Math.floor(G.t/5))-(G.settledPlayerXp||0));
+  $("quitConfirmText").textContent=(G.endless?"無限勤務を切り上げて、":"")
+    +"ここまでの獲得分を精算してホームへ戻ります。ステージのクリア扱いにはなりません。";
+  $("quitGainText").textContent="+"+dueC+" コイン"
+    +(dueG?" ／ ◆+"+dueG+" 宝石":"")+" ／ プレイヤーEXP +"+xpDue;
+  $("quitConfirm").hidden=false;
+}
+function closeQuitConfirm(){
+  $("quitConfirm").hidden=true;
+  if(quitReturnState==="playing"&&state==="pause")state="playing";
+  /* 一時停止画面から開いた場合は、その画面に戻るだけ */
 }
 
 /* ---------- ホーム描画 ---------- */
@@ -2055,7 +2102,7 @@ function showTab(tab){
 }
 function showHome(tab){
   state="menu";joy=null;
-  $("hud").hidden=true;$("over").hidden=true;$("pause").hidden=true;$("levelup").hidden=true;
+  $("hud").hidden=true;$("over").hidden=true;$("pause").hidden=true;$("levelup").hidden=true;$("quitConfirm").hidden=true;
   $("home").hidden=false;
   /* ホーム背景用プレビュー */
   G=newGame(Math.min(META.unlocked-1,STAGES.length-1));
@@ -2286,7 +2333,8 @@ window.addEventListener("keydown",function(e){
   if((k===" "||k==="enter")&&state==="over"&&!$("over").hidden)startGame(currentStage);
   if(k==="r"&&(state==="over"||state==="pause"))startGame(currentStage);
   if(k==="p"||k==="escape"){
-    if(!$("auth").hidden)$("auth").hidden=true;
+    if(!$("quitConfirm").hidden)closeQuitConfirm();
+    else if(!$("auth").hidden)$("auth").hidden=true;
     else togglePause();
   }
   if(state==="levelup"&&["1","2","3"].indexOf(k)>=0){
@@ -2310,7 +2358,10 @@ $("retryBtn").onclick=function(){startGame(currentStage)};
 $("nextBtn").onclick=function(){startGame(Math.min(STAGES.length-1,currentStage+1))};
 $("restartBtn1").onclick=function(){startGame(currentStage)};
 $("resumeBtn").onclick=function(){togglePause()};
-$("quitBtn").onclick=quitToHome;
+$("quitBtn").onclick=openQuitConfirm;
+$("quitPlayBtn").onclick=openQuitConfirm;
+$("quitYesBtn").onclick=function(){sfx.coin();quitToHome()};
+$("quitNoBtn").onclick=closeQuitConfirm;
 $("homeBtn").onclick=function(){showHome("home")};
 $("overGachaBtn").onclick=function(){showHome("gacha")};
 $("pauseBtn").onclick=function(){audio();togglePause()};
