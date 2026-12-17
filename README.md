@@ -7,7 +7,9 @@
 - ホームからステージ（全6つ）を選んで出勤。制限時間まで生き残ればクリア
 - エリアは画面よりずっと広く、カメラが追いかけます。右下にミニマップあり
 - 宝石を集めてレベルアップし、強化カードを1枚選ぶ（成長はゆっくりめ）
-- コイン／宝石で武器ガチャ。闇を裂く黒曜の魔剣、終焉を告げる深紅の鎌など全12種
+- コイン／宝石で武器ガチャ（全37種・1回100コイン）と店員ガチャ（全12人・1回150コイン）。
+  武器はレアリティで火力が大きく違い、SSRは同レベルSRの約3〜4倍（戦闘力を装備画面で比較可能）。
+  ダブるとレベルアップ（最大Lv.5）、Lv.5のダブりは武器40・店員60コイン返還
 - ステージを遊ぶとプレイヤーレベルが上がり、称号・報酬・解放要素（Lv.3でガチャ10連）が付きます
 
 ## アカウントとセーブ
@@ -32,6 +34,10 @@
 ## セットアップ手順（Firebase 側で必要な作業）
 
 ### 現在の状態（2026-12-17 時点）
+- 武器が全37種になったため、`validSave` の武器所持上限を12→40に変更済み（`firestore.rules`）。
+  **この変更はFirebaseコンソールでルールを再公開するまで本番に反映されません。**
+  未反映のままだと、13種目の武器を入手した時点でクラウド保存が権限エラーになります。
+  下の手順1で最新ルールを貼り直して「公開」してください。
 - Firebase プロジェクト `konbini-survival` 作成済み、Web アプリ登録済み
 - Authentication: メール／パスワードと Google を有効化済み
 - 承認済みドメインに `ryoya0320.github.io` を追加済み
@@ -124,7 +130,7 @@ service cloud.firestore {
         s.playerLevel is int && s.playerLevel >= 1 && s.playerLevel <= 99 &&
         s.playerXp is int && s.playerXp >= 0 && s.playerXp <= 1000000 &&
         s.owned is map && s.owned.size() <= 12 &&
-        s.weapons is map && s.weapons.size() <= 12 &&
+        s.weapons is map && s.weapons.size() <= 40 &&
         s.stars is map && s.stars.size() <= 6 &&
         s.equipped is string && s.equipped.size() <= 32 &&
         s.equippedWeapon is string && s.equippedWeapon.size() <= 32;

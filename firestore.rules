@@ -45,7 +45,7 @@ service cloud.firestore {
         s.playerLevel is int && s.playerLevel >= 1 && s.playerLevel <= 99 &&
         s.playerXp is int && s.playerXp >= 0 && s.playerXp <= 1000000 &&
         s.owned is map && s.owned.size() <= 12 &&
-        s.weapons is map && s.weapons.size() <= 12 &&
+        s.weapons is map && s.weapons.size() <= 40 &&
         s.stars is map && s.stars.size() <= 6 &&
         s.equipped is string && s.equipped.size() <= 32 &&
         s.equippedWeapon is string && s.equippedWeapon.size() <= 32;

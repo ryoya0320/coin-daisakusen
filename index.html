@@ -183,7 +183,7 @@
   .charCard.equipped{border-color:#ffe45e;box-shadow:0 0 20px rgba(255,210,60,.4)}
   .charCard.equipped .equip{background:linear-gradient(180deg,#ffe45e,#ffb03a);color:#2a1500;border-color:#ffe45e}
   .charCard.unknown{opacity:.6}
-  .charCard.unknown .face{background:#2a3368!important;color:#8b97c9}
+  .charCard.unknown .face{filter:saturate(.55) brightness(.82)}
 
   /* レベルアップ */
   h2.lvup{margin:0;font-size:clamp(28px,7vw,40px);font-weight:800;color:#ffe45e;text-shadow:0 0 20px rgba(255,210,60,.7),0 4px 0 rgba(0,0,0,.35)}
@@ -254,6 +254,49 @@
   .plvFill{height:100%;background:linear-gradient(90deg,#8b5cf6,#ec4899,#ffe45e);border-radius:99px;transition:width .3s}
   .plvText{font-size:11px;font-weight:800;color:#cdd8ff;margin-top:3px;display:flex;justify-content:space-between}
   .titleTag{color:#ffe45e}
+  /* コンパクトホーム */
+  .homeTitle{margin:2px 0 8px;font-size:clamp(19px,5.4vw,25px);line-height:1.25;text-align:left}
+  .homeTitle .neon{color:#ffe45e}
+  .quickStart{margin-top:0;padding:13px 18px;font-size:clamp(17px,4.8vw,21px);text-align:center}
+  .equipRow{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+  .equipCard{display:flex;gap:9px;align-items:flex-start;text-align:left;background:rgba(255,255,255,.08);border:1.5px solid rgba(255,255,255,.22);border-radius:16px;padding:10px;min-height:104px;width:100%}
+  .equipCard:active{transform:scale(.98)}
+  .equipCard .face{flex:0 0 44px;width:44px;height:44px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:21px;font-weight:800;color:#0a1030;position:relative}
+  .equipCard .kind{font-size:10px;font-weight:800;color:#9fd8ff;letter-spacing:.08em}
+  .equipCard h3{margin:1px 0 2px;font-size:14.5px;line-height:1.3}
+  .equipCard p{margin:0;color:#c3cfff;font-size:11.5px;font-weight:700;line-height:1.45}
+  .equipCard .goLink{display:block;margin-top:5px;color:#ffe45e;font-size:11.5px;font-weight:800}
+  .equipCard .pow{color:#7CFC9B;font-weight:800}
+  .quickLinks{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+  .quickLinks button{border:1.5px solid rgba(255,228,94,.55);background:rgba(255,207,63,.12);border-radius:14px;padding:10px 8px;font-weight:800;font-size:14.5px;min-height:52px}
+  .quickLinks small{display:block;font-size:11px;color:#ffe45e;margin-top:1px}
+  .homeStats{margin-top:8px}
+  .homeStats .stat{padding:7px 4px}
+  .homeStats .stat b{font-size:16px}
+  .howto{margin-top:10px;background:rgba(255,255,255,.06);border:1.5px solid rgba(255,255,255,.16);border-radius:14px;padding:10px 13px;text-align:left}
+  .howto summary{font-weight:800;font-size:13.5px;cursor:pointer}
+  .howto .rules{margin-top:10px}
+  .gachaSeg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0 10px}
+  .gachaSeg button{border:1.5px solid rgba(255,255,255,.28);background:rgba(10,16,52,.85);border-radius:14px;padding:10px 6px;font-weight:800;font-size:15.5px;min-height:54px}
+  .gachaSeg button small{display:block;font-size:11px;color:#9fd8ff;margin-top:1px}
+  .gachaSeg button.on{background:linear-gradient(180deg,#ffe45e,#ffb03a);color:#2a1500;border-color:#ffe45e}
+  .gachaSeg button.on small{color:#7a4d00}
+  .infoBanner{background:rgba(34,230,200,.12);border:1.5px solid rgba(34,230,200,.55);border-radius:14px;padding:11px 13px;font-weight:700;font-size:13px;line-height:1.65;text-align:left;margin-bottom:12px}
+  .infoBanner b{color:#7CFC9B}
+  .infoBanner .miniBtn{margin-top:8px;width:100%}
+  .filterRow{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}
+  .filterRow button{border:1.5px solid rgba(255,255,255,.28);background:rgba(10,16,52,.85);border-radius:11px;padding:8px 13px;font-weight:800;font-size:13px;min-height:40px}
+  .filterRow button.on{background:linear-gradient(180deg,#ffe45e,#ffb03a);color:#2a1500;border-color:#ffe45e}
+  .charCard .powLine{color:#7CFC9B;font-weight:800;font-size:12.5px;margin-top:5px;line-height:1.5}
+  .charCard .cmp{font-size:11.5px;font-weight:800}
+  .charCard .cmp.up{color:#7CFC9B}.charCard .cmp.down{color:#ffb3c2}.charCard .cmp.same{color:#9fd8ff}
+  .charCard.unknown{opacity:.88}
+  .charCard.unknown .face{color:#0a1030}
+  .charCard .equip.get{background:linear-gradient(180deg,#22e6c8,#12b58f);color:#04231c;border-color:#22e6c8}
+  .secHead{display:flex;align-items:baseline;gap:8px;margin:16px 0 9px}
+  .secHead h3{margin:0;font-size:17px}
+  .secHead span{color:#9fd8ff;font-weight:800;font-size:12px}
+  @media(max-width:560px){.equipCard h3{font-size:13.5px}.machine{width:min(196px,58vw)}.dome{height:122px}}
   @media(prefers-reduced-motion:reduce){#timer.danger{animation:none}.card{transition:none}.machine.shaking,.resCard{animation:none}}
 </style>
 </head>
@@ -300,16 +343,8 @@
       <div class="announce" id="announce" hidden></div>
 
       <div class="page" id="page-home">
-        <h1>深夜2時の<br><span class="neon">コンビニ・サバイバル</span></h1>
-        <p class="hook">腹ペコ幽霊の大群から逃げ回るサバイバル。ステージをクリアしてコインを稼ぎ、<b>ガチャ</b>で厨二病な武器を集めよう！</p>
-        <div class="heroCard">
-          <div class="avatar" id="heroAvatar">新<span class="lvtag" id="heroLv">Lv.1</span></div>
-          <div>
-            <h3><span id="heroName">新人バイト</span><span class="rar N" id="heroRar">N</span></h3>
-            <p id="heroDesc"></p>
-            <p id="heroWeapon" style="color:#ffe45e"></p>
-          </div>
-        </div>
+        <h1 class="homeTitle">深夜2時の<span class="neon">コンビニ・サバイバル</span></h1>
+        <button class="bigbtn quickStart" id="quickStartBtn"><span id="quickStartTitle">▶ つぎのステージへ</span><small id="quickStartSub"></small></button>
         <div class="plvRow">
           <div class="plvBadge" id="plvBadge">Lv.1</div>
           <div class="plvBarWrap">
@@ -317,19 +352,46 @@
             <div class="plvText"><span>称号：<span class="titleTag" id="plvTitle">見習い店員</span></span><span id="plvXp">0 / 80 EXP</span></div>
           </div>
         </div>
-        <p class="fine" id="plvNext" style="text-align:left"></p>
-        <button class="bigbtn quickStart" id="quickStartBtn">▶ つぎのステージへ<small id="quickStartSub"></small></button>
+        <div class="equipRow">
+          <button class="equipCard" id="homeCharCard" aria-label="店員一覧と入手方法を見る">
+            <span class="face" id="heroAvatar">新</span>
+            <span>
+              <span class="kind">出勤中の店員</span>
+              <h3><span id="heroName">新人バイト</span><span class="rar N" id="heroRar">N</span></h3>
+              <p><span id="heroLv">Lv.1</span>・<span id="heroDesc"></span></p>
+              <span class="goLink">店員一覧・入手方法 ›</span>
+            </span>
+          </button>
+          <button class="equipCard" id="homeWeaponCard" aria-label="武器一覧を見る">
+            <span class="face" id="heroWeaponFace">木</span>
+            <span>
+              <span class="kind">装備中の武器</span>
+              <h3><span id="heroWeaponName">見習いの木刀</span><span class="rar N" id="heroWeaponRar">N</span></h3>
+              <p><span id="heroWeaponLv">Lv.1</span>・<span class="pow" id="heroWeaponPow"></span></p>
+              <span class="goLink">武器一覧・戦闘力 ›</span>
+            </span>
+          </button>
+        </div>
+        <div class="quickLinks">
+          <button id="homeCharGachaBtn">店員ガチャでGET<small>1回 150コイン／宝石15個</small></button>
+          <button id="homeWeaponGachaBtn">武器ガチャ<small>全37種・1回 100コイン</small></button>
+        </div>
         <div class="homeStats">
-          <div class="stat"><b id="hsStage">1/6</b><span>クリア済み</span></div>
-          <div class="stat"><b id="hsChar">1/12</b><span>武器コレクション</span></div>
-          <div class="stat"><b id="hsBest">0</b><span>ベストスコア</span></div>
+          <div class="stat"><b id="hsStage">0/6</b><span>クリア済み</span></div>
+          <div class="stat"><b id="hsChar">1/37</b><span>武器</span></div>
+          <div class="stat"><b id="hsStaff">1/12</b><span>店員</span></div>
+          <div class="stat"><b id="hsBest">0</b><span>ベスト</span></div>
         </div>
-        <div class="rules">
-          <div class="rule"><div class="ic">☝</div><p>ドラッグで移動<br><span>攻撃は自動</span></p></div>
-          <div class="rule"><div class="ic">◆</div><p>宝石を集めて<br><span>レベルアップ</span></p></div>
-          <div class="rule"><div class="ic">¥</div><p>コインで<br><span>ガチャを引く</span></p></div>
-        </div>
-        <p class="fine">PCは WASD / 矢印キーでも移動OK。エリアは画面よりずっと広いよ。右下のミニマップで自分の位置を確認してね。</p>
+        <details class="howto">
+          <summary>遊び方・つぎの解放</summary>
+          <p class="fine" id="plvNext" style="text-align:left"></p>
+          <div class="rules">
+            <div class="rule"><div class="ic">☝</div><p>ドラッグで移動<br><span>攻撃は自動</span></p></div>
+            <div class="rule"><div class="ic">◆</div><p>宝石を集めて<br><span>レベルアップ</span></p></div>
+            <div class="rule"><div class="ic">¥</div><p>コインで<br><span>ガチャを引く</span></p></div>
+          </div>
+          <p class="fine">PCは WASD / 矢印キーでも移動OK。エリアは画面よりずっと広いよ。右下のミニマップで自分の位置を確認してね。店員は「店員ガチャ」、武器は「武器ガチャ」で手に入るよ。ダブるとレベルアップ（最大Lv.5）。</p>
+        </details>
       </div>
 
       <div class="page" id="page-stage" hidden>
@@ -339,8 +401,12 @@
       </div>
 
       <div class="page" id="page-gacha" hidden>
-        <h2 class="pageTitle" style="text-align:center">武器ガチャ</h2>
-        <p class="pageSub" style="text-align:center">闇を裂く魔剣、終焉を告げる鎌…。厨二心をくすぐる武器を引いて装備しよう。ダブったらレベルアップ！</p>
+        <h2 class="pageTitle" style="text-align:center">ガチャ</h2>
+        <div class="gachaSeg">
+          <button id="segWeapon" class="on">⚔ 武器ガチャ<small>全37種・1回100コイン</small></button>
+          <button id="segChar">店員ガチャ<small>全12人・1回150コイン</small></button>
+        </div>
+        <p class="pageSub" id="gachaSub" style="text-align:center"></p>
         <div class="gachaWrap">
           <div class="machine" id="machine">
             <div class="dome" id="dome"></div>
@@ -350,15 +416,33 @@
             <button class="bigbtn" id="gacha1Btn">1回まわす<small>100コイン</small></button>
             <button class="bigbtn" id="gacha10Btn">10回まわす<small>900コイン・R以上1体確定</small></button>
           </div>
-          <p class="rates" id="gachaMsg">SSR 3% ／ SR 12% ／ R 30% ／ N 55%</p>
+          <p class="rates" id="gachaRates"></p>
+          <p class="rates" id="gachaMsg" style="color:#ffe45e"></p>
           <div id="gachaResult"></div>
         </div>
       </div>
 
       <div class="page" id="page-char" hidden>
         <h2 class="pageTitle">店員と武器</h2>
-        <p class="pageSub">出勤する店員と、装備する武器をえらんでね。武器はガチャで手に入り、ダブるとレベルが上がるよ（最大Lv.5）。</p>
-        <h3 style="margin:6px 0 10px">武器</h3><div class="charGrid" id="weaponGrid"></div><h3 style="margin:18px 0 10px">店員</h3><div class="charGrid" id="charGrid"></div>
+        <div class="infoBanner">
+          <b>店員のGET方法：</b>下のボタンから「店員ガチャ」を引くと手に入るよ（1回 <b>150コイン／宝石15個</b>、10回 1,350コイン／宝石135個）。
+          排出率は SSR 3%／SR 12%／R 30%／N 55%。ダブるとその店員がレベルアップ（最大Lv.5）、Lv.5のダブりは60コイン返還。
+          未所持の店員カードの「店員ガチャでGET」からも引けるよ。
+          <button class="miniBtn primary" id="charGachaJump">店員ガチャを引く（150コイン）</button>
+        </div>
+        <div class="secHead" style="margin-top:2px"><h3>店員</h3><span id="charCount"></span></div>
+        <div class="charGrid" id="charGrid"></div>
+        <div class="secHead"><h3>武器</h3><span id="weaponCount"></span></div>
+        <p class="pageSub" style="margin-bottom:9px">戦闘力が高い順。SSRは同レベルSRの約3倍の火力だよ。未所持は武器ガチャ（1回100コイン）でGET。</p>
+        <div class="filterRow" id="weaponFilter">
+          <button data-filter="all" class="on">すべて</button>
+          <button data-filter="SSR">SSR</button>
+          <button data-filter="SR">SR</button>
+          <button data-filter="R">R</button>
+          <button data-filter="N">N</button>
+          <button data-filter="owned">所持のみ</button>
+        </div>
+        <div class="charGrid" id="weaponGrid"></div>
       </div>
 
       <div class="page" id="page-admin" hidden>
@@ -404,7 +488,7 @@
         <div class="adminBox">
           <h3>ガチャ確率</h3>
           <p id="adminRates"></p>
-          <p style="margin-top:6px">10連はR以上1体確定。ダブりはレベルアップ（最大Lv.5）、Lv.5のダブりは40コイン返還。</p>
+          <p style="margin-top:6px">10連はR以上1つ確定。ダブりはレベルアップ（最大Lv.5）、Lv.5のダブりは武器40・店員60コイン返還。SSR武器の基礎火力はSRの約2.5倍＋貫通・会心・特殊効果が格上。</p>
         </div>
         <p class="fine">Firestoreのセキュリティルール全文と管理者付与の手順は、リポジトリの README.md（firestore.rules）にあります。ルールをFirebaseコンソールで公開するまではクラウドセーブと管理操作は権限エラーになります。管理者の付与はFirebaseコンソール／Admin SDKからのみで、アプリ内の登録では付与されません。パスワードはFirebase Authが管理し、このアプリでは保存しません。</p>
       </div>
@@ -513,7 +597,7 @@
 /* ============================================================
    深夜2時のコンビニ・サバイバル v2
    ・画面よりずっと広いワールドをカメラが追うサバイバル
-   ・ステージ6つ / ホーム / 店員ガチャ / コレクション
+   ・ステージ6つ / ホーム / 武器37種・店員12人のガチャ / コレクション
    ・成長はゆっくりめ。カード1枚で無双はできないバランス
    ・アカウント: Firebase Auth + Firestore（ゲーム専用プロジェクト
      konbini-survival に接続済み。ゲストはこの端末にローカルセーブ、
@@ -604,15 +688,15 @@ var sfx={
 var STAGES=[
  {name:"深夜コンビニ",short:"コンビニ",sub:"店内フロア",dur:75,hpMul:1,spawnMul:1,reward:130,boss:"店長",
   world:[2300,1700],floor:["#1b2563","#0d1338"],grid:"rgba(120,160,255,.10)",wall:"#22e6c8",accent:"#12c9a3",prop:"shelf",propColor:"#27408f"},
- {name:"真夜中の駐車場",short:"駐車場",sub:"車のあいだを逃げ回れ",dur:80,hpMul:1.4,spawnMul:1.1,reward:175,boss:"暴走カート鬼",
+ {name:"真夜中の駐車場",short:"駐車場",sub:"車のあいだを逃げ回れ",dur:80,hpMul:1.5,spawnMul:1.12,reward:175,boss:"暴走カート鬼",
   world:[2600,1900],floor:["#232a3d","#11151f"],grid:"rgba(255,220,120,.10)",wall:"#ffcf3f",accent:"#ffcf3f",prop:"car",propColor:"#3b4a6b"},
- {name:"商店街アーケード",short:"商店街",sub:"閉まった店の前を駆け抜けろ",dur:85,hpMul:1.9,spawnMul:1.2,reward:230,boss:"アーケードの主",
+ {name:"商店街アーケード",short:"商店街",sub:"閉まった店の前を駆け抜けろ",dur:85,hpMul:2.1,spawnMul:1.24,reward:230,boss:"アーケードの主",
   world:[2800,2000],floor:["#33204f","#170e2e"],grid:"rgba(255,150,220,.10)",wall:"#ff8fd0",accent:"#ec4899",prop:"stall",propColor:"#5b2a6e"},
- {name:"駅前ロータリー",short:"駅前",sub:"終電はもう行ってしまった",dur:90,hpMul:2.5,spawnMul:1.32,reward:300,boss:"終電の亡霊",
+ {name:"駅前ロータリー",short:"駅前",sub:"終電はもう行ってしまった",dur:90,hpMul:2.9,spawnMul:1.38,reward:300,boss:"終電の亡霊",
   world:[3000,2150],floor:["#16304f","#0a1a2e"],grid:"rgba(130,200,255,.11)",wall:"#5cc8ff",accent:"#37b6ff",prop:"kiosk",propColor:"#1e4a6e"},
- {name:"廃モール",short:"廃モール",sub:"真っ暗なフロアに何かがいる",dur:95,hpMul:3.2,spawnMul:1.45,reward:390,boss:"モールの支配者",
+ {name:"廃モール",short:"廃モール",sub:"真っ暗なフロアに何かがいる",dur:95,hpMul:3.9,spawnMul:1.55,reward:390,boss:"モールの支配者",
   world:[3150,2300],floor:["#2e1530","#150818"],grid:"rgba(255,110,160,.09)",wall:"#ff5c7a",accent:"#ff5c7a",prop:"shelf",propColor:"#4a1e44"},
- {name:"屋上・夜明け決戦",short:"屋上",sub:"朝が来るまで生き残れ",dur:105,hpMul:4.1,spawnMul:1.6,reward:540,boss:"大店長",
+ {name:"屋上・夜明け決戦",short:"屋上",sub:"朝が来るまで生き残れ",dur:105,hpMul:5.2,spawnMul:1.75,reward:540,boss:"大店長",
   world:[3300,2400],floor:["#3a2440","#14102e"],grid:"rgba(255,180,120,.11)",wall:"#ffb03a",accent:"#ffb03a",prop:"unit",propColor:"#4a3358"}
 ];
 
@@ -647,15 +731,65 @@ var WEAPONS=[
  {id:"kage",   name:"影縫いの黒弓",           rar:"SR", face:"影",color:"#94a3b8",shape:"arrow", desc:"弾が強く敵を追尾、クリティカル率 +7%",              homing:2.2,crit:.07},
  {id:"kokuyo", name:"闇を裂く黒曜の魔剣",     rar:"SSR",face:"闇",color:"#a78bfa",shape:"slash", desc:"ダメージ +26%。命中時たまに闇の爆発",               dmg:.26,special:"boom",chance:.2},
  {id:"shuen",  name:"終焉を告げる深紅の鎌",   rar:"SSR",face:"終",color:"#fb7185",shape:"scythe",desc:"ダメージ +18%、攻撃速度 +10%。倒すとHPが少し回復",  dmg:.18,rate:.10,special:"drain",chance:1},
- {id:"seiso",  name:"天地崩壊・終末の聖槍",   rar:"SSR",face:"聖",color:"#ffe45e",shape:"spear", desc:"貫通+2、ダメージ +16%。雷が連鎖する",               pierce:2,dmg:.16,special:"chain",chance:.22}
+ {id:"seiso",  name:"天地崩壊・終末の聖槍",   rar:"SSR",face:"聖",color:"#ffe45e",shape:"spear", desc:"貫通+2、ダメージ +16%。雷が連鎖する",               pierce:2,dmg:.16,special:"chain",chance:.22},
+ {id:"yumi",   name:"粗末な木の弓",           rar:"N",  face:"弓",color:"#c9a86a",shape:"arrow", desc:"攻撃速度 +4%",                                      rate:.04},
+ {id:"ono",    name:"欠けた鉄斧",             rar:"N",  face:"斧",color:"#a8b6c8",shape:"axe",   desc:"ダメージ +6%",                                      dmg:.06},
+ {id:"mado",   name:"見習いの魔導書",         rar:"N",  face:"書",color:"#b79ced",shape:"orb",   desc:"経験値 +5%",                                        xp:.05},
+ {id:"hammer", name:"銅のハンマー",           rar:"N",  face:"鎚",color:"#d99a5c",shape:"hammer",desc:"ダメージ +7%、会心 +1%",                            dmg:.07,crit:.01},
+ {id:"glove",  name:"棘のグローブ",           rar:"N",  face:"爪",color:"#9fd8a8",shape:"claw",  desc:"攻撃速度 +5%、会心 +2%",                            rate:.05,crit:.02},
+ {id:"staff",  name:"旅人の短杖",             rar:"N",  face:"旅",color:"#8be9c8",shape:"orb",   desc:"宝石の吸引範囲 +12%",                               magnet:.12},
+ {id:"tsukikage",name:"月影の曲刀",           rar:"R",  face:"月",color:"#a6c8ff",shape:"slash", desc:"会心 +6%、ダメージ +5%",                            crit:.06,dmg:.05},
+ {id:"shakunetsu",name:"灼熱の戦斧",         rar:"R",  face:"灼",color:"#ff9a5c",shape:"axe",   desc:"ダメージ +14%。たまに小爆発",                       dmg:.14,special:"boom",chance:.08},
+ {id:"sogetsu",name:"蒼月の長弓",             rar:"R",  face:"蒼",color:"#5cc8ff",shape:"arrow", desc:"弾が敵を追尾、ダメージ +6%",                        homing:1.2,dmg:.06},
+ {id:"raimei", name:"雷鳴の戦鎚",             rar:"R",  face:"鳴",color:"#ffe45e",shape:"hammer",desc:"ダメージ +12%。たまに雷が連鎖",                     dmg:.12,special:"chain",chance:.10},
+ {id:"dokuga", name:"毒牙の爪",               rar:"R",  face:"毒",color:"#7CFC9B",shape:"claw",  desc:"攻撃速度 +10%、会心 +4%",                           rate:.10,crit:.04},
+ {id:"hoshikuzu",name:"星屑の魔導書",         rar:"R",  face:"星",color:"#c3a6ff",shape:"orb",   desc:"経験値 +10%、弾が少し追尾",                         xp:.10,homing:.5},
+ {id:"touketsu",name:"凍てつく扇",            rar:"R",  face:"扇",color:"#a5f3fc",shape:"fan",   desc:"ダメージ +7%。たまに敵を凍らせる",                  dmg:.07,special:"freeze",chance:.18},
+ {id:"shugo",  name:"守護の盾剣",             rar:"R",  face:"守",color:"#ffd93d",shape:"cross", desc:"最大HP +18、ダメージ +5%",                          hp:18,dmg:.05},
+ {id:"shinen", name:"深淵を覗く大鎌",         rar:"SR", face:"淵",color:"#8b5cf6",shape:"scythe",desc:"ダメージ +16%。倒すとHPが少し回復",                 dmg:.16,special:"drain",chance:1,drain:.8},
+ {id:"gokuen", name:"獄炎の魔斧",             rar:"SR", face:"獄",color:"#ff6b4a",shape:"axe",   desc:"ダメージ +20%。命中時たまに爆発",                   dmg:.20,special:"boom",chance:.16},
+ {id:"tenrai", name:"天雷を呼ぶ戦鎚",         rar:"SR", face:"天",color:"#facc15",shape:"hammer",desc:"貫通+1、ダメージ +15%。雷が連鎖",                   pierce:1,dmg:.15,special:"chain",chance:.20},
+ {id:"genei",  name:"幻影を刻む双爪",         rar:"SR", face:"幻",color:"#f9a8d4",shape:"claw",  desc:"攻撃速度 +14%、会心 +7%",                           rate:.14,crit:.07},
+ {id:"hoshiyomi",name:"星詠みの禁書",         rar:"SR", face:"詠",color:"#a78bfa",shape:"orb",   desc:"経験値 +16%、弾が強く追尾",                         xp:.16,homing:1.4,dmg:.06},
+ {id:"zettairei",name:"絶対零度の聖扇",       rar:"SR", face:"零",color:"#67e8f9",shape:"fan",   desc:"ダメージ +12%、攻撃速度 +5%。敵を凍らせる",         dmg:.12,rate:.05,special:"freeze",chance:.30},
+ {id:"kyomu",  name:"世界を断つ虚無の大剣",   rar:"SSR",face:"虚",color:"#e2e8f0",shape:"slash", desc:"ダメージ +30%、貫通+1。斬撃が世界を裂く",           dmg:.30,pierce:1},
+ {id:"meifu",  name:"冥府へ誘う死神の大鎌",   rar:"SSR",face:"冥",color:"#fb7185",shape:"scythe",desc:"ダメージ +22%、攻撃速度 +8%。倒すたびHP回復",       dmg:.22,rate:.08,special:"drain",chance:1,drain:2},
+ {id:"longinus",name:"神殺しの雷槍ロンギヌス",rar:"SSR",face:"神",color:"#fde68a",shape:"spear", desc:"貫通+2、会心 +8%。雷が大きく連鎖する",              pierce:2,crit:.08,dmg:.14,special:"chain",chance:.25},
+ {id:"kokuen", name:"終末を招く黒炎の魔斧",   rar:"SSR",face:"炎",color:"#f97316",shape:"axe",   desc:"ダメージ +28%。命中時たまに大爆発",                 dmg:.28,special:"boom",chance:.28},
+ {id:"seiten", name:"宇宙を編む星天の魔導書", rar:"SSR",face:"宙",color:"#c084fc",shape:"orb",   desc:"経験値 +20%、強追尾。たまに衝撃波",                 xp:.20,homing:2.6,dmg:.12,special:"nova",chance:.18}
 ];
 function weaponById(id){for(var i=0;i<WEAPONS.length;i++)if(WEAPONS[i].id===id)return WEAPONS[i];return WEAPONS[0]}
+/* レアリティの格: 基礎火力倍率。SSRは同レベルSRの約2.9倍＋貫通・会心・特殊効果も格上 */
+var RARITY_POW={N:1,R:1.5,SR:2.2,SSR:5.6};
+function weaponBonusFor(w,lv){
+  lv=lv||1;
+  var scale=1+.25*(lv-1),rarPow=RARITY_POW[w.rar]||1;
+  var pow=rarPow*(1+(w.dmg||0)*scale)*(1+.18*(lv-1));
+  return {w:w,lv:lv,pow:pow,rarPow:rarPow,
+    dmg:(w.dmg||0)*scale,rate:(w.rate||0)*scale+(w.rar==="SSR"?.05:w.rar==="SR"?.02:0),
+    crit:(w.crit||0)*scale+(w.rar==="SSR"?.05:w.rar==="SR"?.02:0),
+    speed:(w.speed||0)*scale,pierce:(w.pierce||0)+(w.rar==="SSR"?1:0),extraShot:w.extraShot||0,
+    homing:w.homing||0,special:w.special||null,chance:w.chance||0,
+    xp:(w.xp||0)*scale,magnet:(w.magnet||0)*scale,hp:Math.round((w.hp||0)*scale),
+    drainAmt:w.drain||1.2,
+    boomR:w.rar==="SSR"?112:w.rar==="SR"?84:64,
+    chainN:w.rar==="SSR"?4:w.rar==="SR"?3:2,
+    freezeDur:w.rar==="SSR"?2.4:w.rar==="SR"?1.8:1.3};
+}
 function weaponBonus(){
-  var w=weaponById(META.equippedWeapon),lv=META.weapons[w.id]||1,scale=1+.25*(lv-1);
-  return {w:w,lv:lv,
-    dmg:(w.dmg||0)*scale,rate:(w.rate||0)*scale,crit:(w.crit||0)*scale,
-    speed:(w.speed||0)*scale,pierce:w.pierce||0,extraShot:w.extraShot||0,
-    homing:w.homing||0,special:w.special||null,chance:w.chance||0};
+  var w=weaponById(META.equippedWeapon);
+  return weaponBonusFor(w,META.weapons[w.id]||1);
+}
+/* 戦闘力: 火力倍率・速度・会心・貫通・発射数・特殊効果をまとめた目安の数字 */
+function combatPower(w,lv){
+  var b=weaponBonusFor(w,lv);
+  var sp=0;
+  if(b.special==="boom")sp=b.chance*1.0*(b.boomR/80);
+  else if(b.special==="chain")sp=b.chance*b.chainN*.35;
+  else if(b.special==="drain")sp=.18+b.drainAmt*.05;
+  else if(b.special==="freeze")sp=b.chance*.9;
+  else if(b.special==="nova")sp=b.chance*1.0;
+  return Math.round(100*b.pow*(1+b.rate)*(1+2*b.crit)*(1+.14*b.pierce+.55*b.extraShot)*(1+.06*b.homing)*(1+sp));
 }
 /* プレイヤーレベルと称号 */
 var TITLES=[[30,"夜明けを統べる者"],[20,"伝説の深夜店員"],[16,"終焉を見届ける者"],[12,"コンビニの騎士"],
@@ -956,12 +1090,12 @@ function genWorld(stageIdx){
   return {w:Wd,h:Hd,props:props,decor:decor};
 }
 function newGame(stageIdx){
-  var stg=STAGES[stageIdx],bonus=charBonus(),world=genWorld(stageIdx);
+  var stg=STAGES[stageIdx],bonus=charBonus(),world=genWorld(stageIdx),whp=weaponBonus().hp;
   return {
     stageIdx:stageIdx,stg:stg,world:world,
     t:0,endless:false,cleared:false,bossSpawned:false,bossKilled:false,eliteTimer:24,
     px:world.w/2,py:world.h/2,pr:17,
-    hp:100+(bonus.hp||0),maxhp:100+(bonus.hp||0),
+    hp:100+(bonus.hp||0)+whp,maxhp:100+(bonus.hp||0)+whp,
     face:1,walk:0,invuln:0,shield:bonus.shield?1:0,shieldTimer:0,
     level:1,xp:0,xpNext:8,kills:0,score:0,combo:0,comboTimer:0,gemChain:0,gemTimer:0,
     runCoins:0,runGems:0,settledCoins:0,settledGems:0,settledKills:0,settledPlayerXp:0,clearBonus:0,firstClear:false,
@@ -977,17 +1111,17 @@ function st(){
   var b=charBonus(),wb=weaponBonus();
   var synRate=hasSynergy("貫通マシンガンレジ")?1.18:1;
   return {
-    dmg:10*(1+(b.dmg||0)+wb.dmg)*Math.pow(1.18,stack("power")),
+    dmg:10*wb.pow*(1+(b.dmg||0))*Math.pow(1.18,stack("power")),
     rate:.48/(1+(b.rate||0)+wb.rate)/Math.pow(1.12,stack("rate"))/synRate,
     shots:1+stack("multi")+wb.extraShot,
     pierce:stack("pierce")+wb.pierce,
     speed:228*(1+(b.speed||0)+wb.speed)*Math.pow(1.08,stack("speed"))*S,
-    magnet:(84*(1+(b.magnet||0))*Math.pow(1.45,stack("magnet"))+(hasSynergy("吸引結界")?45:0))*S,
+    magnet:(84*(1+(b.magnet||0)+wb.magnet)*Math.pow(1.45,stack("magnet"))+(hasSynergy("吸引結界")?45:0))*S,
     crit:.03+(b.crit||0)+wb.crit+.08*stack("crit"),
     boomR:stack("boom")?(40+15*stack("boom"))*(hasSynergy("おにぎり花火大会")?1.45:1)*S:0,
     auraR:stack("aura")?(70+14*stack("aura"))*(hasSynergy("吸引結界")?1.25:1)*S:0,
     auraDps:9*stack("aura")*(1+.15*stack("power")),
-    xpMul:(1+(b.xp||0))*(1+.15*stack("greed"))*(hasSynergy("ポイント錬金術")?1.15:1)
+    xpMul:(1+(b.xp||0)+wb.xp)*(1+.15*stack("greed"))*(hasSynergy("ポイント錬金術")?1.15:1)
   };
 }
 function camUpdate(){
@@ -1003,7 +1137,7 @@ var TYPES={
   bat:  {hp:17,sp:112,r:13,dmg:7,xp:1,score:15},
   slime:{hp:44,sp:48,r:18,dmg:10,xp:2,score:15},
   oni:  {hp:150,sp:38,r:25,dmg:18,xp:4,score:45},
-  boss: {hp:680,sp:33,r:46,dmg:26,xp:26,score:1000}
+  boss: {hp:980,sp:34,r:46,dmg:26,xp:26,score:1000}
 };
 function pickType(){
   var t=G.t,si=G.stageIdx,r=Math.random();
@@ -1031,14 +1165,14 @@ function spawnEnemy(type,elite,x,y){
       ey=clamp(G.py-Math.sin(ang)*rad,50,G.world.h-50);
     }
   }
-  var scale=G.stg.hpMul*(1+G.t/95+(G.endless?(G.t-G.stg.dur)/45:0));
-  var hp=base.hp*scale*(elite?6.5:1)*(type==="boss"?Math.pow(G.stg.hpMul,.55):1);
+  var scale=G.stg.hpMul*(1+G.t/80+(G.endless?(G.t-G.stg.dur)/40:0));
+  var hp=base.hp*scale*(elite?8:1)*(type==="boss"?Math.pow(G.stg.hpMul,.55):1);
   G.enemies.push({
     id:G.nextId++,type:type,x:ex,y:ey,hp:hp,maxhp:hp,
     sp:base.sp*rand(.85,1.15)*S*(elite?.82:1)*(1+G.stageIdx*.03),
     r:base.r*S*(elite?1.65:1),dmg:base.dmg*(elite?1.5:1)*(1+G.stageIdx*.08),
     xp:base.xp*(elite?9:1),score:base.score*(elite?12:1),
-    elite:!!elite,hitFlash:0,kbx:0,kby:0,wob:rand(0,6.28),orbCd:0,small:false,dead:false
+    elite:!!elite,hitFlash:0,slowT:0,kbx:0,kby:0,wob:rand(0,6.28),orbCd:0,small:false,dead:false
   });
 }
 function collideProps(o,r){
@@ -1270,7 +1404,7 @@ function update(dt){
   }
   G.eliteTimer-=dt;
   if(G.eliteTimer<=0){
-    G.eliteTimer=rand(22,28);
+    G.eliteTimer=rand(22,28)-G.stageIdx*1.6;
     spawnEnemy(G.stageIdx>=2?"oni":"slime",true);
     toast("★ レア客が来店！","倒すと宝箱＋コイン＋宝石");
   }
@@ -1348,16 +1482,26 @@ function update(dt){
         burst(sh.x,sh.y,wb.w.color,5,130,4);
         sfx.hit();
         explode(sh.x,sh.y,s);
-        /* 武器の特殊効果 */
+        /* 武器の特殊効果（SSRは範囲・連鎖数・発動率が格上） */
         if(wb.special==="boom"&&Math.random()<wb.chance){
-          burst(sh.x,sh.y,wb.w.color,16,240,6);noiseS(.15,.07);
+          burst(sh.x,sh.y,wb.w.color,wb.w.rar==="SSR"?30:16,wb.w.rar==="SSR"?320:240,6);noiseS(.15,.07);
+          if(wb.w.rar==="SSR")G.shake=Math.max(G.shake,4);
           G.enemies.slice().forEach(function(e2){
-            if(!e2.dead&&e2!==e&&dist2(sh.x,sh.y,e2.x,e2.y)<Math.pow(64*S+e2.r,2))
+            if(!e2.dead&&e2!==e&&dist2(sh.x,sh.y,e2.x,e2.y)<Math.pow(wb.boomR*S+e2.r,2))
               damageEnemy(e2,s.dmg*.6,false,(e2.x-sh.x)*2,(e2.y-sh.y)*2);
           });
+        }else if(wb.special==="nova"&&Math.random()<wb.chance){
+          burst(sh.x,sh.y,wb.w.color,34,360,6);sfx.boom();G.shake=Math.max(G.shake,5);
+          G.enemies.slice().forEach(function(e2){
+            if(!e2.dead&&dist2(sh.x,sh.y,e2.x,e2.y)<Math.pow(130*S+e2.r,2))
+              damageEnemy(e2,s.dmg*.55,false,(e2.x-sh.x)*4.5,(e2.y-sh.y)*4.5);
+          });
+        }else if(wb.special==="freeze"&&Math.random()<wb.chance){
+          if(!e.dead){e.slowT=Math.max(e.slowT,wb.freezeDur);floater(e.x,e.y-e.r-16,"凍結！","#67e8f9",13)}
+          burst(sh.x,sh.y,"#a5f3fc",12,190,5);
         }else if(wb.special==="chain"&&Math.random()<wb.chance){
           var from=e,seen={};seen[e.id]=true;
-          for(var c=0;c<2;c++){
+          for(var c=0;c<wb.chainN;c++){
             var nb=null,bd=Math.pow(230*S+60,2);
             G.enemies.forEach(function(e2){
               if(e2.dead||seen[e2.id])return;
@@ -1372,8 +1516,8 @@ function update(dt){
           }
           sfx.zap();
         }else if(wb.special==="drain"&&wasAlive&&e.dead){
-          G.hp=Math.min(G.maxhp,G.hp+1.2);
-          floater(G.px,G.py-30*S,"HP +1","#7CFC9B",12);
+          G.hp=Math.min(G.maxhp,G.hp+wb.drainAmt);
+          floater(G.px,G.py-30*S,"HP +"+wb.drainAmt,"#7CFC9B",12);
         }
         if(sh.pierce>0)sh.pierce--;else sh.life=0;
         break;
@@ -1388,6 +1532,7 @@ function update(dt){
     if(en.dead){G.enemies.splice(k,1);continue}
     if(dist2(en.x,en.y,G.px,G.py)>Math.pow(1500,2)){G.enemies.splice(k,1);continue}
     if(en.hitFlash>0)en.hitFlash-=dt;
+    if(en.slowT>0)en.slowT-=dt;
     if(en.orbCd>0)en.orbCd-=dt;
     en.wob+=dt*6;
     var dx=G.px-en.x,dy=G.py-en.y,dl=Math.hypot(dx,dy)||1;
@@ -1397,8 +1542,9 @@ function update(dt){
       var ddx=en.x-o2.x,ddy=en.y-o2.y,dd=ddx*ddx+ddy*ddy,rr=(en.r+o2.r)*.9;
       if(dd<rr*rr&&dd>0){var dlen=Math.sqrt(dd);sx+=ddx/dlen*24;sy+=ddy/dlen*24}
     }
-    en.x+=(dx/dl*en.sp+en.kbx+sx)*dt;
-    en.y+=(dy/dl*en.sp+en.kby+sy)*dt;
+    var slowF=en.slowT>0?.42:1;
+    en.x+=(dx/dl*en.sp*slowF+en.kbx+sx)*dt;
+    en.y+=(dy/dl*en.sp*slowF+en.kby+sy)*dt;
     en.kbx*=Math.pow(.0018,dt);en.kby*=Math.pow(.0018,dt);
     en.x=clamp(en.x,24,G.world.w-24);en.y=clamp(en.y,24,G.world.h-24);
     collideProps(en,en.r*.8);
@@ -1683,6 +1829,42 @@ function drawShot(sh,wb){
     ctx.fillStyle=w.color;
     ctx.beginPath();ctx.moveTo(19*u,0);ctx.lineTo(9*u,-5*u);ctx.lineTo(9*u,5*u);ctx.closePath();ctx.fill();
     ctx.beginPath();ctx.moveTo(-15*u,0);ctx.lineTo(-20*u,-6*u);ctx.lineTo(-17*u,0);ctx.lineTo(-20*u,6*u);ctx.closePath();ctx.fill();
+  }else if(w.shape==="axe"){
+    ctx.strokeStyle="#8a5a2b";ctx.lineWidth=4.4*u;ctx.lineCap="round";
+    ctx.beginPath();ctx.moveTo(-13*u,9*u);ctx.lineTo(11*u,-9*u);ctx.stroke();
+    ctx.fillStyle=w.color;
+    ctx.beginPath();ctx.moveTo(4*u,-16*u);ctx.quadraticCurveTo(21*u,-8*u,17*u,7*u);
+    ctx.quadraticCurveTo(9*u,-1*u,3*u,-3*u);ctx.closePath();ctx.fill();
+  }else if(w.shape==="hammer"){
+    ctx.strokeStyle="#8a5a2b";ctx.lineWidth=4.4*u;ctx.lineCap="round";
+    ctx.beginPath();ctx.moveTo(-14*u,10*u);ctx.lineTo(7*u,-7*u);ctx.stroke();
+    ctx.fillStyle=w.color;
+    ctx.save();ctx.translate(10*u,-10*u);ctx.rotate(-.7);
+    ctx.beginPath();ctx.roundRect(-6*u,-13*u,15*u,26*u,4*u);ctx.fill();
+    ctx.fillStyle="rgba(255,255,255,.85)";ctx.fillRect(3*u,-13*u,4*u,26*u);
+    ctx.restore();
+  }else if(w.shape==="claw"){
+    ctx.strokeStyle=w.color;ctx.lineWidth=3.6*u;ctx.lineCap="round";
+    [-8,0,8].forEach(function(off){
+      ctx.beginPath();ctx.moveTo(-11*u,off*u);
+      ctx.quadraticCurveTo(4*u,(off-3)*u,17*u,off*.55*u);ctx.stroke();
+    });
+  }else if(w.shape==="fan"){
+    ctx.fillStyle=w.color;
+    ctx.beginPath();ctx.moveTo(-8*u,0);
+    ctx.arc(-8*u,0,24*u,-.85,.85);ctx.closePath();ctx.fill();
+    ctx.strokeStyle="rgba(255,255,255,.85)";ctx.lineWidth=2*u;
+    [-.55,0,.55].forEach(function(a){
+      ctx.beginPath();ctx.moveTo(-8*u,0);
+      ctx.lineTo(-8*u+Math.cos(a)*23*u,Math.sin(a)*23*u);ctx.stroke();
+    });
+  }else if(w.shape==="cross"){
+    ctx.fillStyle=w.color;
+    ctx.beginPath();
+    ctx.moveTo(-4*u,-15*u);ctx.lineTo(4*u,-15*u);ctx.lineTo(4*u,-4*u);ctx.lineTo(15*u,-4*u);
+    ctx.lineTo(15*u,4*u);ctx.lineTo(4*u,4*u);ctx.lineTo(4*u,15*u);ctx.lineTo(-4*u,15*u);
+    ctx.lineTo(-4*u,4*u);ctx.lineTo(-15*u,4*u);ctx.lineTo(-15*u,-4*u);ctx.lineTo(-4*u,-4*u);
+    ctx.closePath();ctx.fill();
   }else{ /* orb */
     var og=ctx.createRadialGradient(0,0,1,0,0,11*u);
     og.addColorStop(0,"#ffffff");og.addColorStop(.45,w.color);og.addColorStop(1,"rgba(0,0,0,0)");
@@ -1805,6 +1987,10 @@ function drawEnemy(e){
       ctx.beginPath();ctx.moveTo(off*r-r*.09,r*.2);ctx.lineTo(off*r+r*.09,r*.2);ctx.lineTo(off*r,r*.52);ctx.closePath();ctx.fill();
     });
   }
+  if(e.slowT>0){
+    ctx.strokeStyle="rgba(103,232,249,.95)";ctx.lineWidth=3;ctx.shadowColor="#67e8f9";ctx.shadowBlur=10;
+    ctx.beginPath();ctx.arc(0,0,r*1.12,0,6.29);ctx.stroke();ctx.shadowBlur=0;
+  }
   if(e.elite){
     ctx.fillStyle="#ffe45e";ctx.shadowColor="#ffe45e";ctx.shadowBlur=10;
     ctx.beginPath();
@@ -1922,7 +2108,7 @@ function gameOver(cleared){
     ?"ステージクリア！<br><span class=\"neon\">"+"★".repeat(stars)+"☆".repeat(3-stars)+"</span>"
     :"力尽きた…";
   var msg=cleared
-    ?"「"+G.stg.name+"」を生き残った！"+(G.firstClear?" 初クリアで宝石+5！":"")+" コインで武器ガチャを引こう。"
+    ?"「"+G.stg.name+"」を生き残った！"+(G.firstClear?" 初クリアで宝石+5！":"")+" コインで武器ガチャ・店員ガチャを引こう。"
     :"あと"+Math.max(0,Math.ceil(G.stg.dur-G.t))+"秒だった… 武器やカードの組み合わせを変えれば次はいける！";
   msg+=" プレイヤーEXP +"+pxp;
   if(lv.leveled){
@@ -1989,15 +2175,31 @@ function closeQuitConfirm(){
 }
 
 /* ---------- ホーム描画 ---------- */
+var gachaMode="weapon";
+var GACHA_COST={
+  weapon:{coin:100,gem:10,coin10:900,gem10:90,refund:40},
+  char:{coin:150,gem:15,coin10:1350,gem10:135,refund:60}
+};
+function setGachaMode(mode){
+  gachaMode=mode;
+  $("segWeapon").classList.toggle("on",mode==="weapon");
+  $("segChar").classList.toggle("on",mode==="char");
+  $("gachaSub").innerHTML=mode==="weapon"
+    ?"全"+WEAPONS.length+"種。SSRは同レベルSRの約3倍の火力！ ダブるとレベルアップ（最大Lv.5）、Lv.5のダブりは40コイン返還。"
+    :"店員はここでGET！ 全"+CHARS.length+"人。ダブるとレベルアップ（最大Lv.5）、Lv.5のダブりは60コイン返還。引いた店員は「装備」タブで出勤させてね。";
+  $("gachaRates").textContent="SSR 3% ／ SR 12% ／ R 30% ／ N 55%（10回はR以上1つ確定）";
+  updateCoinUI();
+}
 function updateCoinUI(){
   $("coinNum").textContent=fmt(META.coins);
   $("gemNum").textContent=fmt(META.gems);
   $("gachaDot").hidden=!(META.coins>=100||META.gems>=10);
+  var cost=GACHA_COST[gachaMode];
   var b1=$("gacha1Btn"),b10=$("gacha10Btn");
-  if(b1)b1.innerHTML="1回まわす<small>"+(META.coins>=100?"100コイン":META.gems>=10?"宝石10個":"100コイン")+"</small>";
+  if(b1)b1.innerHTML="1回まわす<small>"+(META.coins>=cost.coin?cost.coin+"コイン":META.gems>=cost.gem?"宝石"+cost.gem+"個":cost.coin+"コイン")+"</small>";
   if(b10){
     if(META.playerLevel<3)b10.innerHTML="10回まわす<small>プレイヤーLv.3で解放</small>";
-    else b10.innerHTML="10回まわす<small>"+(META.coins>=900?"900コイン":META.gems>=90?"宝石90個":"900コイン")+"・R以上1体確定</small>";
+    else b10.innerHTML="10回まわす<small>"+(META.coins>=cost.coin10?fmt(cost.coin10)+"コイン":META.gems>=cost.gem10?"宝石"+cost.gem10+"個":fmt(cost.coin10)+"コイン")+"・R以上1つ確定</small>";
     b10.disabled=META.playerLevel<3;
   }
 }
@@ -2007,13 +2209,18 @@ function bumpCoins(){
 function renderHome(){
   updateCoinUI();
   var c=charById(META.equipped),wb=weaponBonus();
-  $("heroAvatar").firstChild.textContent=c.face;
+  $("heroAvatar").textContent=c.face;
   $("heroAvatar").style.background=c.color;
   $("heroLv").textContent="Lv."+(META.owned[c.id]||1);
   $("heroName").textContent=c.name;
   var rar=$("heroRar");rar.textContent=c.rar;rar.className="rar "+c.rar;
   $("heroDesc").textContent=c.desc;
-  $("heroWeapon").textContent="⚔ "+wb.w.name+"（"+wb.w.rar+"・Lv."+wb.lv+"）";
+  $("heroWeaponFace").textContent=wb.w.face;
+  $("heroWeaponFace").style.background=wb.w.color;
+  $("heroWeaponName").textContent=wb.w.name;
+  var wrar=$("heroWeaponRar");wrar.textContent=wb.w.rar;wrar.className="rar "+wb.w.rar;
+  $("heroWeaponLv").textContent="Lv."+wb.lv;
+  $("heroWeaponPow").textContent="戦闘力 "+fmt(combatPower(wb.w,wb.lv));
   $("plvBadge").textContent="Lv."+META.playerLevel;
   var need=playerXpNext(META.playerLevel);
   $("plvFill").style.width=clamp(META.playerXp/need*100,0,100)+"%";
@@ -2023,11 +2230,12 @@ function renderHome(){
   var cleared=Object.keys(META.stars).length;
   $("hsStage").textContent=cleared+"/"+STAGES.length;
   $("hsChar").textContent=Object.keys(META.weapons).length+"/"+WEAPONS.length;
+  $("hsStaff").textContent=Object.keys(META.owned).length+"/"+CHARS.length;
   $("hsBest").textContent=fmt(META.best);
   var nextIdx=Math.min(META.unlocked-1,STAGES.length-1);
-  /* 未クリアの最前線ステージ */
   for(var i=0;i<STAGES.length;i++){if(!META.stars[i]&&i<META.unlocked){nextIdx=i;break}}
-  $("quickStartSub").textContent="STAGE "+(nextIdx+1)+"「"+STAGES[nextIdx].name+"」"+STAGES[nextIdx].dur+"秒";
+  $("quickStartTitle").textContent="▶ STAGE "+(nextIdx+1)+"「"+STAGES[nextIdx].name+"」へ出撃";
+  $("quickStartSub").textContent=STAGES[nextIdx].dur+"秒生き残れ・クリア報酬 "+STAGES[nextIdx].reward+"コイン〜";
   $("quickStartBtn").onclick=function(){startGame(nextIdx)};
   renderStages();renderChars();renderWeapons();
 }
@@ -2054,39 +2262,65 @@ function renderStages(){
 }
 function renderChars(){
   var box=$("charGrid");box.innerHTML="";
+  $("charCount").textContent="所持 "+Object.keys(META.owned).length+" / "+CHARS.length+"人";
   CHARS.forEach(function(c){
     var lv=META.owned[c.id],card=document.createElement("div");
     card.className="charCard"+(lv?"":" unknown")+(META.equipped===c.id?" equipped":"");
-    card.innerHTML='<div class="face" style="background:'+c.color+'">'+(lv?c.face:"？")+'</div>'
-      +'<h4>'+(lv?esc(c.name):"？？？")+'<span class="rar '+c.rar+'">'+c.rar+'</span></h4>'
-      +'<p>'+(lv?esc(c.desc):"まだ出会っていない店員")+'</p>'
-      +(lv?'<div class="lv">Lv.'+lv+'</div>':"");
+    card.innerHTML='<div class="face" style="background:'+c.color+'">'+c.face+'</div>'
+      +'<h4>'+esc(c.name)+'<span class="rar '+c.rar+'">'+c.rar+'</span></h4>'
+      +'<p>'+esc(c.desc)+'</p>'
+      +(lv?'<div class="lv">所持 Lv.'+lv+(META.equipped===c.id?"・出勤中":"")+'</div>'
+          :'<div class="lv" style="color:#9fd8ff">未所持</div>');
+    var btn=document.createElement("button");
     if(lv){
-      var btn=document.createElement("button");
       btn.className="equip";
       btn.textContent=META.equipped===c.id?"出勤中":"この店員で出勤";
       btn.onclick=function(){META.equipped=c.id;persist();renderHome();sfx.card()};
-      card.appendChild(btn);
+    }else{
+      btn.className="equip get";
+      btn.textContent="店員ガチャでGET";
+      btn.onclick=function(){setGachaMode("char");showTab("gacha")};
     }
+    card.appendChild(btn);
     box.appendChild(card);
   });
 }
+var weaponFilter="all";
 function renderWeapons(){
   var box=$("weaponGrid");box.innerHTML="";
-  WEAPONS.forEach(function(w){
+  $("weaponCount").textContent="所持 "+Object.keys(META.weapons).length+" / "+WEAPONS.length+"種";
+  var eq=weaponById(META.equippedWeapon),eqPow=combatPower(eq,META.weapons[eq.id]||1);
+  var list=WEAPONS.filter(function(w){
+    if(weaponFilter==="owned")return !!META.weapons[w.id];
+    if(weaponFilter!=="all")return w.rar===weaponFilter;
+    return true;
+  }).slice().sort(function(a,b){
+    return combatPower(b,META.weapons[b.id]||1)-combatPower(a,META.weapons[a.id]||1);
+  });
+  if(!list.length)box.innerHTML='<p class="pageSub">この条件の武器はまだ持っていないよ。武器ガチャを引こう！</p>';
+  list.forEach(function(w){
     var lv=META.weapons[w.id],card=document.createElement("div");
+    var cp=combatPower(w,lv||1);
+    var diff=eqPow?Math.round((cp/eqPow-1)*100):0;
+    var cmp=META.equippedWeapon===w.id?'<span class="cmp same">装備中</span>'
+      :'<span class="cmp '+(diff>0?"up":diff<0?"down":"same")+'">装備中と比べて '+(diff>0?"▲+":diff<0?"▼":"±")+diff+'%</span>';
     card.className="charCard"+(lv?"":" unknown")+(META.equippedWeapon===w.id?" equipped":"");
-    card.innerHTML='<div class="face" style="background:'+w.color+'">'+(lv?w.face:"？")+'</div>'
-      +'<h4>'+(lv?esc(w.name):"？？？")+'<span class="rar '+w.rar+'">'+w.rar+'</span></h4>'
-      +'<p>'+(lv?esc(w.desc):"ガチャで手に入る武器")+'</p>'
-      +(lv?'<div class="lv">Lv.'+lv+'</div>':"");
+    card.innerHTML='<div class="face" style="background:'+w.color+'">'+w.face+'</div>'
+      +'<h4>'+esc(w.name)+'<span class="rar '+w.rar+'">'+w.rar+'</span></h4>'
+      +'<p>'+esc(w.desc)+'</p>'
+      +'<div class="powLine">戦闘力 '+fmt(cp)+'（火力 ×'+weaponBonusFor(w,lv||1).pow.toFixed(1)+'）<br>'+cmp+'</div>'
+      +(lv?'<div class="lv">所持 Lv.'+lv+'</div>':'<div class="lv" style="color:#9fd8ff">未所持（Lv.1の数値）</div>');
+    var btn=document.createElement("button");
     if(lv){
-      var btn=document.createElement("button");
       btn.className="equip";
       btn.textContent=META.equippedWeapon===w.id?"装備中":"この武器を装備";
       btn.onclick=function(){META.equippedWeapon=w.id;persist();renderHome();sfx.card()};
-      card.appendChild(btn);
+    }else{
+      btn.className="equip get";
+      btn.textContent="武器ガチャでGET";
+      btn.onclick=function(){setGachaMode("weapon");showTab("gacha")};
     }
+    card.appendChild(btn);
     box.appendChild(card);
   });
 }
@@ -2111,30 +2345,33 @@ function showHome(tab){
   showTab(tab||"home");
 }
 
-/* ---------- ガチャ（武器） ---------- */
+/* ---------- ガチャ（武器／店員） ---------- */
 function rollRarity(minR){
   var r=Math.random(),rar=r<RATES.SSR?"SSR":r<RATES.SSR+RATES.SR?"SR":r<RATES.SSR+RATES.SR+RATES.R?"R":"N";
   if(minR&&rar==="N")rar=Math.random()<.85?"R":Math.random()<.8?"SR":"SSR";
   return rar;
 }
-function rollWeapon(minR){
+function rollFrom(pool,minR){
   var rar=rollRarity(minR);
-  var pool=WEAPONS.filter(function(w){return w.rar===rar});
-  return pool[Math.floor(Math.random()*pool.length)];
+  var list=pool.filter(function(x){return x.rar===rar});
+  return list[Math.floor(Math.random()*list.length)];
 }
 var gachaBusy=false;
 function pullGacha(count){
   if(gachaBusy)return;
   audio();
+  var isChar=gachaMode==="char",cost=GACHA_COST[gachaMode];
+  var pool=isChar?CHARS:WEAPONS,owned=isChar?META.owned:META.weapons;
+  var label=isChar?"店員":"武器";
   if(count===10&&META.playerLevel<3){
     $("gachaMsg").textContent="10連はプレイヤーLv.3で解放されるよ。ステージを遊んでレベルを上げよう！";
     return;
   }
-  var coinCost=count===10?900:100,gemCost=count===10?90:10;
+  var coinCost=count===10?cost.coin10:cost.coin,gemCost=count===10?cost.gem10:cost.gem;
   if(META.coins>=coinCost)META.coins-=coinCost;
   else if(META.gems>=gemCost)META.gems-=gemCost;
   else{
-    $("gachaMsg").textContent="コインが足りない… ステージをクリアして稼いでこよう！（1回100コイン／宝石10個）";
+    $("gachaMsg").textContent="コインが足りない… ステージをクリアして稼いでこよう！（"+label+"ガチャ1回"+cost.coin+"コイン／宝石"+cost.gem+"個）";
     tone(196,.25,"triangle",.12,130);
     return;
   }
@@ -2146,32 +2383,31 @@ function pullGacha(count){
   machine.classList.remove("shaking");void machine.offsetWidth;machine.classList.add("shaking");
   sfx.gacha();
   var results=[];
-  for(var i=0;i<count;i++)results.push(rollWeapon(false));
-  if(count===10&&results.every(function(w){return w.rar==="N"}))results[9]=rollWeapon(true);
+  for(var i=0;i<count;i++)results.push(rollFrom(pool,false));
+  if(count===10&&results.every(function(x){return x.rar==="N"}))results[9]=rollFrom(pool,true);
   setTimeout(function(){
     var bestRar="N",rank={N:0,R:1,SR:2,SSR:3};
     var html='<div class="resultGrid'+(count===1?" single":"")+'">';
-    results.forEach(function(w,i){
-      if(rank[w.rar]>rank[bestRar])bestRar=w.rar;
-      var lv=META.weapons[w.id]||0,tag;
-      if(lv===0){META.weapons[w.id]=1;tag='<span class="tag">NEW!</span>'}
-      else if(lv<5){META.weapons[w.id]=lv+1;tag='<span class="tag lv">Lv.'+(lv+1)+'に強化！</span>'}
-      else{META.coins+=40;tag='<span class="tag refund">Lv.MAX・40コイン返還</span>'}
+    results.forEach(function(x,i){
+      if(rank[x.rar]>rank[bestRar])bestRar=x.rar;
+      var lv=owned[x.id]||0,tag;
+      if(lv===0){owned[x.id]=1;tag='<span class="tag">NEW!</span>'}
+      else if(lv<5){owned[x.id]=lv+1;tag='<span class="tag lv">Lv.'+(lv+1)+'に強化！</span>'}
+      else{META.coins+=cost.refund;tag='<span class="tag refund">Lv.MAX・'+cost.refund+'コイン返還</span>'}
       META.gachaPulls++;
-      html+='<div class="resCard r'+w.rar+'" style="animation-delay:'+(i*.09)+'s">'
-        +'<div class="face" style="background:'+w.color+'">'+w.face+'</div>'
-        +'<h4>'+esc(w.name)+'</h4>'
-        +'<span class="rar '+w.rar+'">'+w.rar+'</span>'
-        +'<p>'+esc(w.desc)+'</p>'+tag+'</div>';
+      html+='<div class="resCard r'+x.rar+'" style="animation-delay:'+(i*.09)+'s">'
+        +'<div class="face" style="background:'+x.color+'">'+x.face+'</div>'
+        +'<h4>'+esc(x.name)+'</h4>'
+        +'<span class="rar '+x.rar+'">'+x.rar+'</span>'
+        +(isChar?"":'<p style="color:#7CFC9B">戦闘力 '+fmt(combatPower(x,owned[x.id]))+'</p>')
+        +'<p>'+esc(x.desc)+'</p>'+tag+'</div>';
     });
     html+="</div>";
-    /* 引いた中で一番強い武器をそのまま装備するか聞かず、NEWの最高レアを自動装備はしない。
-       装備は「装備」タブで選ぶ。ただしSSRが出たら知らせる。 */
     $("gachaResult").innerHTML=html;
     $("machineSlot").textContent=bestRar==="SSR"?"★":bestRar==="SR"?"✦":"◉";
-    $("gachaMsg").textContent=bestRar==="SSR"?"SSR降臨！！ 厨二心が震える…！"
-      :bestRar==="SR"?"SRゲット！ かなり強い武器だよ"
-      :"「装備」タブで武器を付け替えられるよ";
+    $("gachaMsg").textContent=bestRar==="SSR"?"SSR降臨！！ "+(isChar?"伝説級の店員だ！":"SRの約3倍の火力だ！")
+      :bestRar==="SR"?"SRゲット！ かなり強い"+label+"だよ"
+      :"「装備」タブで"+(isChar?"店員を出勤":"武器を装備")+"させられるよ";
     if(bestRar==="SSR"){sfx.ssr();if(navigator.vibrate)navigator.vibrate([60,40,120])}
     else if(bestRar==="SR")sfx.rare();
     else sfx.card();
@@ -2199,7 +2435,7 @@ function buildDome(){
 /* ---------- 管理者画面（専用管理者アカウントのみ） ---------- */
 var adminTarget=null;
 function renderAdminRates(){
-  $("adminRates").textContent="SSR "+(RATES.SSR*100)+"% ／ SR "+(RATES.SR*100)+"% ／ R "+(RATES.R*100)+"% ／ N "+(RATES.N*100)+"%（武器"+WEAPONS.length+"種）";
+  $("adminRates").textContent="SSR "+(RATES.SSR*100)+"% ／ SR "+(RATES.SR*100)+"% ／ R "+(RATES.R*100)+"% ／ N "+(RATES.N*100)+"%（武器"+WEAPONS.length+"種・店員"+CHARS.length+"人／店員ガチャ1回150コイン）";
   var sel=$("adminStageSel");
   if(sel&&!sel.children.length){
     STAGES.forEach(function(stg,i){
@@ -2378,6 +2614,21 @@ $("endlessBtn").onclick=function(){
 };
 $("gacha1Btn").onclick=function(){pullGacha(1)};
 $("gacha10Btn").onclick=function(){pullGacha(10)};
+$("segWeapon").onclick=function(){audio();setGachaMode("weapon")};
+$("segChar").onclick=function(){audio();setGachaMode("char")};
+$("homeCharCard").onclick=function(){audio();showTab("char")};
+$("homeWeaponCard").onclick=function(){audio();showTab("char")};
+$("homeCharGachaBtn").onclick=function(){audio();setGachaMode("char");showTab("gacha")};
+$("homeWeaponGachaBtn").onclick=function(){audio();setGachaMode("weapon");showTab("gacha")};
+$("charGachaJump").onclick=function(){audio();setGachaMode("char");showTab("gacha")};
+var filterBtns=$("weaponFilter").children;
+for(var fb2=0;fb2<filterBtns.length;fb2++){
+  (function(btn){btn.onclick=function(){
+    weaponFilter=btn.dataset.filter;
+    for(var i=0;i<filterBtns.length;i++)filterBtns[i].classList.toggle("on",filterBtns[i]===btn);
+    renderWeapons();
+  }})(filterBtns[fb2]);
+}
 var navBtns=$("homeNav").children;
 for(var nb=0;nb<navBtns.length;nb++){
   (function(btn){btn.onclick=function(){audio();tone(880,.08,"triangle",.06);showTab(btn.dataset.tab)}})(navBtns[nb]);
@@ -2427,6 +2678,7 @@ function loop(now){
   draw();
 }
 buildDome();
+setGachaMode("weapon");
 initFirebase();
 showHome("home");
 requestAnimationFrame(loop);
