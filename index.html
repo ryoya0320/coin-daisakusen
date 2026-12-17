@@ -4,6 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
+<meta name="build" content="2026-12-17-input-fix1" />
 <script>
 /* iPhoneのピンチ／ダブルタップ拡大を全画面で抑止する。
    縦スクロール・ドラッグ移動・ボタン・入力欄は通常どおり使えるよう、
@@ -67,7 +68,7 @@
   button{font-family:inherit;cursor:pointer;color:inherit}
   #shell{position:relative;width:100%;height:100dvh;max-width:1180px;margin:0 auto;overflow:hidden;background:#0a1030}
   @media(min-width:900px){#shell{height:min(100dvh,860px);margin-top:max(0px,calc((100dvh - 860px)/2));border-radius:22px;box-shadow:0 24px 80px rgba(0,0,0,.55)}}
-  canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+  canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;-webkit-touch-callout:none}
 
   /* ---------- HUD ---------- */
   #hud{position:absolute;inset:0;pointer-events:none;z-index:5}
@@ -1152,9 +1153,9 @@ var STAGES=[
 var GIMMICKS={
   none:{name:"なし",desc:"まずは基本を覚えよう"},
   sale:{name:"タイムセール",desc:"緑のセールゾーン内は経験値1.5倍＆コインが出やすい"},
-  wind:{name:"強風",desc:"ときどき風が吹いて全員が流される"},
+  wind:{name:"強風",desc:"ときどき強風で敵が流される（自分は流されない）"},
   rain:{name:"雷雨",desc:"落雷の予告円から逃げよう（敵にも当たる）"},
-  ice:{name:"氷の床",desc:"つるつる滑る。止まりたい方向の逆も意識して"},
+  ice:{name:"氷の床",desc:"方向転換がつるつる滑る。指を離せばその場で止まる"},
   dark:{name:"停電・暗闇",desc:"自分の周りしか見えない。ミニマップが頼り"},
   hot:{name:"熱々ゾーン",desc:"赤い予告円が燃え上がる。敵を誘い込むのもアリ"},
   magnet:{name:"磁気嵐",desc:"定期的に宝石が全部吸い寄せられる"},
@@ -1834,6 +1835,7 @@ function initFirebase(){
 }
 var authMode="login";
 function openAuth(mode){
+  clearMoveInput();
   authMode=mode;audio();
   $("authTitle").textContent=mode==="register"?"アカウント作成":"ログイン";
   $("authSub").textContent=mode==="register"
@@ -1883,6 +1885,25 @@ function submitAuth(){
 /* ---------- ゲーム状態 ---------- */
 var G=null,state="menu",currentTab="home",currentStage=0;
 var keys={},joy=null,pendingLevels=0;
+/* 移動入力の管理:
+   activePointers = canvasで押され、まだ離れていない指だけを登録する。
+   モーダル・一時停止・画面遷移で clearMoveInput() すると登録も消えるため、
+   指を押しっぱなしでも、閉じた後は離して押し直すまで絶対に動かない。
+   keysBlocked = 消去時点で押されていたキー。keyupが来るまで再入力を受け付けない
+   （押しっぱなしのキーリピートで再開直後に動き出すのを防ぐ）。 */
+var activePointers={},keysBlocked={};
+function clearPointerInput(){
+  joy=null;activePointers={};
+  if(G){G.pvx=0;G.pvy=0}
+}
+function clearMoveInput(forgetKeys){
+  clearPointerInput();
+  /* forgetKeys: blur等でkeyupを取りこぼす場面ではブロックを残さない。
+     戻ってきて押し直した1回目から効く（押しっぱなしの再開は
+     一時停止中のキーリピートが keysBlocked に入るので防げる） */
+  if(!forgetKeys)Object.keys(keys).forEach(function(k){if(keys[k])keysBlocked[k]=true});
+  keys={};
+}
 function charBonus(){
   var c=charById(META.equipped),lv=META.owned[c.id]||1,scale=1+.3*(lv-1),out={};
   Object.keys(c.bonus).forEach(function(k){out[k]=k==="shield"?c.bonus[k]:c.bonus[k]*scale});
@@ -2219,6 +2240,7 @@ function gainXP(v){
   if(pendingLevels>0&&state==="playing")openLevelUp();
 }
 function openLevelUp(){
+  clearMoveInput(); /* ドラッグ中に開いても入力を残さない */
   state="levelup";sfx.levelup();
   burst(G.px,G.py,"#ffe45e",38,250,6);
   var pool=CARDS.filter(function(c){return stack(c.id)<c.max});
@@ -2247,6 +2269,7 @@ function openLevelUp(){
   updateHUD();
 }
 function pickCard(c){
+  clearMoveInput(); /* 選択タップや押しっぱなしの指を引き継がない */
   G.cards[c.id]=stack(c.id)+1;
   sfx.card();
   if(c.id==="heal"){G.maxhp+=15;G.hp=G.maxhp;floater(G.px,G.py-40*S,"全回復！","#7CFC9B",20)}
@@ -2356,6 +2379,7 @@ var EVENTS=[
 ];
 function openEventChoice(){
   if(state!=="playing")return;
+  clearMoveInput();
   state="event";sfx.rare();
   var pool=EVENTS.slice(),picks=[];
   while(picks.length<3&&pool.length)picks.push(pool.splice(Math.floor(Math.random()*pool.length),1)[0]);
@@ -2366,6 +2390,7 @@ function openEventChoice(){
     b.innerHTML='<div class="badge" style="background:'+ev.color+'">'+ev.icon+"</div>"
       +"<div><h3>"+ev.name+"</h3><p>"+ev.desc+"</p></div>";
     b.onclick=function(){
+      clearMoveInput();
       $("event").hidden=true;
       var msg=ev.run();
       toast(ev.name,msg);sfx.card();
@@ -2423,10 +2448,12 @@ function updateGimmick(dt){
   }else G.saleZone=null;
   if(gim==="wind"){
     G.windT-=dt;
-    if(G.windT<=0){G.windT=rand(5,8);G.windA=rand(0,Math.PI*2);toast("強風が吹いてきた！","風に流されないように")}
+    if(G.windT<=0){G.windT=rand(5,8);G.windA=rand(0,Math.PI*2);toast("強風が吹いてきた！","敵が風に流される（自分は流されない）")}
     var wx=Math.cos(G.windA)*62,wy=Math.sin(G.windA)*62;
-    G.px=clamp(G.px+wx*dt,36,G.world.w-36);G.py=clamp(G.py+wy*dt,36,G.world.h-36);
-    G.enemies.forEach(function(e){e.x+=wx*.55*dt;e.y+=wy*.55*dt});
+    /* プレイヤーは風で動かさない。触っていないのに動く原因になるため敵だけ流す */
+    G.enemies.forEach(function(e){e.x=clamp(e.x+wx*.55*dt,24,G.world.w-24);e.y=clamp(e.y+wy*.55*dt,24,G.world.h-24)});
+    if(Math.random()<dt*14&&G.parts.length<190)
+      G.parts.push({x:G.px+rand(-420,420),y:G.py+rand(-320,320),vx:wx*2.6,vy:wy*2.6,life:.55,max:.55,color:"#a5f3fc",size:2.6*S});
   }
   G.gimmickT-=dt;
   if(G.gimmickT>0)return;
@@ -2544,13 +2571,17 @@ function update(dt){
   /* 移動 */
   var mx=0,my=0;
   if(keys.left)mx-=1;if(keys.right)mx+=1;if(keys.up)my-=1;if(keys.down)my+=1;
+  if(joy&&!(joy.id in activePointers))joy=null; /* 登録の無い入力は使わない（残留防止） */
   if(joy){
     var jx=joy.cx-joy.ox,jy=joy.cy-joy.oy,jl=Math.hypot(jx,jy);
-    if(jl>8){var jm=Math.min(1,jl/52);mx=jx/jl*jm;my=jy/jl*jm}
+    if(jl>10){var jm=Math.min(1,(jl-10)/42);mx=jx/jl*jm;my=jy/jl*jm}
   }
   var ml=Math.hypot(mx,my);
   if(ml>1){mx/=ml;my/=ml;ml=1}
-  if(G.stg.gimmick==="ice"){
+  if(ml<=.01){
+    /* 入力が無ければ即停止。氷の床でも慣性で滑り続けない */
+    G.pvx=0;G.pvy=0;
+  }else if(G.stg.gimmick==="ice"){
     var accel=1-Math.pow(.12,dt);
     G.pvx+=(mx*s.speed-G.pvx)*accel;
     G.pvy+=(my*s.speed-G.pvy)*accel;
@@ -3390,7 +3421,7 @@ function startGame(stageIdx){
     return;
   }
   currentStage=clamp(stageIdx,0,STAGES.length-1);
-  G=newGame(currentStage);pendingLevels=0;joy=null;
+  G=newGame(currentStage);pendingLevels=0;clearMoveInput();
   state="playing";
   $("home").hidden=true;$("over").hidden=true;$("pause").hidden=true;
   $("levelup").hidden=true;$("auth").hidden=true;$("quitConfirm").hidden=true;$("event").hidden=true;
@@ -3402,6 +3433,7 @@ function startGame(stageIdx){
   tone(659,.15,"triangle",.1);tone(988,.2,"triangle",.1,null,.1);
 }
 function gameOver(cleared){
+  clearMoveInput();
   state="over";
   G.cleared=cleared;
   var score=Math.floor(G.score);
@@ -3457,6 +3489,7 @@ function gameOver(cleared){
   updateHUD();
 }
 function togglePause(force){
+  clearMoveInput(); /* 開く時も再開する時も、押し直すまで動かない */
   if(state==="playing"){
     state="pause";
     $("pauseSub").textContent="STAGE "+(G.stageIdx+1)+"「"+G.stg.name+"」・バックヤードでひと息";
@@ -3482,6 +3515,7 @@ function quitToHome(){
 var quitReturnState="playing";
 function openQuitConfirm(){
   if(!G||(state!=="playing"&&state!=="pause"))return;
+  clearMoveInput();
   audio();
   quitReturnState=state;
   if(state==="playing")state="pause"; /* 確認中はゲームを止める */
@@ -3495,6 +3529,7 @@ function openQuitConfirm(){
   $("quitConfirm").hidden=false;
 }
 function closeQuitConfirm(){
+  clearMoveInput();
   $("quitConfirm").hidden=true;
   if(quitReturnState==="playing"&&state==="pause")state="playing";
   /* 一時停止画面から開いた場合は、その画面に戻るだけ */
@@ -3699,7 +3734,7 @@ function showTab(tab){
   if(tab==="admin"){renderAdminRates();renderAdminOverview()}
 }
 function showHome(tab){
-  state="menu";joy=null;
+  state="menu";clearMoveInput();
   $("hud").hidden=true;$("over").hidden=true;$("pause").hidden=true;$("levelup").hidden=true;$("quitConfirm").hidden=true;$("event").hidden=true;
   $("home").hidden=false;
   /* ホーム背景用プレビュー */
@@ -4355,28 +4390,82 @@ function bindAdmin(){
   };
 }
 
-/* ---------- 入力 ---------- */
+/* ---------- 入力 ----------
+   移動は「プレイ中にcanvasへ新しく触れた指」だけが作る。
+   ・開始位置がそのままジョイスティック中心（古い入力を引き継がない）
+   ・2本目以降の指は中心を奪わない。操作中の指が離れたら、残りの指の
+     現在位置を新しい中心にして引き継ぐので、勝手には動かない
+   ・指を離す／キャンセルは window で受ける。モーダルやボタンの上で
+     離しても、画面外で離しても取りこぼさない
+   ・モーダル・一時停止・遷移で clearMoveInput() されると登録が消え、
+     押しっぱなしの指の move は無視される（離して押し直すまで静止） */
 function pointerPos(e){
   var r=cv.getBoundingClientRect();
   return{x:e.clientX-r.left,y:e.clientY-r.top};
 }
+function endPointer(e){
+  var registered=e.pointerId in activePointers;
+  if(!registered&&(!joy||joy.id!==e.pointerId))return; /* ボタン等の指は移動に無関係 */
+  delete activePointers[e.pointerId];
+  if(joy&&joy.id===e.pointerId){
+    joy=null;
+    if(G){G.pvx=0;G.pvy=0} /* 指を離したら即停止 */
+    if(state==="playing"){
+      var ids=Object.keys(activePointers);
+      if(ids.length){
+        var np=activePointers[ids[0]];
+        joy={ox:np.x,oy:np.y,cx:np.x,cy:np.y,id:+ids[0]};
+      }
+    }
+  }
+}
 cv.addEventListener("pointerdown",function(e){
   if(state!=="playing")return;
-  var p=pointerPos(e);joy={ox:p.x,oy:p.y,cx:p.x,cy:p.y,id:e.pointerId};
+  if(e.pointerType==="mouse"&&e.button!==0)return;
+  e.preventDefault();
+  var p=pointerPos(e);
+  activePointers[e.pointerId]={x:p.x,y:p.y};
+  if(!joy)joy={ox:p.x,oy:p.y,cx:p.x,cy:p.y,id:e.pointerId};
   try{cv.setPointerCapture(e.pointerId)}catch(err){}
 });
 cv.addEventListener("pointermove",function(e){
-  if(joy&&e.pointerId===joy.id){var p=pointerPos(e);joy.cx=p.x;joy.cy=p.y}
+  if(!(e.pointerId in activePointers))return; /* 登録の無い指（モーダル後の押しっぱなし等）は無視 */
+  if(state!=="playing"){clearMoveInput();return}
+  e.preventDefault();
+  var p=pointerPos(e);
+  activePointers[e.pointerId]={x:p.x,y:p.y};
+  if(joy&&e.pointerId===joy.id){
+    joy.cx=p.x;joy.cy=p.y;
+    /* 大きく引いたら中心も追従させ、戻した時にすぐ止まれるようにする */
+    var dx=joy.cx-joy.ox,dy=joy.cy-joy.oy,d=Math.hypot(dx,dy);
+    if(d>56){joy.ox=joy.cx-dx/d*56;joy.oy=joy.cy-dy/d*56}
+  }
 });
-function endJoy(e){if(joy&&e.pointerId===joy.id)joy=null}
-cv.addEventListener("pointerup",endJoy);
-cv.addEventListener("pointercancel",endJoy);
+window.addEventListener("pointerup",endPointer);
+window.addEventListener("pointercancel",endPointer);
+cv.addEventListener("lostpointercapture",endPointer);
+cv.addEventListener("contextmenu",function(e){e.preventDefault()});
+/* iOS Safariでpointerupを取りこぼした場合の保険:
+   画面に触れている指が全部無くなったら、ポインター入力は必ず消す。
+   （必殺ボタン等をもう1本で押している間は touches が残るので消えない） */
+["touchend","touchcancel"].forEach(function(type){
+  window.addEventListener(type,function(e){
+    if(e.touches&&e.touches.length===0)clearPointerInput();
+  },{passive:true});
+});
+var MOVE_KEYS={arrowleft:"left",a:"left",arrowright:"right",d:"right",
+               arrowup:"up",w:"up",arrowdown:"down",s:"down"};
+function isTypingTarget(e){
+  var t=e.target;
+  return !!(t&&t.closest&&t.closest("input,textarea,select,[contenteditable='true']"));
+}
 window.addEventListener("keydown",function(e){
-  var k=e.key.toLowerCase();
-  if(k==="arrowleft"||k==="a")keys.left=true;
-  if(k==="arrowright"||k==="d")keys.right=true;
-  if(k==="arrowup"||k==="w")keys.up=true;
-  if(k==="arrowdown"||k==="s")keys.down=true;
+  var k=e.key.toLowerCase(),dir=MOVE_KEYS[k],typing=isTypingTarget(e);
+  if(dir){
+    if(typing||state!=="playing"||keysBlocked[dir])keysBlocked[dir]=true;
+    else keys[dir]=true;
+  }
+  if(typing&&k!=="escape")return; /* 入力欄の文字（p/r/スペース等）をゲーム操作にしない */
   if(["arrowleft","arrowright","arrowup","arrowdown"," "].indexOf(k)>=0&&state!=="menu")e.preventDefault();
   if(k===" "&&state==="playing"){activateFever();e.preventDefault()}
   if((k===" "||k==="enter")&&state==="over"&&!$("over").hidden)startGame(currentStage);
@@ -4393,15 +4482,23 @@ window.addEventListener("keydown",function(e){
   }
 });
 window.addEventListener("keyup",function(e){
-  var k=e.key.toLowerCase();
-  if(k==="arrowleft"||k==="a")keys.left=false;
-  if(k==="arrowright"||k==="d")keys.right=false;
-  if(k==="arrowup"||k==="w")keys.up=false;
-  if(k==="arrowdown"||k==="s")keys.down=false;
+  var dir=MOVE_KEYS[e.key.toLowerCase()];
+  if(dir){keys[dir]=false;delete keysBlocked[dir]}
 });
+window.addEventListener("blur",function(){clearMoveInput(true)});
+window.addEventListener("pagehide",function(){clearMoveInput(true)});
 document.addEventListener("visibilitychange",function(){
-  if(document.hidden&&state==="playing")togglePause(true);
+  if(document.hidden){clearMoveInput(true);if(state==="playing")togglePause(true)}
 });
+/* 回転・大きなサイズ変更では座標系が変わるので入力を捨てる。
+   Safariのバー表示/非表示程度の小さな変化では捨てない */
+var lastWinW=window.innerWidth,lastWinH=window.innerHeight;
+window.addEventListener("resize",function(){
+  var w=window.innerWidth,h=window.innerHeight;
+  if(Math.abs(w-lastWinW)>120||Math.abs(h-lastWinH)>160)clearMoveInput();
+  lastWinW=w;lastWinH=h;
+});
+window.addEventListener("orientationchange",clearMoveInput);
 
 /* ---------- ボタン ---------- */
 $("retryBtn").onclick=function(){startGame(currentStage)};
@@ -4422,6 +4519,7 @@ $("muteBtn").onclick=function(){
   if(!muted){audio();tone(880,.12,"triangle",.09)}
 };
 $("endlessBtn").onclick=function(){
+  clearMoveInput();
   G.endless=true;G.cleared=false;state="playing";
   $("over").hidden=true;$("hud").hidden=false;
   toast("無限勤務スタート！","どこまで生き残れる？");
@@ -4495,9 +4593,8 @@ function loop(now){
     if(G.shake>0)G.shake=Math.max(0,G.shake-dt*26);
   }else if(state==="menu"&&G){
     menuT+=dt;
-    G.px=G.world.w/2+Math.sin(menuT*.25)*260;
-    G.py=G.world.h/2+170+Math.cos(menuT*.31)*90;
-    G.walk+=dt*4;
+    /* ホーム背景でもプレイヤーは勝手に動かない（敵と粒子だけが漂う） */
+    G.px=G.world.w/2;G.py=G.world.h/2+180;G.pvx=0;G.pvy=0;
     if(Math.random()<dt*1.1&&G.enemies.length<12)
       spawnEnemy(["ghost","bat","slime"][Math.floor(rand(0,3))],false,
         G.px+rand(-520,520),G.py+rand(-420,120));
