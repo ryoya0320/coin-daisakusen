@@ -622,8 +622,17 @@
   .exampleHint{margin:4px 12px 11px;color:#c3cfff;font-size:11.5px;font-weight:700;line-height:1.55}
   @media(max-width:340px){.exampleGrid{grid-template-columns:1fr}}
   @media(prefers-reduced-motion:reduce){.exampleBox summary::after{transition:none}}
-  /* 強い例AI生成: 押すたびS〜SSS級を生成、履歴で絶対にかぶらない */
-  #genStrongBtn{width:100%;margin-top:10px;padding:14px 16px;font-size:17px;color:#fff;
+  /* ランク別・例AI生成: F〜SSSを選んで生成、履歴で絶対にかぶらない */
+  .genRankBox{margin-top:10px}
+  .genRankHead{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:0 2px 6px}
+  .genRankHead b{font-size:13.5px}
+  .genRankHead span{color:#9fd8ff;font-size:11.5px;font-weight:800}
+  .genRankGrid{display:grid;grid-template-columns:repeat(9,1fr);gap:5px}
+  .genRankGrid button{min-height:42px;border-radius:12px;border:1.5px solid rgba(255,255,255,.3);
+    background:rgba(10,16,52,.88);font-weight:800;font-size:13.5px;padding:2px 0;line-height:1}
+  .genRankGrid button:active{transform:scale(.94)}
+  @media(max-width:360px){.genRankGrid{gap:4px}.genRankGrid button{font-size:12px;border-radius:10px;min-height:40px}}
+  #genStrongBtn{width:100%;margin-top:9px;padding:14px 16px;font-size:17px;color:#fff;
     background:linear-gradient(180deg,#8b5cf6,#6d28d9);box-shadow:0 6px 0 #4c1d95,0 14px 30px rgba(139,92,246,.4)}
   #genStrongBtn:active{transform:translateY(5px);box-shadow:0 1px 0 #4c1d95}
   #genStrongBtn small{display:block;font-size:11.5px;font-weight:800;opacity:.85;margin-top:2px}
@@ -840,7 +849,11 @@
             </div>
             <p class="exampleHint">タップすると技名と内容が入力欄に入るよ。そのまま鑑定しても、言葉を書き換えて強く・安くしてもOK。右上の数字は鑑定ランクと価格の目安だよ。</p>
           </details>
-          <button type="button" class="bigbtn" id="genStrongBtn">✦ 強い例をAI生成<small>S〜SSS級の強い技を自動生成・毎回かぶらない</small></button>
+          <div class="genRankBox">
+            <div class="genRankHead"><b>生成するランク</b><span>F（弱い）〜 SSS（最強）</span></div>
+            <div class="genRankGrid" id="genRankGrid" role="group" aria-label="生成するランクを選ぶ"><button type="button" data-rank="F" aria-pressed="false">F</button><button type="button" data-rank="E" aria-pressed="false">E</button><button type="button" data-rank="D" aria-pressed="false">D</button><button type="button" data-rank="C" aria-pressed="false">C</button><button type="button" data-rank="B" aria-pressed="false">B</button><button type="button" data-rank="A" aria-pressed="false">A</button><button type="button" data-rank="S" aria-pressed="false">S</button><button type="button" data-rank="SS" aria-pressed="false">SS</button><button type="button" data-rank="SSS" aria-pressed="false">SSS</button></div>
+          </div>
+          <button type="button" class="bigbtn" id="genStrongBtn">✦ Sランクの例をAI生成<small>選んだランクちょうどで生成・毎回かぶらない</small></button>
           <p id="genStrongInfo" role="status" aria-live="polite"></p>
           <input class="field" id="skillName" type="text" maxlength="16" placeholder="技名（任意）例：炎獄バースト" autocomplete="off" aria-label="技名">
           <textarea class="field" id="skillText" maxlength="120" rows="3" placeholder="技の内容を書いてね。例：巨大な炎の竜巻で敵を吹き飛ばしながら燃やす" aria-label="技の内容"></textarea>
@@ -4777,104 +4790,179 @@ function renderSkills(){
     box.appendChild(card);
   });
 }
-/* ---------- 強い例AI生成（毎回かぶらない） ----------
-   舞台・現象・範囲・殺傷力・頻度・締め・技名の部品を組み合わせて
-   数百万通り以上の候補を作り、内部鑑定でSランク以上だけ採用する。
-   生成した本文のハッシュを端末に保存し、過去の生成・例文チップ・
-   購入済み技・現在の入力とは絶対に重複させない（リロード後も有効）。
-   ハッシュだけ保存するので履歴が増えても軽い。リセットはしない。 */
-var STRONG_EXAMPLE_KEY="konbini-strong-example-history-v1";
-var STRONG_CORES=[
- {name:"ブラックホール",clause:"巨大なブラックホールを開いて"},
- {name:"時間停止",clause:"時間を止めて世界を凍らせて"},
- {name:"隕石シャワー",clause:"燃える隕石を空から降らせて"},
- {name:"次元崩壊",clause:"次元を裂いて時空を崩壊させて"},
- {name:"星喰い爆発",clause:"星ごと大爆発を起こして"},
- {name:"銀河重力",clause:"銀河を巻き込む重力の渦を作って"},
- {name:"大津波",clause:"巨大な津波を呼び起こして"},
- {name:"大地震",clause:"大地震で大地に地割れを作って"},
- {name:"巨大竜巻",clause:"巨大な竜巻を巻き起こして"},
- {name:"火山噴火",clause:"火山を噴火させて溶岩を流して"},
- {name:"絶対零度",clause:"絶対零度の吹雪を解き放って"},
- {name:"神罰ビーム",clause:"神罰のビームを空から放って"},
- {name:"亡霊軍団",clause:"亡霊の軍団を召喚して"},
- {name:"毒瘴気",clause:"毒の瘴気を一帯に広げて"},
- {name:"闇の呪い",clause:"闇の呪いを解き放って"},
- {name:"炎の火柱",clause:"灼熱の炎の火柱を立てて"},
- {name:"連鎖落雷",clause:"落雷を連鎖させて"},
- {name:"氷結嵐",clause:"氷結の嵐を巻き起こして"},
- {name:"聖光線",clause:"神聖な光線を放って"},
- {name:"影分身軍団",clause:"影の分身の軍団を召喚して"},
- {name:"重力崩壊",clause:"重力崩壊を起こして"},
- {name:"特異点",clause:"特異点を生み出して"},
- {name:"流星群",clause:"流星を雨のように降らせて"},
- {name:"ハリケーン",clause:"ハリケーンを呼び起こして"},
- {name:"マグマ洪水",clause:"マグマの洪水を流して"},
- {name:"ブリザード",clause:"ブリザードで一面を凍らせて"},
- {name:"波動砲",clause:"波動砲を撃ち放って"},
- {name:"爆裂連鎖",clause:"爆裂を連鎖させて"},
- {name:"天罰落雷",clause:"天罰の落雷を落として"},
- {name:"冥府の門",clause:"冥府の門を開いて悪魔を召喚して"},
- {name:"太陽フレア",clause:"太陽の炎を解き放って"},
- {name:"宇宙崩壊",clause:"宇宙を崩壊させる力を解き放って"},
- {name:"世界滅亡",clause:"世界を滅ぼす力を解き放って"},
- {name:"時空断裂",clause:"時空を断ち切って"},
- {name:"吸収渦",clause:"重力の渦で吸い込んで"},
- {name:"閉店アナウンス",clause:"閉店アナウンスで時間を止めて"},
- {name:"弁当隕石",clause:"賞味期限切れ弁当の隕石を落として大爆発させて"},
- {name:"レジ袋次元嵐",clause:"レジ袋の次元嵐で次元を裂いて"},
- {name:"レンジ太陽",clause:"電子レンジの中で太陽を大爆発させて"},
- {name:"冷凍庫零度",clause:"冷凍庫の扉から絶対零度の冷気を解き放って"},
- {name:"レシート銀河",clause:"無限レシートの渦で銀河を巻き込んで"},
- {name:"ポイント重力",clause:"ポイントカードに重力崩壊を起こして"},
- {name:"おでん噴火",clause:"おでん鍋からマグマを噴火させて"},
- {name:"コーヒー津波",clause:"コーヒーマシンから津波を呼び起こして"},
- {name:"カメラ神罰",clause:"防犯カメラから神罰のビームを放って"},
- {name:"自動ドア時空",clause:"自動ドアで時空を裂いて"},
- {name:"半額の呪い",clause:"半額シールの闇の呪いを解き放って"},
- {name:"唐揚げ竜巻",clause:"揚げたて唐揚げの竜巻を巻き起こして"},
- {name:"アイス吹雪",clause:"アイスケースからブリザードを解き放って"},
- {name:"レジ波動砲",clause:"レジから波動砲を撃ち放って"},
- {name:"バーコード雷",clause:"バーコードを読み取るたび落雷を連鎖させて"},
- {name:"おにぎり隕石",clause:"おにぎりの隕石を何万個も落として"},
- {name:"看板ビーム",clause:"店の看板から光線を放って"},
- {name:"駐車場地震",clause:"駐車場に大地震と地割れを起こして"},
- {name:"深夜バイト軍団",clause:"深夜バイトの分身軍団を召喚して"}
-];
-var STRONG_SCENES=["深夜2時の店内に","閉店アナウンスが響く中、","真夜中の駐車場で","蛍光灯が明滅する店内で",
+/* ---------- ランク別・例AI生成（毎回かぶらない） ----------
+   F〜SSSのランクを選んで生成できる。ランク帯ごとに部品
+   （現象・範囲・殺傷力・頻度・場面・締め・技名）を用意し、
+   内部鑑定で選んだランクちょうどになる候補だけ採用するので、
+   ズレたランクは出ない。弱いランクは小さく少しだけの文章、
+   強いランクは災害級の文章になる。組み合わせは各ランクとも
+   数十万通り以上あり、生成した本文のハッシュを端末に保存して
+   過去の生成・例文チップ・購入済み技・現在の入力とは絶対に
+   重複させない（リロード後も有効）。選択ランクも保存する。 */
+var GEN_EXAMPLE_KEY="konbini-strong-example-history-v1";
+var GEN_RANK_ORDER=["F","E","D","C","B","A","S","SS","SSS"];
+var selectedGenRank="S";
+var GEN_SCENES_CALM=["深夜のレジ前で","店先のベンチで","静かな店内で","駐車場の片隅で","蛍光灯の下で","品出しの合間に","誰もいない通路で","深夜の店先で","レジ袋を片手に","休憩室の前で","自動ドアの前で","深夜バスを待つ間に"];
+var GEN_SCENES_MID=["深夜2時の店内で","真夜中の駐車場で","満月の夜空の下で","閉店アナウンスが響く中、","レジ前が混雑する中、","自動ドアが開く入口で","深夜の交差点で","店内BGMが流れる中、","蛍光灯が明滅する店内で","朝焼け前の店内で"];
+var GEN_SCENES_STRONG=["深夜2時の店内に","閉店アナウンスが響く中、","真夜中の駐車場で","蛍光灯が明滅する店内で",
  "雨上がりの深夜の街で","レジ前が大混雑する中、","誰もいない深夜の交差点で","満月の夜空の下で",
  "台風の夜、店の外で","冷凍庫の冷気が漏れる中、","自動ドアが開き続ける入口で","深夜バスが通り過ぎる瞬間に",
  "朝焼け前の静かな店内で","雪が降り積もる深夜に","雷鳴が轟く真夜中に","店内BGMが止まった瞬間に",
  "品出し中の深夜の通路で","誰もいない深夜の店先で"];
-var STRONG_SCOPES=["全ての敵を","敵全部を","あらゆる敵を","全敵を","世界中の敵を","画面全体の敵を","周囲全部の敵を","一帯の敵を"];
-var STRONG_LETHAL=["ワンパンで消滅させる","一撃で粉砕する","瞬殺して跡形もなく消し飛ばす","即死させて蒸発させる",
- "一掃して殲滅する","秒殺して消滅させる","一瞬で倒して消滅させる","抹殺して跡形もなくする",
- "ワンパンで粉砕する","一撃で消滅させる","瞬殺して蒸発させる","全滅させて一掃する"];
-var STRONG_FREQ=[
- {adv:"無限に連射しながら",sent:"しかも無限に連射できる"},
- {adv:"止まらない勢いで連発しながら",sent:"止まらない勢いで連発し続ける"},
- {adv:"永遠に発動し続けながら",sent:"永遠に発動し続けられる"},
- {adv:"常時発動したまま",sent:"常時発動し続けられる"},
- {adv:"マシンガンのように連射しながら",sent:"マシンガンのように連射できる"},
- {adv:"絶え間なく襲いかかりながら",sent:"絶え間なく襲いかかり続ける"},
- {adv:"ノンストップで連射しながら",sent:"ノンストップで連射できる"},
- {adv:"永久に止まらないまま",sent:"永久に止まらず発動し続ける"},
- {adv:"何万個も解き放ちながら",sent:"何万個も解き放てる"},
- {adv:"大量に解き放ちながら",sent:"大量に解き放てる"},
- {adv:"次々と解き放ちながら",sent:"次々と解き放てる"},
- {adv:"何千個も降らせながら",sent:"何千個も降らせられる"}
-];
-var STRONG_FINISHERS=["逃げ場はどこにもない","ボスですら立っていられない","深夜の静寂が一瞬で終わる",
+var GEN_FIN_CALM=["敵が少し驚く","店員がほほえむ","なんだか平和だ","敵がきょとんとする","小さな一手だ","でも心は温まる","レジの音がやさしく響く","深夜の静けさは守られた","敵がくすっと笑う","店内がほんのり和む"];
+var GEN_FIN_MID=["敵の群れがざわつく","店員が目を見張る","深夜の店内がざわめく","ボスも一歩下がる","駐車場に静寂が戻る","レジの音がかき消される","朝まで持ちこたえられそうだ","深夜の夜が明るくなる","敵の足並みが乱れる","店の看板が誇らしげに光る"];
+var GEN_FIN_STRONG=["逃げ場はどこにもない","ボスですら立っていられない","深夜の静寂が一瞬で終わる",
  "朝まで誰も近づけない","店の看板だけが無事に残る","夜明け前に決着がつく","誰もこの技からは逃げられない",
  "深夜2時の街が震える","レジの音すらかき消される","駐車場の車が全部揺れる","空の星まで届く勢いだ",
  "敵の群れが一瞬で消える","店員ですら息をのむ破壊力だ","明日のニュースになるレベルだ",
  "コンビニの歴史に残る一撃だ","深夜の闇が切り裂かれる","大地が震えて空が割れる","これぞ深夜最強の一手だ"];
-var STRONG_NAME_PREFIX=["終焉の","災害級","神罰","深夜の","絶対","究極","滅亡の","天罰","伝説の","圧倒的",
- "破滅の","無限","最強","終末の","冥府の","星喰い","時空","災厄の","神域の","極限","超災害","真夜中の"];
-var STRONG_NAME_SUFFIX=["バースト","カタストロフ","エンド","ジャッジメント","ストーム","ノヴァ",
- "レクイエム","インパクト","崩壊","終焉","大災害","アポカリプス","ラグナロク","クラッシュ","ゼロ",
- "オーバードライブ","カーニバル","フィナーレ"];
-function strongExampleHash(text){
+function genCore(name,clause,kind,type){return{name:name,clause:clause,kind:kind||"atk",type:type||""}}
+/* 現象の強さ別コア。clauseは範囲・殺傷力・頻度の言葉を含まないよう調整済み */
+var GEN_CORE3=[
+ genCore("紙飛行機","小さな紙飛行機を1つそっと飛ばして"),genCore("シャボン玉","シャボン玉を1つそっと浮かべて"),
+ genCore("風船","小さな風船を1つふわりと浮かべて"),genCore("ティッシュ","ティッシュを1枚そっと舞わせて"),
+ genCore("レシート","短いレシートを1枚ひらひらさせて"),genCore("ストロー","ストローを1本そっと吹いて"),
+ genCore("割り箸","割り箸を1膳カチカチ鳴らして"),genCore("おしぼり","冷たいおしぼりを1つそっと投げて"),
+ genCore("消しゴム","小さな消しゴムを1つころんと転がして"),genCore("スプーン","スプーンを1本そっと回して"),
+ genCore("紙コップ","紙コップを1つそっとかぶせて"),genCore("付箋","付箋を1枚ぺたりと貼って"),
+ genCore("輪ゴム","輪ゴムを1つぱちんと弾いて"),genCore("飴玉","飴玉を1つころころ転がして"),
+ genCore("おにぎり","小さなおにぎりを1つそっと差し出して"),genCore("プリン","小さなプリンを1つぷるぷる揺らして"),
+ genCore("アイスの棒","アイスの棒を1本そっと振って"),genCore("レジ袋","小さなレジ袋を1枚ふわりと舞わせて"),
+ genCore("ポイントカード","ポイントカードを1枚ひらりと見せて"),genCore("バーコード","バーコードを1回そっと読み取って")];
+var GEN_CORE6=[
+ genCore("火の玉","小さな火の玉を1つ作って"),genCore("水鉄砲","小さな水鉄砲で1回だけ狙って"),
+ genCore("豆鉄砲","豆鉄砲を1発ぽんっと撃って"),genCore("火の粉","小さな火の粉を1つ浮かべて"),
+ genCore("水しぶき","小さな水しぶきを1つ跳ねさせて"),genCore("静電気","指先に小さな静電気を1つためて"),
+ genCore("氷の粒","小さな氷の粒を1つ作って"),genCore("砂つぶて","小さな砂つぶてを1つ握って")];
+var GEN_CORE15SMALL=[
+ genCore("小さな炎","小さな炎を1つそっと浮かべて"),genCore("氷の粒","小さな氷の粒を1つそっと作って"),
+ genCore("雷の音","小さな雷の音を1回そっと鳴らして"),genCore("小さな風","小さな風を1つそっと起こして"),
+ genCore("毒の泡","小さな毒の泡を1つそっと浮かべて"),genCore("闇の影","小さな闇の影を1つそっと伸ばして"),
+ genCore("小さな光","小さな光を1つそっと灯して"),genCore("雨粒","小さな雨粒を1つそっと落として")];
+var GEN_CORE15=[
+ genCore("炎の渦","炎の渦を巻き起こして"),genCore("氷の槍","氷の槍を作って"),genCore("雷の矢","雷の矢を放って"),
+ genCore("毒の霧","毒の霧を漂わせて"),genCore("風の刃","風の刃を飛ばして"),genCore("闇の爪","闇の爪を伸ばして"),
+ genCore("光の矢","光の矢を放って"),genCore("鋭い雨","鋭い雨を降らせて"),genCore("爆発おにぎり","おにぎりを爆発させて"),
+ genCore("連鎖スパーク","連鎖する火花を散らして"),genCore("吸い込み掃除機","掃除機で吸い込んで"),
+ genCore("分身バイト","分身のバイトを呼んで"),genCore("氷結フロア","床を凍らせて"),genCore("炎の壁","炎の壁を立てて"),
+ genCore("雷の網","雷の網を張って"),genCore("毒の泡","毒の泡を浮かべて"),genCore("風の渦","風の渦を巻き起こして"),
+ genCore("闇の霧","闇の霧を漂わせて"),genCore("小さな嵐","小さな嵐を起こして"),genCore("炎の矢","炎の矢を放って")];
+var GEN_CORE19=[
+ genCore("大爆発","大爆発を起こして"),genCore("ビーム","ビームを放って"),genCore("光線","光線を放って"),
+ genCore("レーザー","レーザーを照射して"),genCore("波動砲","波動砲を撃って"),genCore("バイト軍団","バイトの軍団を呼んで"),
+ genCore("亡霊軍団","亡霊の軍団を呼び出して"),genCore("爆裂プリン","プリンを爆裂させて"),
+ genCore("空からのビーム","空からビームを落として"),genCore("レジ波動砲","レジから波動砲を撃って"),
+ genCore("看板光線","看板から光線を放って"),genCore("唐揚げ大爆発","唐揚げを大爆発させて"),
+ genCore("弁当爆裂","弁当を爆裂させて"),genCore("カメラレーザー","防犯カメラからレーザーを照射して"),
+ genCore("おでん軍団","おでんの軍団を呼んで"),genCore("レシート軍団","レシートの軍団を呼んで")];
+var GEN_CORE23=[
+ genCore("隕石","隕石を落として"),genCore("流星","流星を降らせて"),genCore("竜巻","竜巻を巻き起こして"),
+ genCore("ハリケーン","ハリケーンを呼び起こして"),genCore("津波","津波を呼び起こして"),genCore("地震","地震を起こして"),
+ genCore("火山噴火","火山を噴火させて"),genCore("マグマ","マグマを流して"),genCore("吹雪","吹雪を巻き起こして"),
+ genCore("ブリザード","ブリザードを解き放って"),genCore("絶対零度","絶対零度の冷気を解き放って"),
+ genCore("おにぎり隕石","おにぎりの隕石を落として"),genCore("コーヒー津波","コーヒーの津波を呼び起こして"),
+ genCore("駐車場地震","駐車場に地震を起こして"),genCore("唐揚げ竜巻","唐揚げの竜巻を巻き起こして"),
+ genCore("アイス吹雪","アイスケースから吹雪を解き放って"),genCore("弁当隕石","弁当の隕石を落として"),
+ genCore("おでん噴火","おでん鍋を噴火させて")];
+var GEN_CORE28=[
+ genCore("ブラックホール","ブラックホールを開いて","atk","bh"),genCore("冷凍庫ブラックホール","冷凍庫の中にブラックホールを開いて","atk","bh"),
+ genCore("レジ袋ブラックホール","レジ袋の中にブラックホールを開いて","atk","bh"),genCore("時間停止","時間を止めて","atk","time"),
+ genCore("閉店時間停止","閉店アナウンスで時間を止めて","atk","time"),genCore("次元崩壊","次元を裂いて","atk","dim"),
+ genCore("自動ドア次元","自動ドアで次元を裂いて","atk","dim"),genCore("時空断裂","時空を断ち切って","atk","dim"),
+ genCore("特異点","特異点を生み出して","atk","sing"),genCore("ポイント特異点","ポイントカードに特異点を生み出して","atk","sing"),
+ genCore("重力崩壊","重力崩壊を起こして","atk","grav"),genCore("レシート重力崩壊","レシートの束に重力崩壊を起こして","atk","grav"),
+ genCore("事象の地平線","事象の地平線を開いて","atk","bh"),genCore("ブラックホール銃","ブラックホールを撃ち出して","atk","bh"),
+ genCore("弁当ブラックホール","弁当箱の中にブラックホールを開いて","atk","bh"),genCore("バーコード時空","バーコードで時空を裂いて","atk","dim"),
+ genCore("看板時空","看板の裏で時空を裂いて","atk","dim"),genCore("おでん特異点","おでん鍋に特異点を生み出して","atk","sing"),
+ genCore("コーヒーブラックホール","コーヒーマシンにブラックホールを開いて","atk","bh"),
+ genCore("アイス時間停止","アイスケースの前で時間を止めて","atk","time")];
+var GEN_CORE_SUP=[
+ genCore("光の雨","光の雨を降らせて","sup"),genCore("まかない","温かいまかないを出して","sup"),
+ genCore("聖なる光","聖なる光を灯して","sup"),genCore("結界","結界を張って","sup"),
+ genCore("バリア","バリアを張って","sup"),genCore("回復の泉","回復の泉を湧かせて","sup"),
+ genCore("天使の羽","天使の羽を羽ばたかせて","sup"),genCore("治癒の風","治癒の風を吹かせて","sup"),
+ genCore("おにぎり回復","温かいおにぎりを配って","sup"),genCore("味噌汁の湯気","味噌汁の湯気を漂わせて","sup")];
+/* SSS級の相乗用: 2つ目の災害級現象を重ねる */
+var GEN_SECOND=[
+ {type:"time",clause:"時間を止めて"},{type:"bh",clause:"ブラックホールも開いて"},
+ {type:"dim",clause:"次元も裂いて"},{type:"sing",clause:"特異点も生み出して"},
+ {type:"grav",clause:"重力崩壊も起こして"}];
+var GEN_SCOPE={
+ 0:[{e:"目の前の敵を",a:"目の前の味方を"},{e:"手前の敵を",a:"手前の味方を"},{e:"敵1体を",a:"味方1人を"},
+    {e:"いちばん近い敵を",a:"いちばん近い味方を"},{e:"目の前の敵1体を",a:"目の前の味方1人を"}],
+ 8:[{e:"周りの敵を",a:"周りの味方を"},{e:"周囲の敵を",a:"周囲の味方を"},{e:"近くの敵を",a:"近くの味方を"},
+    {e:"周りの敵をまとめて",a:"周りの味方をまとめて"}],
+ 12:[{e:"一帯の敵を",a:"一帯の味方を"},{e:"画面全体の敵を",a:"画面全体の味方を"},{e:"広範囲の敵を",a:"広範囲の味方を"},
+     {e:"周囲全部の敵を",a:"周囲全部の味方を"},{e:"全体の敵を",a:"全体の味方を"}],
+ 16:[{e:"全ての敵を",a:"全ての味方を"},{e:"敵全部を",a:"味方全員を"},{e:"あらゆる敵を",a:"あらゆる味方を"},
+     {e:"全敵を",a:"全ての味方を"},{e:"世界中の敵を",a:"世界中の味方を"}]};
+var GEN_IMP={
+ "0":["びっくりさせる","くすぐる","よろけさせる","目を回させる","少し驚かせる","きょとんとさせる","くしゃみさせる","足を止めさせる"],
+ "5n":["吹き飛ばす","弱らせる","押し流す","当てる","ぶつける","滑らせる","止める"],
+ "5":["吹き飛ばす","弱らせる","押し流す","当てる","ぶつける","滑らせる","止める","燃やす","凍らせる","感電させる"],
+ "11":["倒してしまう","破壊する","壊してしまう","焼き尽くす","一気に倒す","倒す","なぎ倒してしまう"],
+ "16":["ワンパンで消滅させる","一撃で粉砕する","瞬殺して跡形もなく消し飛ばす","即死させて蒸発させる",
+       "一掃して殲滅する","秒殺して消滅させる","一瞬で倒して消滅させる","抹殺して跡形もなくする",
+       "ワンパンで粉砕する","一撃で消滅させる","瞬殺して蒸発させる","全滅させて一掃する"]};
+var GEN_SUP={
+ "3":["少し回復する","少し守る","ちょっと回復する"],
+ "7":["回復する","シールドで守る","元気にする"],
+ "12":["回復してシールドを張る","シールドを張って回復する"],
+ "18":["全回復させて無敵のシールドを張る","完全回復させて絶対防御の結界を張る"]};
+var GEN_FREQ={
+ "0":{atk:["","たまにしか出ない","1回だけ使える"],sup:["","たまにしか使えない","1回だけ使える"]},
+ "5":{atk:["何個か出せる","いくつか出せる","何回か続けられる"],sup:["何回か続けられる","いくつか出せる"]},
+ "8":{atk:["何個も出せる","大量に出せる","次々と出せる","何度も使える","どんどん出せる"],
+      sup:["何度も使える","大量に使える","次々と使える","どんどん使える"]},
+ "14":{atk:["無限に連射できる","止まらない勢いで連発し続ける","永遠に発動し続けられる","常時発動し続けられる",
+             "マシンガンのように連射できる","絶え間なく襲いかかり続ける","ノンストップで連射できる","永久に止まらず発動し続ける"],
+       sup:["無限に使い続けられる","永遠に守り続けられる","常時発動し続けられる","絶え間なく回復し続ける"]}};
+var GEN_NAME={
+ tiny:{pre:["小さな","ぽんっと","そっと","ミニ","ちび","ふわり","かわいい"],suf:["ぽん","ふわり","ぺち","ころん","ひらり","ぱちぱち"]},
+ small:{pre:["小さな","ぽんっと","そっと","ミニ","ちび","ほんのり","やさしい"],suf:["ぽん","ふわり","ぺち","ころん","スパーク","ショット"]},
+ mid:{pre:["烈","疾","蒼","紅","深夜の","レジ前の","真夜中の","静かな"],suf:["バースト","ノヴァ","インパクト","クラッシュ","ストーム","ショット","ウェーブ"]},
+ big:{pre:["深夜の","真夜中の","深夜の","真夜中の","圧倒的","伝説の","災害級","終焉の"],suf:["ノヴァ","インパクト","カタストロフ","ジャッジメント","ストーム","崩壊","エンド","ゼロ"]},
+ disaster:{pre:["終焉の","災害級","神罰","絶対","究極","滅亡の","天罰","伝説の","圧倒的","破滅の","無限","最強","終末の","冥府の","星喰い","災厄の","神域の","極限","超災害","真夜中の"],
+           suf:["バースト","カタストロフ","エンド","ジャッジメント","ストーム","ノヴァ","レクイエム","インパクト","崩壊","終焉","大災害","アポカリプス","ラグナロク","クラッシュ","ゼロ","オーバードライブ","フィナーレ"]}};
+function genRecipe(cores,scope,imp,freq,scene,fin,name,second){
+  return{cores:cores,scope:scope,imp:imp,freq:freq,scene:scene,fin:fin,name:name,second:second||0};
+}
+/* ランクごとのレシピ: 現象×範囲×殺傷力×頻度の組み合わせでそのランク帯に入る */
+var GEN_RECIPES={
+ F:[genRecipe(GEN_CORE3,0,"0","0","calm","calm","tiny")],
+ E:[genRecipe(GEN_CORE6,0,"5n","0","calm","calm","small"),
+    genRecipe(GEN_CORE15SMALL,0,"0","0","calm","calm","small"),
+    genRecipe(GEN_CORE_SUP,0,"3","0","calm","calm","small")],
+ D:[genRecipe(GEN_CORE15,0,"5","0","calm","mid","small"),
+    genRecipe(GEN_CORE_SUP,0,"7","0","calm","mid","small")],
+ C:[genRecipe(GEN_CORE15,8,"5","0","mid","mid","mid"),
+    genRecipe(GEN_CORE19,0,"11","0","mid","mid","mid"),
+    genRecipe(GEN_CORE15,0,"11","5","mid","mid","mid"),
+    genRecipe(GEN_CORE_SUP,0,"12","0","mid","mid","mid"),
+    genRecipe(GEN_CORE_SUP,8,"7","0","mid","mid","mid")],
+ B:[genRecipe(GEN_CORE23,8,"11","0","mid","mid","mid"),
+    genRecipe(GEN_CORE19,12,"11","0","mid","mid","mid"),
+    genRecipe(GEN_CORE28,0,"11","0","mid","mid","mid"),
+    genRecipe(GEN_CORE23,12,"5","5","mid","mid","mid"),
+    genRecipe(GEN_CORE_SUP,12,"12","5","mid","mid","mid")],
+ A:[genRecipe(GEN_CORE28,12,"11","0","mid","mid","big"),
+    genRecipe(GEN_CORE23,16,"11","0","mid","mid","big"),
+    genRecipe(GEN_CORE28,8,"16","0","mid","mid","big"),
+    genRecipe(GEN_CORE_SUP,16,"18","0","mid","mid","big")],
+ S:[genRecipe(GEN_CORE28,12,"16","0","strong","strong","big"),
+    genRecipe(GEN_CORE28,16,"11","5","strong","strong","big"),
+    genRecipe(GEN_CORE23,16,"16","8","strong","strong","big"),
+    genRecipe(GEN_CORE28,8,"16","8","strong","strong","big"),
+    genRecipe(GEN_CORE_SUP,16,"18","8","strong","strong","big")],
+ SS:[genRecipe(GEN_CORE28,12,"16","8","strong","strong","disaster"),
+     genRecipe(GEN_CORE28,16,"16","5","strong","strong","disaster"),
+     genRecipe(GEN_CORE28,16,"11","14","strong","strong","disaster"),
+     genRecipe(GEN_CORE28,16,"16","8","strong","strong","big",0.35),
+     genRecipe(GEN_CORE_SUP,16,"18","14","strong","strong","disaster")],
+ SSS:[genRecipe(GEN_CORE28,16,"16","14","strong","strong","disaster",1),
+      genRecipe(GEN_CORE28,16,"16","14","strong","strong","disaster",0.6)]};
+function genPick(list){return list[Math.floor(Math.random()*list.length)]}
+function genExampleHash(text){
   var s=normalizeSkillText(text),h1=2166136261,h2=2654435769;
   for(var i=0;i<s.length;i++){
     h1^=s.charCodeAt(i);h1=Math.imul(h1,16777619);
@@ -4882,70 +4970,130 @@ function strongExampleHash(text){
   }
   return (h1>>>0).toString(36)+"."+(h2>>>0).toString(36);
 }
-var strongExampleHistory=null,strongExampleCount=0,strongExampleLastCore="",strongExampleSaveOk=true;
-function loadStrongExampleHistory(){
-  if(strongExampleHistory)return;
-  strongExampleHistory={};strongExampleCount=0;
+var genExampleHistory=null,genExampleCount=0,genExampleLastCore="",genExampleSaveOk=true;
+function loadGenExampleHistory(){
+  if(genExampleHistory)return;
+  genExampleHistory={};genExampleCount=0;
   try{
-    var raw=JSON.parse(localStorage.getItem(STRONG_EXAMPLE_KEY)||"null");
+    var raw=JSON.parse(localStorage.getItem(GEN_EXAMPLE_KEY)||"null");
     if(raw&&typeof raw.hashes==="string"&&raw.hashes){
-      raw.hashes.split(",").forEach(function(h){if(h&&!strongExampleHistory[h]){strongExampleHistory[h]=true;strongExampleCount++}});
+      raw.hashes.split(",").forEach(function(h){if(h&&!genExampleHistory[h]){genExampleHistory[h]=true;genExampleCount++}});
     }
-    if(raw&&typeof raw.lastCore==="string")strongExampleLastCore=raw.lastCore;
+    if(raw&&typeof raw.lastCore==="string")genExampleLastCore=raw.lastCore;
+    if(raw&&GEN_RANK_ORDER.indexOf(raw.rank)>=0)selectedGenRank=raw.rank;
   }catch(e){}
 }
-function saveStrongExampleHistory(){
+function saveGenExampleHistory(){
   try{
-    localStorage.setItem(STRONG_EXAMPLE_KEY,JSON.stringify({
-      hashes:Object.keys(strongExampleHistory).join(","),lastCore:strongExampleLastCore
+    localStorage.setItem(GEN_EXAMPLE_KEY,JSON.stringify({
+      hashes:Object.keys(genExampleHistory).join(","),lastCore:genExampleLastCore,rank:selectedGenRank
     }));
-    strongExampleSaveOk=true;
-  }catch(e){strongExampleSaveOk=false}
-  return strongExampleSaveOk;
+    genExampleSaveOk=true;
+  }catch(e){genExampleSaveOk=false}
+  return genExampleSaveOk;
 }
-function strongExampleExcluded(){
-  loadStrongExampleHistory();
+function genExampleExcluded(){
+  loadGenExampleHistory();
   var excluded={},h;
-  for(h in strongExampleHistory)excluded[h]=true;
+  for(h in genExampleHistory)excluded[h]=true;
   var chips=document.querySelectorAll("[data-ex-text]");
-  for(var i=0;i<chips.length;i++)excluded[strongExampleHash(chips[i].dataset.exText||"")]=true;
-  (META.customSkills||[]).forEach(function(sk){excluded[strongExampleHash(sk.text)]=true});
+  for(var i=0;i<chips.length;i++)excluded[genExampleHash(chips[i].dataset.exText||"")]=true;
+  (META.customSkills||[]).forEach(function(sk){excluded[genExampleHash(sk.text)]=true});
   var cur=$("skillText");
-  if(cur&&normalizeSkillText(cur.value))excluded[strongExampleHash(cur.value)]=true;
+  if(cur&&normalizeSkillText(cur.value))excluded[genExampleHash(cur.value)]=true;
   return excluded;
 }
-function pickStrong(list){return list[Math.floor(Math.random()*list.length)]}
-function generateStrongExample(){
-  var excluded=strongExampleExcluded();
-  for(var attempt=0;attempt<3000;attempt++){
-    var core=pickStrong(STRONG_CORES);
-    /* 直前と同じ現象は避けて、連続で似た例にならないようにする */
-    if(core.name===strongExampleLastCore&&attempt<500)continue;
-    var name=pickStrong(STRONG_NAME_PREFIX)+core.name+pickStrong(STRONG_NAME_SUFFIX);
-    if(name.length>SKILL_NAME_MAX)continue;
-    var scene=pickStrong(STRONG_SCENES),scope=pickStrong(STRONG_SCOPES),
-        leth=pickStrong(STRONG_LETHAL),freq=pickStrong(STRONG_FREQ),
-        fin=pickStrong(STRONG_FINISHERS),tpl=Math.floor(Math.random()*4),text;
-    if(tpl===0)text=scene+core.clause+"、"+scope+leth+"。"+freq.sent+"。"+fin+"。";
-    else if(tpl===1)text=scene+freq.adv+"、"+core.clause+"、"+scope+leth+"。"+fin+"。";
-    else if(tpl===2)text=fin+"。"+scene+core.clause+"、"+scope+leth+"。"+freq.sent+"。";
-    else text=scene+core.clause+"、"+scope+leth+"だけでなく、"+freq.sent+"。"+fin+"。";
-    if(text.length>SKILL_TEXT_MAX)continue;
-    var key=strongExampleHash(text);
+function buildGenCandidate(rank){
+  var rec=genPick(GEN_RECIPES[rank]||GEN_RECIPES.S);
+  var core=genPick(rec.cores);
+  /* 直前と同じ現象は避けて、連続で似た例にならないようにする */
+  if(core.name===genExampleLastCore&&Math.random()<0.9)return null;
+  var nameStyle=GEN_NAME[rec.name];
+  var name=genPick(nameStyle.pre)+core.name+genPick(nameStyle.suf);
+  if(name.length>SKILL_NAME_MAX)return null;
+  var scene=rec.scene==="calm"?genPick(GEN_SCENES_CALM)
+    :rec.scene==="mid"?genPick(GEN_SCENES_MID):genPick(GEN_SCENES_STRONG);
+  var fin=rec.fin==="calm"?genPick(GEN_FIN_CALM)
+    :rec.fin==="mid"?genPick(GEN_FIN_MID):genPick(GEN_FIN_STRONG);
+  var scope=genPick(GEN_SCOPE[rec.scope]);
+  var imp=core.kind==="sup"?genPick(GEN_SUP[rec.imp]):genPick(GEN_IMP[rec.imp]);
+  /* 強いランクに「たまにしか出ない」等の弱い頻度文は付けない */
+  var freq=(rec.freq==="0"&&(rec.name==="big"||rec.name==="disaster"))
+    ?"":genPick(GEN_FREQ[rec.freq][core.kind]);
+  var second="";
+  if(rec.second&&Math.random()<rec.second){
+    var opts=GEN_SECOND.filter(function(s){return s.type!==core.type});
+    second=genPick(opts).clause;
+  }
+  var main=scene+core.clause+"、"+(second?second+"、":"")+(core.kind==="sup"?scope.a:scope.e)+imp;
+  var tpl=Math.floor(Math.random()*4),parts;
+  if(tpl===0)parts=[main,freq,fin];
+  else if(tpl===1)parts=[fin,main,freq];
+  else if(tpl===2)parts=[main+(freq?"だけでなく、"+freq:""),fin];
+  else parts=[main,fin,freq];
+  var text=parts.filter(Boolean).join("。")+"。";
+  if(text.length>SKILL_TEXT_MAX)return null;
+  return{name:name,text:text,core:core.name};
+}
+function generateExampleForRank(rank){
+  if(GEN_RANK_ORDER.indexOf(rank)<0)rank="S";
+  var excluded=genExampleExcluded();
+  for(var attempt=0;attempt<6000;attempt++){
+    var cand=buildGenCandidate(rank);
+    if(!cand)continue;
+    var key=genExampleHash(cand.text);
     if(excluded[key])continue;
-    var ap=appraiseSkill(name,text);
-    if(ap.score<68)continue; /* Sランク以上だけ採用（弱い例は再生成） */
-    strongExampleHistory[key]=true;strongExampleCount++;
-    strongExampleLastCore=core.name;
-    saveStrongExampleHistory();
-    return {name:name,text:text,appraisal:ap,count:strongExampleCount,saveOk:strongExampleSaveOk};
+    var ap=appraiseSkill(cand.name,cand.text);
+    if(ap.rank!==rank)continue; /* 選んだランクちょうどだけ採用（ズレたら再生成） */
+    genExampleHistory[key]=true;genExampleCount++;
+    genExampleLastCore=cand.core;
+    saveGenExampleHistory();
+    return {name:cand.name,text:cand.text,appraisal:ap,count:genExampleCount,saveOk:genExampleSaveOk};
   }
   return null;
+}
+/* ランクの価格目安（鑑定の価格式からスコア帯で算出） */
+function genRankPriceBand(rank){
+  var idx=0,i;
+  for(i=0;i<SKILL_RANKS.length;i++)if(SKILL_RANKS[i].rank===rank)idx=i;
+  var loScore=SKILL_RANKS[idx].min;
+  var hiScore=idx===0?120:SKILL_RANKS[idx-1].min-1;
+  function priceOf(score){
+    var raw=25*Math.exp(score*.078);
+    var p=raw<1000?Math.round(raw/10)*10:raw<10000?Math.round(raw/100)*100:Math.round(raw/500)*500;
+    return clamp(p,30,99999);
+  }
+  return [priceOf(loScore),priceOf(hiScore)];
+}
+function genRankColor(rank){
+  for(var i=0;i<SKILL_RANKS.length;i++)if(SKILL_RANKS[i].rank===rank)return SKILL_RANKS[i].color;
+  return "#ffe45e";
 }
 function updateGenStrongInfo(html){
   var el=$("genStrongInfo");
   if(el)el.innerHTML=html||"";
 }
+function updateGenRankUI(infoHtml){
+  loadGenExampleHistory();
+  var chips=document.querySelectorAll("#genRankGrid button");
+  for(var i=0;i<chips.length;i++){
+    var r=chips[i].dataset.rank,on=r===selectedGenRank,color=genRankColor(r);
+    chips[i].classList.toggle("on",on);
+    chips[i].setAttribute("aria-pressed",on?"true":"false");
+    chips[i].style.borderColor=color;
+    chips[i].style.color=on?"#141033":color;
+    chips[i].style.background=on?color:"rgba(10,16,52,.88)";
+    chips[i].style.boxShadow=on?"0 0 14px "+color:"none";
+  }
+  var btn=$("genStrongBtn");
+  if(btn)btn.innerHTML="✦ "+selectedGenRank+"ランクの例をAI生成"
+    +"<small>選んだランクちょうどで生成・毎回かぶらない</small>";
+  if(infoHtml!==undefined){updateGenStrongInfo(infoHtml);return}
+  var band=genRankPriceBand(selectedGenRank);
+  updateGenStrongInfo(selectedGenRank+"ランクの価格目安 <b>約"+fmt(band[0])+"〜"+fmt(band[1])+"コイン</b>"
+    +"・生成履歴 <b>"+fmt(genExampleCount)+"件</b>・過去の例とは絶対にかぶらないよ");
+}
+
 function bindSkillWorkshop(){
   var nameEl=$("skillName"),textEl=$("skillText");
   if(!nameEl||!textEl)return;
@@ -4953,23 +5101,34 @@ function bindSkillWorkshop(){
     el.addEventListener("input",function(){clearAppraisal();updateSkillCharCount()});
   });
   $("appraiseBtn").onclick=runAppraisal;
-  loadStrongExampleHistory();
-  updateGenStrongInfo("これまで生成した強い例 <b>"+fmt(strongExampleCount)+"件</b>・過去の例とは絶対にかぶらないよ");
+  loadGenExampleHistory();
+  updateGenRankUI();
+  var rankChips=document.querySelectorAll("#genRankGrid button");
+  for(var ri=0;ri<rankChips.length;ri++){
+    (function(chip){
+      chip.onclick=function(){
+        selectedGenRank=chip.dataset.rank;
+        saveGenExampleHistory();
+        updateGenRankUI();
+        audio();tone(740,.07,"triangle",.05);
+      };
+    })(rankChips[ri]);
+  }
   $("genStrongBtn").onclick=function(){
     audio();
-    var gen=generateStrongExample();
+    var gen=generateExampleForRank(selectedGenRank);
     if(!gen){
-      skillMsg("新しい強い例を作れなかったよ。もう一度押してみてね。");
+      skillMsg("新しい"+selectedGenRank+"ランクの例を作れなかったよ。もう一度押してみてね。");
       return;
     }
     nameEl.value=gen.name;
     textEl.value=gen.text;
     clearAppraisal();updateSkillCharCount();tone(1046,.1,"triangle",.07);
     var box=$("exampleBox");if(box)box.open=false;
-    updateGenStrongInfo("予想 <b>"+gen.appraisal.rank+"ランク・約"+fmt(gen.appraisal.price)+"コイン</b>"
+    updateGenRankUI("予想 <b>"+gen.appraisal.rank+"ランク・約"+fmt(gen.appraisal.price)+"コイン</b>"
       +"（鑑定で確定）・生成履歴 <b>"+fmt(gen.count)+"件</b>・かぶりなし"
       +(gen.saveOk?"":"<br>※履歴をこの端末に保存できなかったから、開き直すと重複する可能性があるよ"));
-    skillMsg("強い例を生成したよ。そのまま「AI鑑定する」を押してみて。書き換えてもOKだよ。");
+    skillMsg(gen.appraisal.rank+"ランクの例を生成したよ。そのまま「AI鑑定する」を押してみて。書き換えてもOKだよ。");
   };
   $("skillCollectionJump").onclick=function(){audio();showTab("char")};
   var chips=document.querySelectorAll("[data-ex-text]");
