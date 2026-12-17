@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
-<meta name="build" content="2026-12-18-exclusive-grant-fix2" />
+<meta name="build" content="2026-12-18-ex-no1001-fix3" />
 <script>
 /* iPhoneのピンチ／ダブルタップ拡大を全画面で抑止する。
    縦スクロール・ドラッグ移動・ボタン・入力欄は通常どおり使えるよう、
@@ -967,7 +967,7 @@
             </div>
           </div>
           <div class="adminBox">
-            <h3>専用技（EX）の付与状態</h3>
+            <h3>専用技（No.1001・EX）の付与状態</h3>
             <p id="adminExclusiveOverview">確認中…</p>
             <div class="adminRow">
               <button class="miniBtn primary" id="adminExclusiveSelfBtn">ユーザー管理で自分を選んで付与する</button>
@@ -1003,6 +1003,19 @@
             <div class="adminRow">
               <select class="field" id="adminStageSel" aria-label="解放ステージ"></select>
               <button class="okBtn" id="adminUnlock">ステージ解放</button>
+            </div>
+            <div class="grantSection" id="adminExclusiveGrant">
+              <div class="grantHead">
+                <h4>専用技を付与（No.1001・EX）</h4>
+                <span id="adminExclusiveState">未確認</span>
+              </div>
+              <p class="grantSteps">No.1001「万象喰らい ― 零界終焉ブラックホール」（EX専用・CT3秒・全吸収）をこのプレイヤーへ付与します。鑑定・購入・例生成では入手できません。付与後は対象が開き直すと、技工房コレクションの一番上にEX専用として表示され、装備・発動できます。自分自身への付与もここからできます。</p>
+              <p class="grantResultText" id="adminExclusiveStatus"></p>
+              <div class="adminRow">
+                <button type="button" class="miniBtn primary" id="adminExclusiveGrantBtn">専用技 No.1001を付与する</button>
+                <button type="button" class="dangerBtn" id="adminExclusiveRevokeBtn" hidden>付与を取り消す</button>
+              </div>
+              <p id="adminExclusiveMsg" role="status" aria-live="polite"></p>
             </div>
             <div class="grantSection" id="adminWeaponGrant">
               <div class="grantHead">
@@ -1041,19 +1054,6 @@
               <div class="grantWeaponList" id="adminWeaponList"></div>
               <button type="button" class="miniBtn grantMore" id="adminWeaponMore" hidden>もっと見る</button>
               <p id="adminWeaponMsg" role="status" aria-live="polite"></p>
-            </div>
-            <div class="grantSection" id="adminExclusiveGrant">
-              <div class="grantHead">
-                <h4>専用技を付与（EX）</h4>
-                <span id="adminExclusiveState">未確認</span>
-              </div>
-              <p class="grantSteps">「万象喰らい ― 零界終焉ブラックホール」（EX専用・CT3秒・全吸収）をこのプレイヤーへ付与します。鑑定・購入・例生成では入手できません。付与後は対象が開き直すと、技工房コレクションの一番上にEX専用として表示され、装備・発動できます。自分自身への付与もここからできます。</p>
-              <p class="grantResultText" id="adminExclusiveStatus"></p>
-              <div class="adminRow">
-                <button type="button" class="miniBtn primary" id="adminExclusiveGrantBtn">専用技を付与する</button>
-                <button type="button" class="dangerBtn" id="adminExclusiveRevokeBtn" hidden>付与を取り消す</button>
-              </div>
-              <p id="adminExclusiveMsg" role="status" aria-live="polite"></p>
             </div>
             <div class="adminRow">
               <button class="dangerBtn" id="adminReset">セーブをリセット</button>
@@ -1753,12 +1753,16 @@ var EX_SKILL_ID="ex-zero-realm-blackhole";
 var EX_SKILL_NAME="万象喰らい ― 零界終焉ブラックホール";
 var EX_SKILL_TEXT="ブラックホールで全てを吸い込む。敵も敵の攻撃も、HPを減らすものは全て吸い込まれて無効化される。吸収した力で回復し、最後に大爆発する。";
 var EX_SKILL_CD=3;
+/* 表示ナンバー。武器カタログNo.1〜1000の次の番号で、表示と検索専用。
+   weaponBits/weaponLevels・内部ID・セーブ形式には影響しない */
+var EX_SKILL_NO=1001;
+var EX_SKILL_NO_LABEL="No.1001";
 function isExclusiveSkill(sk){return !!sk&&(sk.id===EX_SKILL_ID||sk.exclusive===true)}
 function makeExclusiveSkill(progress){
   var p=progress||{};
   function n(v,max){return (typeof v==="number"&&isFinite(v))?clamp(Math.floor(v),0,max):0}
   var lv=clamp(n(p.lv,SKILL_LV_MAX)||1,1,SKILL_LV_MAX);
-  return {id:EX_SKILL_ID,name:EX_SKILL_NAME,text:EX_SKILL_TEXT,
+  return {id:EX_SKILL_ID,no:EX_SKILL_NO,name:EX_SKILL_NAME,text:EX_SKILL_TEXT,
     rank:"EX",rankColor:"linear-gradient(90deg,#ffe45e,#ff2e9e,#a78bfa,#38bdf8)",
     price:0,power:250,radius:820,cd:EX_SKILL_CD,dur:2.4,
     elem:"dark",elemLabel:"零界",color:"#a78bfa",icon:"零",
@@ -2368,7 +2372,7 @@ var fb={ready:false,auth:null,db:null,user:null,isAdmin:false,adminChecked:false
   /* 専用技（EX）の付与判定。entitled は付与記録がある時だけ真になる */
   exclusiveEntitled:false,exclusiveChecked:true,exclusiveUnknown:false,exclusiveChecking:false,
   exclusiveSource:"",exclusiveJustGranted:false,exclusiveBlockedFull:false,exclusiveSaveFailed:false,
-  exclusiveCheckPromise:null};
+  exclusiveCheckPromise:null,exclusiveLastCheck:0,exclusiveRetryTimer:null};
 function setSaveState(text,warn){
   var el=$("saveState");el.textContent=text;el.classList.toggle("warn",!!warn);
 }
@@ -2447,7 +2451,7 @@ function equipExclusiveSkill(){
   fb.exclusiveJustGranted=false;
   persistNow().then(function(ok){fb.exclusiveSaveFailed=!ok&&!!fb.user&&fb.cloudLoaded;renderExclusiveBanners()});
   renderHome();
-  toast("✦ 専用技を装備したよ","プレイ中は左下のボタンで発動できるよ（CT3秒）",2600);
+  toast("✦ 専用技 "+EX_SKILL_NO_LABEL+"を装備したよ","プレイ中は左下のボタンで発動できるよ（CT3秒）",2600);
   if(typeof sfx!=="undefined"&&sfx.card)sfx.card();
 }
 /* 専用技（EX）の付与状態を技工房とコレクションに常に出す。
@@ -2460,24 +2464,24 @@ function exclusiveBannerHTML(where){
     return '<button type="button" data-ex-action="'+action+'"'+(primary?' class="primary"':"")+">"+label+"</button>";
   }
   if(isExclusiveOwner()&&owned&&fb.exclusiveJustGranted){
-    main="✦ 専用技「<b>"+esc(EX_SKILL_NAME)+"</b>」が付与されたよ！";
+    main="✦ 専用技 "+EX_SKILL_NO_LABEL+"「<b>"+esc(EX_SKILL_NAME)+"</b>」が付与されたよ！";
     sub="EX専用・CT3秒。コレクションの一番上に置いてあるよ。"
       +(equipped?"装備済みだから、プレイ中は左下のボタンで発動できるよ。":"まだ未装備だよ。下のボタンで装備してね。");
-    if(!equipped)btns+=btn("equip","専用技を装備する",true);
+    if(!equipped)btns+=btn("equip","専用技 No.1001を装備する",true);
     btns+=btn("collection","コレクションで見る")+btn("dismiss","閉じる");
   }else if(isExclusiveOwner()&&!owned&&fb.exclusiveBlockedFull){
-    main="✦ 専用技「<b>"+esc(EX_SKILL_NAME)+"</b>」を受け取れるけど、コレクションが満杯（"+SKILL_MAX+"個）だよ。";
+    main="✦ 専用技 "+EX_SKILL_NO_LABEL+"「<b>"+esc(EX_SKILL_NAME)+"</b>」を受け取れるけど、コレクションが満杯（"+SKILL_MAX+"個）だよ。";
     sub="勝手に技は消さないよ。使わない技を1つ削除すると、自動で一番上に入るよ。";
     btns+=btn("collection","コレクションで技を整理する",true);
   }else if(isExclusiveOwner()&&owned&&!equipped){
-    main="✦ 専用技「<b>"+esc(EX_SKILL_NAME)+"</b>」は未装備だよ（EX専用・CT3秒）。";
+    main="✦ 専用技 "+EX_SKILL_NO_LABEL+"「<b>"+esc(EX_SKILL_NAME)+"</b>」は未装備だよ（EX専用・CT3秒）。";
     var out=(META.equippedSkills||[]).length>=2?exclusiveSwapOutSkill():null;
     sub=out?"装備は2つまでだから、装備すると「"+esc(out.name)+"」と入れ替わるよ。"
            :"装備するとプレイ中は左下のボタンで発動できるよ。";
-    btns+=btn("equip","専用技を装備する",true)+btn("collection","コレクションで見る");
+    btns+=btn("equip","専用技 No.1001を装備する",true)+btn("collection","コレクションで見る");
   }else if(isExclusiveOwner()&&owned&&equipped){
     if(where!=="char")return "";
-    main="✦ 専用技「<b>"+esc(EX_SKILL_NAME)+"</b>」装備中（EX専用・CT3秒・熟練Lv."+owned.lv+"）。";
+    main="✦ 専用技 "+EX_SKILL_NO_LABEL+"「<b>"+esc(EX_SKILL_NAME)+"</b>」装備中（EX専用・CT3秒・熟練Lv."+owned.lv+"）。";
     sub="この一覧の一番上に固定表示しているよ。プレイ中は左下のボタンで発動できるよ。";
   }else if(!fb.user){
     main="EX専用技は、<b>付与されたアカウントでログインした時だけ</b>表示・装備できるよ。";
@@ -2531,11 +2535,7 @@ function renderExclusiveBanners(){
         else if(a==="retry")checkExclusiveEntitlement();
         else if(a==="resave")persistNow().then(function(ok){fb.exclusiveSaveFailed=!ok;renderExclusiveBanners()});
         else if(a==="admin"){showTab("admin")}
-        else if(a==="admin-self"){
-          showTab("admin");showAdminTab("users");
-          if(fb.user&&fb.user.email)$("adminSearch").value=fb.user.email;
-          adminSearch();
-        }
+        else if(a==="admin-self")selectAdminSelf();
       };
     })(btns[i]);
   });
@@ -2584,7 +2584,7 @@ function syncExclusiveSkill(){
     }
     fb.exclusiveJustGranted=true;
     renderHome();
-    toast("✦ 専用技「"+EX_SKILL_NAME+"」を付与したよ",
+    toast("✦ 専用技 "+EX_SKILL_NO_LABEL+"「"+EX_SKILL_NAME+"」を付与したよ",
       autoEquipped?"EX専用・CT3秒。そのまま装備したから左下ボタンで発動できるよ"
                   :"EX専用・CT3秒。コレクションの一番上にあるよ。装備してね",4200);
     if(typeof sfx!=="undefined"&&sfx.ssr)sfx.ssr();
@@ -2618,20 +2618,31 @@ function syncExclusiveSkill(){
    例外として、管理者アカウントのセーブに既に専用技が入っている場合は
    管理者から付与されたものとして扱う（管理画面の手動付与はルール
    再公開前でも自分・他の管理者へ効くようにするため。自動付与ではない）。 */
+/* フラグ値の表記ゆれ（boolean true / 文字列 "true" / 1）を全部受ける。
+   コンソールで型を間違えて付けても付与が効くようにするため */
+function exclusiveFlagOn(v){return v===true||v==="true"||v===1||v==="1"}
+/* 付与記録はサーバーから直接読む。フラグを付けた直後に端末キャッシュの
+   古い「なし」が返って付与されない事故を防ぐ。オフライン等で失敗したら
+   通常読みにフォールバックする */
+function fbGetFresh(ref){
+  return ref.get({source:"server"}).catch(function(){return ref.get()});
+}
 function checkExclusiveEntitlement(){
   if(!fb.ready||!fb.user)return Promise.resolve(false);
   if(fb.exclusiveChecking&&fb.exclusiveCheckPromise)return fb.exclusiveCheckPromise;
   var uid=fb.user.uid;
-  fb.exclusiveChecking=true;
+  fb.exclusiveChecking=true;fb.exclusiveLastCheck=Date.now();
   renderExclusiveBanners();
   var tokenP=fb.user.getIdTokenResult()
     .then(function(res){return !!(res.claims&&res.claims.admin===true)})
     .catch(function(){return null});
-  var adminP=fb.db.collection("admins").doc(uid).get()
-    .then(function(d){return {exists:d.exists,flag:!!(d.exists&&d.data()&&d.data().exclusiveSkill===true)}})
+  var adminP=fbGetFresh(fb.db.collection("admins").doc(uid))
+    .then(function(d){return {exists:d.exists,flag:!!(d.exists&&d.data()&&exclusiveFlagOn(d.data().exclusiveSkill))}})
     .catch(function(){return null});
-  var grantP=fb.db.collection("exclusiveGrants").doc(uid).get()
-    .then(function(d){return {exists:!!(d.exists&&d.data()&&d.data().skillId===EX_SKILL_ID)}})
+  /* 付与記録ドキュメントは管理者しか書けないので、存在すれば付与ありとみなす
+     （skillIdの書き忘れ・表記ゆれで付与が消えないように） */
+  var grantP=fbGetFresh(fb.db.collection("exclusiveGrants").doc(uid))
+    .then(function(d){return {exists:!!d.exists}})
     .catch(function(e){return {error:(e&&e.code)||"error"}});
   fb.exclusiveCheckPromise=Promise.all([tokenP,adminP,grantP]).then(function(res){
     if(!fb.user||fb.user.uid!==uid)return false;
@@ -2644,13 +2655,22 @@ function checkExclusiveEntitlement(){
     var adminFallback=fb.isAdmin&&!!exclusiveSkillOwned();
     fb.exclusiveEntitled=flag||grant||adminFallback;
     fb.exclusiveSource=flag?"flag":grant?"grant":adminFallback?"admin-grant":"";
-    fb.exclusiveUnknown=!!(gr&&gr.error)&&!fb.exclusiveEntitled;
+    /* adminsが読めなかった場合も「付与なし確定」にしない。
+       読めないまま確定すると、セーブ内の専用技を消して保存してしまう */
+    fb.exclusiveUnknown=!!((gr&&gr.error)||adm===null)&&!fb.exclusiveEntitled;
     fb.exclusiveChecked=!fb.exclusiveUnknown;
     fb.exclusiveChecking=false;
     updateAccountUI();
     syncExclusiveSkill();
     renderHome();
     if(currentTab==="admin")renderAdminOverview();
+    /* 読めなかった時は少し待って自動で再確認する（通信・ルール反映待ち対策） */
+    if(fb.exclusiveUnknown&&!fb.exclusiveRetryTimer){
+      fb.exclusiveRetryTimer=setTimeout(function(){
+        fb.exclusiveRetryTimer=null;
+        if(fb.user&&fb.user.uid===uid)checkExclusiveEntitlement();
+      },5000);
+    }
     return fb.exclusiveEntitled;
   }).catch(function(){
     fb.exclusiveChecking=false;
@@ -3910,10 +3930,10 @@ function renderSkillButtons(){
     var btn=document.createElement("button");
     btn.className="skillBtn ready"+(isExclusiveSkill(sk)?" exclusive":"");
     btn.style.borderColor=isExclusiveSkill(sk)||stats.lv>=100?"#ffe45e":sk.color;
-    btn.setAttribute("aria-label","自作技「"+sk.name+"」を発動");
+    btn.setAttribute("aria-label","自作技「"+(isExclusiveSkill(sk)?EX_SKILL_NO_LABEL+" ":"")+sk.name+"」を発動");
     btn.innerHTML='<span class="cdFill"></span><span class="sIcon" style="color:'+sk.color+'">'+esc(sk.icon)+'</span>'
       +'<span class="sName">'+esc(sk.name.slice(0,5))+'</span>'
-      +'<span class="sLv">熟練Lv.'+stats.lv+'</span><span class="cdNum"></span>';
+      +'<span class="sLv">'+(isExclusiveSkill(sk)?EX_SKILL_NO_LABEL+'・':"")+'熟練Lv.'+stats.lv+'</span><span class="cdNum"></span>';
     btn.addEventListener("pointerdown",function(e){
       /* 移動中の指を邪魔しない: clearMoveInputは呼ばない */
       e.preventDefault();audio();castSkill(slot);
@@ -3934,7 +3954,7 @@ function updateSkillButtons(){
     var lvEl=btn.querySelector(".sLv");
     if(fill)fill.style.height=cd>0?clamp(cd/stats.cd*100,0,100)+"%":"0%";
     if(num)num.textContent=cd>0?(cd>=10?Math.ceil(cd):cd.toFixed(1)):"";
-    if(lvEl)lvEl.textContent="熟練Lv."+stats.lv;
+    if(lvEl)lvEl.textContent=(isExclusiveSkill(sk)?EX_SKILL_NO_LABEL+"・":"")+"熟練Lv."+stats.lv;
     btn.classList.toggle("ready",cd<=0);
   }
 }
@@ -5226,7 +5246,7 @@ function renderHome(){
     var topSkill=eqSkills.slice().sort(function(a,b){return skillStats(b).power-skillStats(a).power})[0];
     $("heroWeaponFace").textContent=topSkill.icon;
     $("heroWeaponFace").style.background=topSkill.color;
-    $("heroWeaponName").textContent=eqSkills.map(function(sk){return sk.name}).join(" ＋ ");
+    $("heroWeaponName").textContent=eqSkills.map(function(sk){return (isExclusiveSkill(sk)?EX_SKILL_NO_LABEL+" ":"")+sk.name}).join(" ＋ ");
     var wrar=$("heroWeaponRar");wrar.textContent=topSkill.rank;
     wrar.className="rar";wrar.style.background=topSkill.rankColor;
     $("heroWeaponLv").textContent=eqSkills.map(function(sk){return "熟練Lv."+sk.lv+"「"+skillTitle(sk.lv)+"」"}).join(" ／ ");
@@ -5439,6 +5459,15 @@ function renderSkills(){
   /* 専用技は検索・絞り込み・並び順に関係なく常に一番上に固定する */
   var pinned=isExclusiveOwner()?exclusiveSkillOwned():null;
   var terms=skillSearchText.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  if(pinned){
+    /* 検索語がある時は専用技も検索対象にする。「1001」「No.1001」で引ける */
+    var exHay=(EX_SKILL_NO_LABEL+" "+EX_SKILL_NO+" no"+EX_SKILL_NO+" "+pinned.name+" "
+      +pinned.text+" "+pinned.elemLabel+" EX 専用 "+(pinned.effectLabels||[]).join(" ")).toLowerCase();
+    var exMatch=terms.every(function(t){return exHay.indexOf(t)>=0});
+    var exFilterOk=skillFilter==="all"||skillFilter==="EX"
+      ||(skillFilter==="equipped"&&eqIds.indexOf(EX_SKILL_ID)>=0);
+    if(!exMatch||!exFilterOk)pinned=null;
+  }
   var list=skills.filter(function(sk){
     if(pinned&&sk.id===pinned.id)return false;
     if(skillFilter==="EX")return false;
@@ -5457,7 +5486,7 @@ function renderSkills(){
   });
   var shownCount=list.length+(pinned?1:0);
   $("weaponResultCount").textContent="表示 "+shownCount+" / 所持 "+skills.length+"個"
-    +(pinned?"（EX専用技は一番上に固定表示）":"");
+    +(pinned?"（EX専用技 "+EX_SKILL_NO_LABEL+"は一番上に固定表示）":"");
   var more=$("weaponMoreBtn");if(more)more.hidden=true;
   if(!pinned&&!list.length){
     box.innerHTML='<p class="pageSub">'+(skills.length
@@ -5477,11 +5506,11 @@ function renderSkills(){
     card.innerHTML='<div class="face" style="background:'+(isEx?"linear-gradient(135deg,#17102e,#7c3aed)":sk.color)
       +';color:'+(isEx?"#ffe45e":"inherit")+'">'+esc(sk.icon)+'</div>'
       +'<h4>'+esc(sk.name)+'<span class="rar" style="background:'+sk.rankColor+'">'+sk.rank+'</span>'
-      +(isEx?'<span class="exTag">専用</span>':"")+'</h4>'
+      +(isEx?'<span class="exTag">'+EX_SKILL_NO_LABEL+'</span><span class="exTag">専用</span>':"")+'</h4>'
       +'<p class="skillText">'+esc(sk.text)+'</p>'
       +'<div class="powLine">威力 ×'+stats.power+' ・ 範囲 '+stats.radius+' ・ CT '+stats.cd+'秒<br>'
       +esc(sk.elemLabel)+'属性'+(sk.effectLabels&&sk.effectLabels.length?" ・ "+esc(sk.effectLabels.join("・")):"")
-      +' ・ '+(isEx?"専用技（購入不可）":fmt(sk.price)+"コイン")+'</div>'
+      +' ・ '+(isEx?"専用技 "+EX_SKILL_NO_LABEL+"（購入不可）":fmt(sk.price)+"コイン")+'</div>'
       +'<div class="lv">熟練Lv.'+sk.lv+'「'+stats.title+'」'+(equipped?"・装備中":"")+'</div>'
       +'<div class="skillExp"><i style="width:'+pct+'%"></i></div>'
       +'<div class="skillMeta">'
@@ -5962,7 +5991,11 @@ function showTab(tab){
   for(var i=0;i<btns.length;i++)btns[i].classList.toggle("on",btns[i].dataset.tab===tab);
   if(tab==="admin"){renderAdminRates();renderAdminOverview()}
   if(tab==="char"||tab==="gacha"||tab==="admin"){
-    if(fb.user&&fb.ready&&!fb.exclusiveChecked&&!fb.exclusiveChecking)checkExclusiveEntitlement();
+    /* 付与判定は15秒以上空いていれば開くたびに再確認する。
+       フラグを付けた後に開き直さなくても、タブ移動で付与が反映される */
+    if(fb.user&&fb.ready&&!fb.exclusiveChecking
+       &&(!fb.exclusiveChecked||Date.now()-fb.exclusiveLastCheck>15000))
+      checkExclusiveEntitlement();
     else syncExclusiveSkill();
   }
 }
@@ -6253,7 +6286,32 @@ function renderAdminWeaponGrant(){
     +"（"+ADMIN_WEAPON_PAGE_SIZE+"種ずつ表示）";
   more.hidden=shown.length>=list.length;
   if(!more.hidden)more.textContent="もっと見る（残り"+(list.length-shown.length)+"種）";
-  listBox.innerHTML=list.length?"":"<p>この条件の武器は見つかりませんでした。検索語やレアリティを変えてください。</p>";
+  /* 武器検索で「1001」「No.1001」等と探した人向けに、専用技の付与カードを出す。
+     武器カタログは1000種のままで、No.1001は専用技の表示ナンバー */
+  var wq=$("adminWeaponSearch").value.trim().toLowerCase();
+  var exSearchHit=["1001","no.1001","no1001","#1001"].indexOf(wq)>=0
+    ||(wq.length>=2&&(EX_SKILL_NAME.toLowerCase().indexOf(wq)>=0||wq==="専用技"||wq==="ex"));
+  listBox.innerHTML="";
+  if(exSearchHit){
+    var exOwned=adminTargetExclusiveSkill();
+    var exCard=document.createElement("button");
+    exCard.type="button";exCard.className="grantWeapon sel";
+    exCard.innerHTML='<span class="gface" style="background:linear-gradient(135deg,#17102e,#7c3aed);color:#ffe45e">零</span>'
+      +'<span class="gmain"><span class="gname">'+EX_SKILL_NO_LABEL+" "+esc(EX_SKILL_NAME)+'</span>'
+      +'<span class="gmeta">EX専用技 ・ CT3秒 ・ 全吸収ブラックホール（武器ではなく専用技です）</span></span>'
+      +'<span class="gstatus'+(exOwned?" owned":"")+'">'+(exOwned?"所有 Lv."+exOwned.lv:"未所有")+'</span>';
+    exCard.onclick=function(){
+      var sec=$("adminExclusiveGrant");
+      if(sec)sec.scrollIntoView({behavior:"smooth",block:"center"});
+      var gb=$("adminExclusiveGrantBtn");
+      if(gb&&!gb.disabled)setTimeout(function(){gb.focus()},350);
+      sfx.card();
+    };
+    listBox.appendChild(exCard);
+    $("adminWeaponResultCount").textContent+=" ／ 専用技 "+EX_SKILL_NO_LABEL+"も見つかりました（上のカードから付与できます）";
+  }
+  if(!list.length&&!exSearchHit)
+    listBox.innerHTML="<p>この条件の武器は見つかりませんでした。検索語やレアリティを変えてください。</p>";
   shown.forEach(function(w){
     var lv=weapons[w.id]||0;
     var b=document.createElement("button");
@@ -6462,11 +6520,11 @@ function fetchAdminExclusiveState(){
   var uid=adminTarget.uid;
   adminExclusiveState={uid:uid,grant:null,flag:false,targetAdmin:false,loading:true};
   renderAdminExclusive();
-  var grantP=fb.db.collection("exclusiveGrants").doc(uid).get()
-    .then(function(d){return !!(d.exists&&d.data()&&d.data().skillId===EX_SKILL_ID)})
+  var grantP=fbGetFresh(fb.db.collection("exclusiveGrants").doc(uid))
+    .then(function(d){return !!d.exists})
     .catch(function(){return null}); /* ルール未再公開などでは確認できない */
-  var adminP=fb.db.collection("admins").doc(uid).get()
-    .then(function(d){return {exists:d.exists,flag:!!(d.exists&&d.data()&&d.data().exclusiveSkill===true)}})
+  var adminP=fbGetFresh(fb.db.collection("admins").doc(uid))
+    .then(function(d){return {exists:d.exists,flag:!!(d.exists&&d.data()&&exclusiveFlagOn(d.data().exclusiveSkill))}})
     .catch(function(){return {exists:false,flag:false}});
   Promise.all([grantP,adminP]).then(function(res){
     if(!adminTarget||adminTarget.uid!==uid)return;
@@ -6489,11 +6547,11 @@ function renderAdminExclusive(){
   var equipped=owned&&clean.equippedSkills.indexOf(EX_SKILL_ID)>=0;
   var st=adminExclusiveState&&adminExclusiveState.uid===adminTarget.uid?adminExclusiveState:null;
   var name=(adminTarget.data.displayName||"(名前なし)")+" さん";
-  stateEl.textContent=owned?"所有済み Lv."+owned.lv:(st&&st.loading?"確認中…":"未所有");
+  stateEl.textContent=owned?EX_SKILL_NO_LABEL+" 所有済み Lv."+owned.lv:(st&&st.loading?"確認中…":"未所有");
   var parts=[];
   parts.push(owned
-    ?name+"は専用技を所有しています（熟練Lv."+owned.lv+"・"+(equipped?"装備中":"未装備")+"）。"
-    :name+"は専用技を所有していません。");
+    ?name+"は専用技 "+EX_SKILL_NO_LABEL+"を所有しています（熟練Lv."+owned.lv+"・"+(equipped?"装備中":"未装備")+"）。"
+    :name+"は専用技 "+EX_SKILL_NO_LABEL+"を所有していません。");
   parts.push("コレクション "+clean.customSkills.length+" / "+SKILL_MAX+"個。");
   if(st&&st.loading)parts.push("付与記録を確認中…");
   else if(st&&st.flag)parts.push("本人専用フラグ（admins.exclusiveSkill）あり：ログイン時に自動付与されます。");
@@ -6509,7 +6567,7 @@ function renderAdminExclusive(){
   }else if(owned){
     grantBtn.disabled=busy;grantBtn.textContent="付与記録を付けて確定する";
   }else{
-    grantBtn.disabled=busy;grantBtn.textContent="専用技を付与する";
+    grantBtn.disabled=busy;grantBtn.textContent="専用技 No.1001を付与する";
   }
   revokeBtn.hidden=!(owned||(st&&st.grant===true));
   revokeBtn.disabled=busy||!!(st&&st.flag);
@@ -6559,7 +6617,7 @@ function openAdminExclusiveConfirm(action){
     $("adminExclusiveConfirmPlayer").textContent=(adminTarget.data.displayName||"(名前なし)")+" さん"
       +(adminTarget.data.email?"（"+adminTarget.data.email+"）":"")
       +(adminTargetIsSelf()?"（自分自身）":"");
-    $("adminExclusiveConfirmSkill").textContent=EX_SKILL_NAME+"（EX専用・CT3秒・全吸収ブラックホール）";
+    $("adminExclusiveConfirmSkill").textContent=EX_SKILL_NO_LABEL+" "+EX_SKILL_NAME+"（EX専用・CT3秒・全吸収ブラックホール）";
     $("adminExclusiveConfirmCurrent").textContent=
       (owned?"所有済み 熟練Lv."+owned.lv+"（"+(equipped?"装備中":"未装備")+"）":"未所有")
       +" ／ "+(st&&st.flag?"本人専用フラグあり":st&&st.grant===true?"付与記録あり"
@@ -6655,7 +6713,7 @@ function executeAdminExclusive(){
         if(fb.exclusiveSource!=="flag")fb.exclusiveSource="grant";
         fb.exclusiveChecked=true;fb.exclusiveUnknown=false;
         syncExclusiveSkill();
-        if(wasOwned)toast("✦ 専用技の付与を確定したよ","コレクションの一番上にあるよ（EX専用・CT3秒）",3200);
+        if(wasOwned)toast("✦ 専用技 "+EX_SKILL_NO_LABEL+"の付与を確定したよ","コレクションの一番上にあるよ（EX専用・CT3秒）",3200);
         return persistNow().then(function(ok){
           if(!ok)recordWarning+=(recordWarning?" ":"")+"クラウド保存に失敗しました。付与記録があるため、開き直せば再び入ります。";
           adminTarget.data.save=serializeSave(META);
@@ -6723,7 +6781,7 @@ function executeAdminExclusive(){
     fetchAdminExclusiveState();
     renderAdminOverview();
     var msg=pending.action==="grant"
-      ?"付与完了："+name+"へ専用技「"+EX_SKILL_NAME+"」（EX専用・CT3秒）を付与しました。開き直すとコレクションの一番上に表示されます。"
+      ?"付与完了："+name+"へ専用技 "+EX_SKILL_NO_LABEL+"「"+EX_SKILL_NAME+"」（EX専用・CT3秒）を付与しました。開き直すとコレクションの一番上に表示されます。"
       :"取り消し完了："+name+"の専用技の付与を取り消しました。開き直すと表示されなくなります。";
     if(recordWarning)msg+=" "+recordWarning;
     adminExclusiveMsg(msg,"success");
@@ -6789,6 +6847,16 @@ function adminSearch(){
   }).catch(function(e){
     box.innerHTML="<p>検索に失敗しました。Firestoreの権限設定を確認してください。</p>";
   });
+}
+/* 自分自身を検索なしで直接選んで、専用技付与セクションまでスクロールする */
+function selectAdminSelf(){
+  if(!fb.user||!fb.isAdmin)return;
+  showTab("admin");showAdminTab("users");
+  selectAdminTarget({uid:fb.user.uid,data:{
+    displayName:fb.user.displayName||"",email:fb.user.email||"",
+    save:serializeSave(META),banned:!!fb.banned}});
+  var sec=$("adminExclusiveGrant");
+  if(sec)setTimeout(function(){sec.scrollIntoView({behavior:"smooth",block:"center"})},60);
 }
 function selectAdminTarget(u){
   adminTarget=u;
@@ -6870,7 +6938,7 @@ function renderAdminOverview(){
       :fb.exclusiveSource==="admin-grant"?"管理者付与（セーブ内。付与記録はルール再公開後に確定）":"";
     exEl.textContent=fb.exclusiveChecking?"専用技の付与状態を確認中…"
       :isExclusiveOwner()
-        ?"付与済み：「"+EX_SKILL_NAME+"」（EX専用・CT3秒）"
+        ?"付与済み："+EX_SKILL_NO_LABEL+"「"+EX_SKILL_NAME+"」（EX専用・CT3秒）"
           +(owned?" 熟練Lv."+owned.lv+"・"+(equipped?"装備中":"未装備"):"（コレクション満杯で未受取）")
           +" ／ 付与経路："+sourceLabel
       :fb.exclusiveUnknown
@@ -6903,11 +6971,7 @@ function bindAdmin(){
   $("adminExclusiveConfirm").addEventListener("click",function(e){
     if(e.target===this&&!adminExclusiveBusy)closeAdminExclusiveConfirm();
   });
-  $("adminExclusiveSelfBtn").onclick=function(){
-    audio();showAdminTab("users");
-    if(fb.user&&fb.user.email)$("adminSearch").value=fb.user.email;
-    adminSearch();
-  };
+  $("adminExclusiveSelfBtn").onclick=function(){audio();selectAdminSelf()};
   $("adminSearchBtn").onclick=adminSearch;
   $("adminSearch").addEventListener("keydown",function(e){if(e.key==="Enter")adminSearch()});
   $("adminWeaponSearch").addEventListener("input",function(){
@@ -7065,6 +7129,8 @@ window.addEventListener("blur",function(){clearMoveInput(true)});
 window.addEventListener("pagehide",function(){clearMoveInput(true)});
 document.addEventListener("visibilitychange",function(){
   if(document.hidden){clearMoveInput(true);if(state==="playing")togglePause(true)}
+  else if(fb.user&&fb.ready&&!fb.exclusiveChecking
+          &&Date.now()-fb.exclusiveLastCheck>15000)checkExclusiveEntitlement();
 });
 /* 回転・大きなサイズ変更では座標系が変わるので入力を捨てる。
    Safariのバー表示/非表示程度の小さな変化では捨てない */
