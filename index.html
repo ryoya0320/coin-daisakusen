@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
-<meta name="build" content="2026-12-17-skill-workshop1" />
+<meta name="build" content="2026-12-17-skill-examples1" />
 <script>
 /* iPhoneのピンチ／ダブルタップ拡大を全画面で抑止する。
    縦スクロール・ドラッグ移動・ボタン・入力欄は通常どおり使えるよう、
@@ -603,9 +603,25 @@
   #skillName,#skillText{width:100%;margin-top:8px}
   #skillText{min-height:76px;resize:vertical;line-height:1.5}
   .wsMeta{display:flex;justify-content:space-between;gap:8px;color:#9fd8ff;font-size:11.5px;font-weight:700;margin:5px 2px 0}
-  .exampleRow{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0 2px}
-  .exampleRow button{border:1.5px solid rgba(255,255,255,.28);background:rgba(10,16,52,.85);border-radius:12px;padding:8px 11px;font-weight:800;font-size:12.5px;min-height:38px}
-  .exampleRow button:active{transform:scale(.97)}
+  /* 例文チップ: 折りたたみ式で普段は1行だけ。開くと2列グリッド */
+  .exampleBox{margin:10px 0 2px;border:1.5px solid rgba(255,228,94,.5);border-radius:16px;
+    background:rgba(255,207,63,.08);overflow:hidden}
+  .exampleBox summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;
+    padding:11px 13px;min-height:46px;font-weight:800;font-size:14px}
+  .exampleBox summary::-webkit-details-marker{display:none}
+  .exampleBox summary .exSub{color:#ffe45e;font-size:11.5px;font-weight:800}
+  .exampleBox summary::after{content:"▼";margin-left:auto;color:#ffe45e;font-size:12px;transition:transform .18s}
+  .exampleBox[open ] summary::after{transform:rotate(180deg)}
+  .exampleGrid{display:grid;grid-template-columns:1fr 1fr;gap:7px;padding:0 9px 4px}
+  .exampleGrid button{text-align:left;border:1.5px solid rgba(255,255,255,.28);background:rgba(10,16,52,.88);
+    border-radius:14px;padding:8px 10px;min-height:54px;line-height:1.3}
+  .exampleGrid button:active{transform:scale(.97);border-color:#ffe45e}
+  .exampleGrid .exCat{font-size:10.5px;font-weight:800;color:#7CFC9B;letter-spacing:.04em}
+  .exampleGrid .exMeta{float:right;font-size:10.5px;font-weight:800;color:#ffe45e;font-variant-numeric:tabular-nums}
+  .exampleGrid .exName{display:block;margin-top:2px;font-size:13px;font-weight:800;word-break:break-word}
+  .exampleHint{margin:4px 12px 11px;color:#c3cfff;font-size:11.5px;font-weight:700;line-height:1.55}
+  @media(max-width:340px){.exampleGrid{grid-template-columns:1fr}}
+  @media(prefers-reduced-motion:reduce){.exampleBox summary::after{transition:none}}
   #appraiseBtn{width:100%;margin-top:12px;padding:15px;font-size:18px}
   #appraiseBtn:disabled{opacity:.55}
   .appraisal{margin-top:14px;border:2px solid rgba(255,228,94,.65);border-radius:20px;padding:14px;
@@ -796,15 +812,26 @@
         
         <div id="workshop">
           <p class="wsLead">技の内容を<b>文章で書いて</b>ね。AIが強さを鑑定して、ランクと<b>コイン価格</b>を決めるよ。<br>強い言葉ほど威力・範囲が上がるけど、価格とクールタイムも上がるよ。</p>
+          <details class="exampleBox" id="exampleBox">
+            <summary>✦ 例文を見てみる<span class="exSub">弱い〜最強・回復・変な技 11個</span></summary>
+            <div class="exampleGrid" aria-label="技の例文">
+              <button type="button" data-ex-name="ぽんっと火の玉" data-ex-text="小さな火の玉を1つ投げる"><span class="exCat">弱い</span><span class="exMeta"></span><span class="exName">ぽんっと火の玉</span></button>
+              <button type="button" data-ex-name="連鎖サンダー" data-ex-text="周りの敵に雷を落として少し止める"><span class="exCat">普通</span><span class="exMeta"></span><span class="exName">連鎖サンダー</span></button>
+              <button type="button" data-ex-name="つるつる氷結フロア" data-ex-text="地面を凍らせて敵を滑らせながら凍らせる"><span class="exCat">氷</span><span class="exMeta"></span><span class="exName">つるつる氷結フロア</span></button>
+              <button type="button" data-ex-name="毒霧モヤモヤ" data-ex-text="毒の霧を広げて敵を少しずつ弱らせる"><span class="exCat">毒</span><span class="exMeta"></span><span class="exName">毒霧モヤモヤ</span></button>
+              <button type="button" data-ex-name="レジ袋トルネード" data-ex-text="レジ袋の竜巻で敵を吹き飛ばす"><span class="exCat">コンビニ風</span><span class="exMeta"></span><span class="exName">レジ袋トルネード</span></button>
+              <button type="button" data-ex-name="賞味期限切れおにぎり爆弾" data-ex-text="賞味期限切れおにぎりを100個投げて大爆発させる"><span class="exCat">コンビニ風</span><span class="exMeta"></span><span class="exName">賞味期限切れおにぎり爆弾</span></button>
+              <button type="button" data-ex-name="深夜バイト軍団" data-ex-text="分身の軍団を召喚して、敵を攻撃させる"><span class="exCat">召喚</span><span class="exMeta"></span><span class="exName">深夜バイト軍団</span></button>
+              <button type="button" data-ex-name="巨大プリン落下" data-ex-text="巨大なプリンが空から落ちて大爆発し、敵を吹き飛ばす"><span class="exCat">変な技</span><span class="exMeta"></span><span class="exName">巨大プリン落下</span></button>
+              <button type="button" data-ex-name="光のまかない雨" data-ex-text="光の雨で体力を回復してシールドを張る"><span class="exCat">回復</span><span class="exMeta"></span><span class="exName">光のまかない雨</span></button>
+              <button type="button" data-ex-name="燃える隕石シャワー" data-ex-text="空から燃える隕石を何個も落として、周りの敵を大爆発で吹き飛ばす"><span class="exCat">強い</span><span class="exMeta"></span><span class="exName">燃える隕石シャワー</span></button>
+              <button type="button" data-ex-name="星喰いブラックホール" data-ex-text="巨大なブラックホールで敵全部を吸い込み、時間を止めて星ごと大爆発させる"><span class="exCat">最強級</span><span class="exMeta"></span><span class="exName">星喰いブラックホール</span></button>
+            </div>
+            <p class="exampleHint">タップすると技名と内容が入力欄に入るよ。そのまま鑑定しても、言葉を書き換えて強く・安くしてもOK。右上の数字は鑑定ランクと価格の目安だよ。</p>
+          </details>
           <input class="field" id="skillName" type="text" maxlength="16" placeholder="技名（任意）例：炎獄バースト" autocomplete="off" aria-label="技名">
           <textarea class="field" id="skillText" maxlength="120" rows="3" placeholder="技の内容を書いてね。例：巨大な炎の竜巻で敵を吹き飛ばしながら燃やす" aria-label="技の内容"></textarea>
           <div class="wsMeta"><span id="skillCharCount">0 / 120文字</span><span>炎・雷・隕石・回復・時間停止…言葉で効果が変わる</span></div>
-          <div class="exampleRow" aria-label="技の例">
-            <button type="button" data-ex-name="ぽんっと火の玉" data-ex-text="小さな火の玉をぽんっと出して、少しだけ燃やす">弱い例</button>
-            <button type="button" data-ex-name="連鎖サンダー" data-ex-text="雷が敵から敵へ連鎖して跳ね回り、感電させる">中くらいの例</button>
-            <button type="button" data-ex-name="終焉メテオレイン" data-ex-text="画面全体に巨大な隕石の雨を降らせて大爆発させ、敵を吹き飛ばす">強い例</button>
-            <button type="button" data-ex-name="まかない回復" data-ex-text="温かい光でHPを回復して、シールドで守る">回復の例</button>
-          </div>
           <button class="bigbtn" id="appraiseBtn">✦ AI鑑定する</button>
           <div id="appraisalBox" hidden></div>
           <p id="skillMsg" role="status" aria-live="polite"></p>
@@ -4629,10 +4656,18 @@ function bindSkillWorkshop(){
   var chips=document.querySelectorAll("[data-ex-text]");
   for(var i=0;i<chips.length;i++){
     (function(chip){
+      /* チップ右上のランク・価格は鑑定エンジンでその場で計算する（文面とズレない） */
+      var meta=chip.querySelector(".exMeta");
+      if(meta){
+        var ap=appraiseSkill(chip.dataset.exName||"",chip.dataset.exText||"");
+        meta.textContent=ap.rank+"・"+fmt(ap.price)+"コイン";
+      }
       chip.onclick=function(){
         nameEl.value=chip.dataset.exName||"";
         textEl.value=chip.dataset.exText||"";
         clearAppraisal();updateSkillCharCount();audio();tone(880,.08,"triangle",.06);
+        var box=$("exampleBox");if(box)box.open=false;
+        skillMsg("例文を入れたよ。そのまま「AI鑑定する」を押してみて。書き換えてもOKだよ。");
       };
     })(chips[i]);
   }
