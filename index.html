@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
-<meta name="build" content="2026-12-17-input-fix1" />
+<meta name="build" content="2026-12-17-skill-workshop1" />
 <script>
 /* iPhoneのピンチ／ダブルタップ拡大を全画面で抑止する。
    縦スクロール・ドラッグ移動・ボタン・入力欄は通常どおり使えるよう、
@@ -595,6 +595,84 @@
     font-size:16px!important;touch-action:pan-y;
     user-select:text;-webkit-user-select:text;
   }
+
+  /* ---------- 技工房（自作技） ---------- */
+  #workshop{text-align:left;max-width:560px;margin:0 auto}
+  .wsLead{color:#c3cfff;font-weight:700;font-size:13.5px;line-height:1.55;margin:2px 0 10px;text-align:center}
+  .wsLead b{color:#ffe45e}
+  #skillName,#skillText{width:100%;margin-top:8px}
+  #skillText{min-height:76px;resize:vertical;line-height:1.5}
+  .wsMeta{display:flex;justify-content:space-between;gap:8px;color:#9fd8ff;font-size:11.5px;font-weight:700;margin:5px 2px 0}
+  .exampleRow{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0 2px}
+  .exampleRow button{border:1.5px solid rgba(255,255,255,.28);background:rgba(10,16,52,.85);border-radius:12px;padding:8px 11px;font-weight:800;font-size:12.5px;min-height:38px}
+  .exampleRow button:active{transform:scale(.97)}
+  #appraiseBtn{width:100%;margin-top:12px;padding:15px;font-size:18px}
+  #appraiseBtn:disabled{opacity:.55}
+  .appraisal{margin-top:14px;border:2px solid rgba(255,228,94,.65);border-radius:20px;padding:14px;
+    background:linear-gradient(180deg,rgba(38,28,86,.92),rgba(10,16,52,.94));box-shadow:0 0 26px rgba(255,210,60,.18)}
+  .appraisal.scanning{text-align:center;color:#9fd8ff;font-weight:800;padding:22px 14px}
+  .scanDots{display:inline-block;animation:scanPulse .5s infinite alternate}
+  @keyframes scanPulse{from{opacity:.25}to{opacity:1}}
+  .apHead{display:flex;align-items:center;gap:12px}
+  .apRank{flex:0 0 64px;width:64px;height:64px;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    font-size:24px;font-weight:800;color:#141033;line-height:1}
+  .apRank small{font-size:9.5px;letter-spacing:.08em;margin-top:3px}
+  .apHead h3{margin:0;font-size:19px;line-height:1.3;word-break:break-word}
+  .apHead p{margin:3px 0 0;color:#c3cfff;font-size:12.5px;font-weight:700;line-height:1.45}
+  .apStats{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:12px}
+  .apStats div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:13px;padding:8px 4px;text-align:center}
+  .apStats b{display:block;font-size:15.5px;color:#ffe45e}
+  .apStats span{font-size:10.5px;color:#9fd8ff;font-weight:800}
+  .tagRow{display:flex;flex-wrap:wrap;gap:6px;margin-top:11px}
+  .skillTag{border:1.5px solid rgba(255,255,255,.3);border-radius:999px;padding:4px 10px;font-size:11.5px;font-weight:800;background:rgba(255,255,255,.07)}
+  .apComment{margin:11px 0 0;color:#e6ebff;font-size:13px;font-weight:700;line-height:1.55}
+  .apPrice{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:13px;flex-wrap:wrap}
+  .apPrice .price{font-size:22px;font-weight:800;color:#ffe45e}
+  .apPrice .price small{display:block;font-size:11px;color:#9fd8ff}
+  #buySkillBtn{padding:13px 22px;font-size:16.5px}
+  #buySkillBtn:disabled{opacity:.5}
+  #skillMsg{min-height:20px;text-align:center;color:#ffe45e;font-weight:800;font-size:13.5px;margin:10px 0 0}
+  #skillCollectionJump{width:100%;margin-top:6px}
+  .skillCard .skillText{color:#aebcf5;font-size:11.5px;line-height:1.5;word-break:break-word}
+  .skillExp{height:9px;background:rgba(255,255,255,.14);border-radius:99px;overflow:hidden;margin:8px 0 5px}
+  .skillExp i{display:block;height:100%;background:linear-gradient(90deg,#22e6c8,#ffe45e);border-radius:99px}
+  .skillMeta{font-size:11.5px;color:#c3cfff;font-weight:700;line-height:1.55}
+  .skillMeta b{color:#7CFC9B}
+  .skillBtnsRow{display:flex;gap:7px;margin-top:9px}
+  .skillBtnsRow .equip{margin-top:0;flex:1}
+  .skillDel{flex:0 0 52px;border:1.5px solid rgba(255,120,150,.55);background:rgba(255,92,122,.12);color:#ffb3c2;
+    border-radius:12px;font-weight:800;font-size:12.5px;min-height:44px}
+  .skillDel.confirm{background:#ff5c7a;color:#fff;border-color:#ff5c7a}
+  #overSkillResult{margin-top:12px;text-align:left}
+  #overSkillResult:empty{display:none}
+  .runSkill{background:rgba(255,255,255,.08);border:1.5px solid rgba(255,228,94,.45);border-radius:15px;padding:10px 12px;margin-top:8px}
+  .runSkill h4{margin:0 0 3px;font-size:15px}
+  .runSkill p{margin:0;color:#c3cfff;font-size:12px;font-weight:700;line-height:1.5}
+  /* プレイ中の自作技ボタン（左下・角丸四角） */
+  #skillBtns{position:absolute;left:10px;bottom:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    display:flex;gap:9px;z-index:6}
+  .skillBtn{pointer-events:auto;position:relative;width:66px;height:66px;border-radius:19px;overflow:hidden;
+    border:2px solid rgba(255,255,255,.55);background:rgba(8,12,38,.78);backdrop-filter:blur(5px);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:4px 2px}
+  .skillBtn .sIcon{font-size:19px;font-weight:800;line-height:1.05}
+  .skillBtn .sName{font-size:10px;font-weight:800;line-height:1.15;max-width:60px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .skillBtn .sLv{font-size:9.5px;font-weight:800;color:#ffe45e;line-height:1.1}
+  .skillBtn .cdFill{position:absolute;left:0;right:0;bottom:0;height:0%;background:rgba(5,8,30,.72);pointer-events:none}
+  .skillBtn .cdNum{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+    font-size:19px;font-weight:800;color:#fff;text-shadow:0 2px 5px rgba(0,0,0,.8);pointer-events:none}
+  .skillBtn.ready{box-shadow:0 0 18px rgba(255,228,94,.55)}
+  .skillBtn:active{transform:scale(.94)}
+  #skillBanner{position:absolute;left:0;right:0;top:23%;text-align:center;pointer-events:none;z-index:6;
+    opacity:0;transform:scale(.92);transition:opacity .16s,transform .16s;padding:0 16px}
+  #skillBanner.on{opacity:1;transform:scale(1)}
+  #skillBanner .bName{display:inline-block;font-size:clamp(22px,6.4vw,34px);font-weight:800;line-height:1.2;
+    text-shadow:0 0 22px rgba(255,228,94,.75),0 3px 0 rgba(0,0,0,.45);word-break:break-word}
+  #skillBanner .bSub{display:block;font-size:13px;font-weight:800;color:#ffe45e;text-shadow:0 2px 5px rgba(0,0,0,.7);margin-top:2px}
+  @media(max-width:560px){
+    .apStats{grid-template-columns:repeat(2,1fr)}
+    .skillBtn{width:60px;height:60px;border-radius:17px}
+  }
+  @media(prefers-reduced-motion:reduce){.scanDots{animation:none}#skillBanner{transition:none}}
 </style>
 </head>
 <body>
@@ -621,6 +699,8 @@
     <div id="build" aria-hidden="true"></div>
     <div id="combo"><small>COMBO</small><span id="comboNum">0</span></div>
     <button id="feverBtn" aria-label="必殺フィーバー"><span class="ffill" id="feverFill"></span><span class="flab" id="feverLab">必殺<br>0%</span></button>
+    <div id="skillBtns"></div>
+    <div id="skillBanner" aria-hidden="true"><span class="bName" id="skillBannerName"></span><span class="bSub" id="skillBannerSub"></span></div>
     <div id="hint">ドラッグで移動！ 広いエリアを逃げ回ろう</div>
     <div id="toast"></div>
   </div>
@@ -663,23 +743,23 @@
               <span class="goLink">店員一覧・入手方法 ›</span>
             </span>
           </button>
-          <button class="equipCard" id="homeWeaponCard" aria-label="武器一覧を見る">
-            <span class="face" id="heroWeaponFace">木</span>
+          <button class="equipCard" id="homeWeaponCard" aria-label="自作技コレクションを見る">
+            <span class="face" id="heroWeaponFace">✎</span>
             <span>
-              <span class="kind">装備中の武器</span>
-              <h3><span id="heroWeaponName">見習いの木刀</span><span class="rar N" id="heroWeaponRar">N</span></h3>
-              <p><span id="heroWeaponLv">Lv.1</span>・<span class="pow" id="heroWeaponPow"></span></p>
-              <span class="goLink">武器一覧・戦闘力 ›</span>
+              <span class="kind">装備中の自作技（最大2つ）</span>
+              <h3><span id="heroWeaponName">まだ技がない</span><span class="rar N" id="heroWeaponRar">-</span></h3>
+              <p><span id="heroWeaponLv">技工房で作ろう</span>・<span class="pow" id="heroWeaponPow"></span></p>
+              <span class="goLink">自作技・熟練度 ›</span>
             </span>
           </button>
         </div>
         <div class="quickLinks">
+          <button id="homeWeaponGachaBtn">✎ 技工房で技を作る<small>文章を書いてAI鑑定→コインで購入</small></button>
           <button id="homeCharGachaBtn">店員ガチャでGET<small>1回 150コイン／宝石15個</small></button>
-          <button id="homeWeaponGachaBtn">武器ガチャ<small>全1000種・LR/UR入り・1回100コイン</small></button>
         </div>
         <div class="homeStats">
           <div class="stat"><b id="hsStage">0/18</b><span>クリア済み</span></div>
-          <div class="stat"><b id="hsChar">1/1000</b><span>武器</span></div>
+          <div class="stat"><b id="hsChar">0</b><span>自作技</span></div>
           <div class="stat"><b id="hsStaff">1/12</b><span>店員</span></div>
           <div class="stat"><b id="hsBest">0</b><span>ベスト</span></div>
         </div>
@@ -694,9 +774,9 @@
           <div class="rules">
             <div class="rule"><div class="ic">☝</div><p>ドラッグで移動<br><span>攻撃は自動</span></p></div>
             <div class="rule"><div class="ic">◆</div><p>宝石を集めて<br><span>レベルアップ</span></p></div>
-            <div class="rule"><div class="ic">¥</div><p>コインで<br><span>ガチャを引く</span></p></div>
+            <div class="rule"><div class="ic">✎</div><p>文章で技を作り<br><span>AI鑑定で買う</span></p></div>
           </div>
-          <p class="fine">PCは WASD / 矢印キーでも移動OK。エリアは画面よりずっと広いよ。右下のミニマップで自分の位置を確認してね。敵を倒すと右下の「必殺」ゲージがたまって、満タンでタップすると画面の敵を吹き飛ばせるよ。宝箱を拾うとイベント選択が出ることもあるよ。強化の一覧は一時停止画面で見られるよ。店員は「店員ガチャ」、武器は全1000種の「武器ガチャ」で手に入るよ（LR/UR入り、天井・新規救済あり）。ダブるとレベルアップ（最大Lv.5）。武器一覧は検索・絞り込み・40種ずつの表示で探せるよ。</p>
+          <p class="fine">PCは WASD / 矢印キーでも移動OK。エリアは画面よりずっと広いよ。右下のミニマップで自分の位置を確認してね。敵を倒すと右下の「必殺」ゲージがたまって、満タンでタップすると画面の敵を吹き飛ばせるよ。宝箱を拾うとイベント選択が出ることもあるよ。強化の一覧は一時停止画面で見られるよ。技は「技工房」で文章を書いて作るよ。AIが文章の強さを鑑定してランク（F〜SSS）とコイン価格を決めるから、強い言葉ほど強くて高い技になる。買った技は2つまで装備できて、プレイ中は左下のボタンで発動。使って倒すほど熟練度がたまってLv.100まで「極めて」いけるよ（節目で追加強化あり）。店員は「店員ガチャ」で手に入るよ。</p>
         </details>
       </div>
 
@@ -707,13 +787,30 @@
       </div>
 
       <div class="page" id="page-gacha" hidden>
-        <h2 class="pageTitle" style="text-align:center">ガチャ</h2>
+        <h2 class="pageTitle" style="text-align:center" id="gachaTitle">技工房</h2>
         <div class="gachaSeg">
-          <button id="segWeapon" class="on">⚔ 武器ガチャ<small>全1000種・1回100コイン</small></button>
+          <button id="segWeapon" class="on">✎ 技工房<small>文章で技を作る・AI鑑定</small></button>
           <button id="segChar">店員ガチャ<small>全12人・1回150コイン</small></button>
         </div>
         <p class="pageSub" id="gachaSub" style="text-align:center"></p>
-        <div class="gachaWrap">
+        
+        <div id="workshop">
+          <p class="wsLead">技の内容を<b>文章で書いて</b>ね。AIが強さを鑑定して、ランクと<b>コイン価格</b>を決めるよ。<br>強い言葉ほど威力・範囲が上がるけど、価格とクールタイムも上がるよ。</p>
+          <input class="field" id="skillName" type="text" maxlength="16" placeholder="技名（任意）例：炎獄バースト" autocomplete="off" aria-label="技名">
+          <textarea class="field" id="skillText" maxlength="120" rows="3" placeholder="技の内容を書いてね。例：巨大な炎の竜巻で敵を吹き飛ばしながら燃やす" aria-label="技の内容"></textarea>
+          <div class="wsMeta"><span id="skillCharCount">0 / 120文字</span><span>炎・雷・隕石・回復・時間停止…言葉で効果が変わる</span></div>
+          <div class="exampleRow" aria-label="技の例">
+            <button type="button" data-ex-name="ぽんっと火の玉" data-ex-text="小さな火の玉をぽんっと出して、少しだけ燃やす">弱い例</button>
+            <button type="button" data-ex-name="連鎖サンダー" data-ex-text="雷が敵から敵へ連鎖して跳ね回り、感電させる">中くらいの例</button>
+            <button type="button" data-ex-name="終焉メテオレイン" data-ex-text="画面全体に巨大な隕石の雨を降らせて大爆発させ、敵を吹き飛ばす">強い例</button>
+            <button type="button" data-ex-name="まかない回復" data-ex-text="温かい光でHPを回復して、シールドで守る">回復の例</button>
+          </div>
+          <button class="bigbtn" id="appraiseBtn">✦ AI鑑定する</button>
+          <div id="appraisalBox" hidden></div>
+          <p id="skillMsg" role="status" aria-live="polite"></p>
+          <button class="subbtn" id="skillCollectionJump">作った技を見る（装備は2つまで・熟練Lv.100まで）</button>
+        </div>
+        <div class="gachaWrap" id="gachaWrap" hidden>
           <div class="machine" id="machine">
             <div class="dome" id="dome"></div>
             <div class="machineBody"><div class="slot" id="machineSlot">？</div><div class="knob"></div></div>
@@ -729,40 +826,39 @@
       </div>
 
       <div class="page" id="page-char" hidden>
-        <h2 class="pageTitle">店員と武器</h2>
+        <h2 class="pageTitle">自作技と店員</h2>
         <div class="infoBanner">
           <b>店員のGET方法：</b>下のボタンから「店員ガチャ」を引くと手に入るよ（1回 <b>150コイン／宝石15個</b>、10回 1,350コイン／宝石135個）。
           排出率は SSR 3%／SR 12%／R 30%／N 55%。ダブるとその店員がレベルアップ（最大Lv.5）、Lv.5のダブりは60コイン返還。
           未所持の店員カードの「店員ガチャでGET」からも引けるよ。
           <button class="miniBtn primary" id="charGachaJump">店員ガチャを引く（150コイン）</button>
         </div>
-        <div class="secHead" style="margin-top:2px"><h3>店員</h3><span id="charCount"></span></div>
-        <div class="charGrid" id="charGrid"></div>
-        <div class="secHead"><h3>武器</h3><span id="weaponCount"></span></div>
-        <p class="pageSub" style="margin-bottom:9px">全1000種（LR 5／UR 15／SSR 60／SR 140／R 300／N 480）。SSRは同レベルSRの約4倍の火力。検索・絞り込みで探して、40種ずつ表示するよ。</p>
+        <div class="secHead"><h3>自作技</h3><span id="weaponCount"></span></div>
+        <p class="pageSub" style="margin-bottom:9px">技工房で作った技のコレクション。最大2つまで装備できて、使って倒すほど熟練度がたまりLv.100まで極められるよ。Lv.10／25／50／75／100で追加強化が入るよ。</p>
         <div class="weaponTools">
-          <input class="field" id="weaponSearch" type="search" placeholder="武器名・属性・特殊効果で検索" autocomplete="off" aria-label="武器を検索">
-          <select class="field" id="weaponSort" aria-label="武器の並び順">
-            <option value="power">戦闘力順</option>
-            <option value="rarity">レアリティ順</option>
-            <option value="level">所持Lv順</option>
+          <input class="field" id="weaponSearch" type="search" placeholder="技名・内容・属性で検索" autocomplete="off" aria-label="自作技を検索">
+          <select class="field" id="weaponSort" aria-label="自作技の並び順">
+            <option value="power">威力順</option>
+            <option value="level">熟練Lv順</option>
+            <option value="price">価格順</option>
             <option value="name">名前順</option>
           </select>
         </div>
         <div class="filterRow" id="weaponFilter">
           <button data-filter="all" class="on">すべて</button>
-          <button data-filter="LR">LR</button>
-          <button data-filter="UR">UR</button>
-          <button data-filter="SSR">SSR</button>
-          <button data-filter="SR">SR</button>
-          <button data-filter="R">R</button>
-          <button data-filter="N">N</button>
-          <button data-filter="owned">所持のみ</button>
+          <button data-filter="equipped">装備中</button>
+          <button data-filter="SSS">SSS</button>
+          <button data-filter="SS">SS</button>
+          <button data-filter="S">S</button>
+          <button data-filter="A">A</button>
+          <button data-filter="low">B以下</button>
         </div>
         <p class="weaponResult" id="weaponResultCount"></p>
         <div class="charGrid" id="weaponGrid"></div>
         <button class="subbtn weaponMore" id="weaponMoreBtn" hidden>もっと見る</button>
-      </div>
+      <div class="secHead" style="margin-top:2px"><h3>店員</h3><span id="charCount"></span></div>
+        <div class="charGrid" id="charGrid"></div>
+        </div>
 
       <div class="page" id="page-admin" data-theme="pink" hidden>
         <h2 class="pageTitle">管理者画面</h2>
@@ -818,7 +914,7 @@
             </div>
             <div class="grantSection" id="adminWeaponGrant">
               <div class="grantHead">
-                <h4>武器を付与</h4>
+                <h4>武器を付与（通常攻撃）</h4>
                 <span id="adminWeaponOwnedCount">所有 -/1000種</span>
               </div>
               <p class="grantSteps">①武器を検索 → ②武器を選ぶ → ③付与レベルを選ぶ → ④確認して付与。所有済みの武器はレベルが下がらず、指定レベル以下なら現在のレベルのままです。</p>
@@ -884,7 +980,7 @@
               <div class="rateCard"><b style="color:#5b6b9e">N</b><span>54.5%</span></div>
             </div>
             <p id="adminRates" style="margin-top:10px"></p>
-            <p style="margin-top:6px">上は武器ガチャの排出率（店員はSSR3%／SR12%／R30%／N55%）。武器はSSR以上80回・UR以上300回・新規25回で天井／救済が発動します。10連はR以上1つ確定（プレイヤーLv.3解放）。ダブりはレベルアップ（最大Lv.5）、Lv.MAXダブりは武器がレアリティ別返還（N20〜LR1000コイン）、店員60コイン返還。SSR武器は同レベルSRの約4倍の戦闘力です。</p>
+            <p style="margin-top:6px">技は武器ガチャではなく「技工房」で文章を書いて作る方式になりました。AI鑑定（端末内の決定的な鑑定エンジン）が文章の意味語・規模語・効果語からランクF〜SSSとコイン価格を決め、同じ文章は同じ価格になります。買った技は2つまで装備でき、熟練度でLv.100まで育ちます。上は旧武器のレアリティ内訳（通常攻撃と管理者付与用）。店員ガチャはSSR3%／SR12%／R30%／N55%、10連はR以上1つ確定（プレイヤーLv.3解放）、Lv.5ダブりは60コイン返還です。</p>
           </div>
         </div>
 
@@ -935,7 +1031,7 @@
       <nav class="nav" id="homeNav">
         <button data-tab="home" class="on"><span class="nic">⌂</span>ホーム</button>
         <button data-tab="stage"><span class="nic">▶</span>ステージ</button>
-        <button data-tab="gacha"><span class="nic">◉</span>ガチャ<span class="dot" id="gachaDot" hidden></span></button>
+        <button data-tab="gacha"><span class="nic">✎</span>技工房<span class="dot" id="gachaDot" hidden></span></button>
         <button data-tab="char"><span class="nic">⚔</span>装備</button>
         <button data-tab="admin" id="adminNavBtn" hidden><span class="nic">⚙</span>管理</button>
       </nav>
@@ -1026,6 +1122,7 @@
         <div class="stat"><b id="stTime">0秒</b><span>生存時間</span></div>
       </div>
       <div class="best" id="overBest"></div>
+      <div id="overSkillResult"></div>
       <div class="btnrow">
         <button class="bigbtn" id="nextBtn" hidden>▶ つぎのステージ</button>
         <button class="bigbtn" id="retryBtn">↻ あと1回だけ！</button>
@@ -1033,7 +1130,7 @@
       <div class="btnrow">
         <button class="subbtn" id="endlessBtn" hidden>このまま無限勤務</button>
         <button class="subbtn" id="homeBtn">ホームへ</button>
-        <button class="subbtn" id="overGachaBtn">ガチャを引く</button>
+        <button class="subbtn" id="overGachaBtn">✎ 技工房へ</button>
       </div>
     </div>
   </div>
@@ -1046,7 +1143,7 @@
 /* ============================================================
    深夜2時のコンビニ・サバイバル v2
    ・画面よりずっと広いワールドをカメラが追うサバイバル
-   ・ステージ18個（ギミック・ボス技・敵構成が全部違う）/ ホーム / 武器1000種（既存37種＋生成963種、LR/UR入り）・店員12人のガチャ / 必殺フィーバー・宝箱イベント・ミッション / コレクション
+   ・ステージ18個（ギミック・ボス技・敵構成が全部違う）/ ホーム / 技工房（文章で自作技を作りAI鑑定の価格で購入、2つ装備、熟練Lv.100まで育成）・店員12人のガチャ / 必殺フィーバー・宝箱イベント・ミッション / コレクション
    ・成長はゆっくりめ。カード1枚で無双はできないバランス
    ・アカウント: Firebase Auth + Firestore（ゲーム専用プロジェクト
      konbini-survival に接続済み。ゲストはこの端末にローカルセーブ、
@@ -1461,13 +1558,234 @@ function combatPower(w,lv){
     *Math.sqrt(b.range*b.area)*(1+sp)
     *(1+b.xp*.4+b.magnet*.2+b.speed*.3+b.hp*.001));
 }
+
+/* ---------- 自作技（技工房）: 文章をAI鑑定して価格を決める ----------
+   外部AI APIキーを単一HTMLに埋め込まないため、鑑定は端末内で行う。
+   文章の意味語（属性・効果）・規模語・数字を読み取る決定的なエンジンで、
+   同じ文章は必ず同じランク・同じ価格になる（再鑑定で安くできない）。
+   強い言葉ほど威力・範囲が上がるが、価格は指数的に、CTも長くなる。 */
+var SKILL_MAX=40,SKILL_TEXT_MAX=120,SKILL_NAME_MAX=16,SKILL_LV_MAX=100;
+var SKILL_ELEMS=[
+ {id:"fire",label:"炎",icon:"炎",color:"#ff8a3d",effect:"burn",words:["炎","火","燃","マグマ","溶岩","太陽","灼熱","火山","フレイム","バーニング"]},
+ {id:"ice",label:"氷",icon:"氷",color:"#a5f3fc",effect:"freeze",words:["氷","凍","吹雪","絶対零度","雪","霜","ブリザード","フリーズ"]},
+ {id:"thunder",label:"雷",icon:"雷",color:"#ffe45e",effect:"chain",words:["雷","電撃","稲妻","感電","落雷","サンダー","ボルト"]},
+ {id:"dark",label:"闇",icon:"闇",color:"#c084fc",effect:"poison",words:["闇","影","呪","死","冥","ダーク","シャドウ","悪魔"]},
+ {id:"light",label:"光",icon:"光",color:"#fff3b0",effect:null,words:["光","聖","天使","神聖","輝","ホーリー","シャイン"]},
+ {id:"poison",label:"毒",icon:"毒",color:"#7CFC9B",effect:"poison",words:["毒","瘴気","腐","ポイズン","ベノム"]},
+ {id:"water",label:"水",icon:"水",color:"#5cc8ff",effect:"knockback",words:["水","波","津波","洪水","海","アクア","ウォーター"]},
+ {id:"wind",label:"風",icon:"風",color:"#9ef2c8",effect:"knockback",words:["風","嵐","竜巻","突風","トルネード","ハリケーン"]},
+ {id:"earth",label:"地",icon:"地",color:"#ffb03a",effect:"knockback",words:["地震","岩","大地","地割れ","アース"]}
+];
+var SKILL_EFFECT_DEFS=[
+ {id:"explosion",label:"大爆発",score:10,words:["爆発","爆裂","起爆","バースト","ボム","爆弾"]},
+ {id:"meteor",label:"隕石",score:14,words:["隕石","流星","メテオ","星が降","星を落"]},
+ {id:"blackhole",label:"ブラックホール",score:18,words:["ブラックホール","重力","特異点","事象の地平線"]},
+ {id:"beam",label:"ビーム",score:12,words:["ビーム","光線","レーザー","砲撃","キャノン","波動砲"]},
+ {id:"rain",label:"降り注ぐ雨",score:12,words:["雨","降り注","降らせる","シャワー","レイン"]},
+ {id:"heal",label:"回復",score:8,words:["回復","治癒","治す","ヒール","まかない","元気になる"]},
+ {id:"shield",label:"シールド",score:8,words:["シールド","バリア","結界","守る","防御","ガード"]},
+ {id:"timestop",label:"時間停止",score:20,words:["時間停止","時を止","時間を止","時止め","タイムストップ","時間を操"]},
+ {id:"summon",label:"召喚",score:12,words:["召喚","分身","軍団","仲間を呼","使い魔","サモン"]},
+ {id:"chain",label:"連鎖",score:9,words:["連鎖","跳ね回","跳ねる","チェーン","伝播"]},
+ {id:"freeze",label:"凍結",score:7,words:["凍結","凍らせる","固める","フリーズ"]},
+ {id:"burn",label:"燃焼",score:6,words:["燃やす","燃える","焼き尽く","炎上","バーニング"]},
+ {id:"poison",label:"毒ダメージ",score:7,words:["毒","瘴気","腐らせる","ポイズン"]},
+ {id:"vacuum",label:"吸い込み",score:10,words:["吸い込","吸い寄せ","引き寄せ","吸収","渦"]},
+ {id:"knockback",label:"吹き飛ばし",score:5,words:["吹き飛ば","吹っ飛ば","なぎ払","押し流","ノックバック"]},
+ {id:"pierce",label:"貫通",score:5,words:["貫通","貫く","突き抜け","ピアース"]},
+ {id:"homing",label:"追尾",score:5,words:["追尾","追いかける","ホーミング","自動で狙"]}
+];
+var SKILL_SCALE_WORDS=[
+ {score:-7,words:["小さな","小さい","ちょっと","少しだけ","そっと","弱い","ぽんっと","ぺち","水鉄砲","豆鉄砲","かわいい"]},
+ {score:6,words:["大きい","大きな","でかい","強力","激しい","猛烈"]},
+ {score:12,words:["巨大","超巨大","特大","圧倒的","壊滅的"]},
+ {score:18,words:["画面全体","全体攻撃","全方向","周囲全部","敵全部","全員"]},
+ {score:16,words:["全滅","一掃","殲滅","消し飛ば","消滅"]},
+ {score:10,words:["破壊","滅ぼす","粉砕","崩壊","終焉"]},
+ {score:14,words:["伝説","究極","最強","無敵","絶対"]},
+ {score:16,words:["神","天罰","神罰","聖なる裁き"]},
+ {score:22,words:["即死","一撃必殺","瞬殺","一瞬で倒"]},
+ {score:24,words:["世界","地球","惑星"]},
+ {score:30,words:["宇宙","銀河","星系","次元"]},
+ {score:26,words:["無限","永遠","無数","無限大"]},
+ {score:8,words:["百","千","万","億"]}
+];
+var SKILL_RANKS=[
+ {rank:"SSS",min:96,color:"#ff2e63"},{rank:"SS",min:82,color:"#ff8a3d"},
+ {rank:"S",min:68,color:"#ffe45e"},{rank:"A",min:55,color:"#c084fc"},
+ {rank:"B",min:42,color:"#5cc8ff"},{rank:"C",min:30,color:"#7CFC9B"},
+ {rank:"D",min:20,color:"#9ef2c8"},{rank:"E",min:12,color:"#c3cfff"},
+ {rank:"F",min:0,color:"#9aa7d9"}
+];
+function skillRankOf(score){
+  for(var i=0;i<SKILL_RANKS.length;i++)if(score>=SKILL_RANKS[i].min)return SKILL_RANKS[i];
+  return SKILL_RANKS[SKILL_RANKS.length-1];
+}
+function skillHash(str){
+  var h=2166136261;
+  for(var i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619)}
+  return (h>>>0).toString(36);
+}
+function normalizeSkillText(t){
+  return String(t==null?"":t).replace(/\s+/g," ").trim().slice(0,SKILL_TEXT_MAX);
+}
+function appraiseSkill(name,text){
+  name=String(name==null?"":name).replace(/\s+/g," ").trim().slice(0,SKILL_NAME_MAX);
+  text=normalizeSkillText(text);
+  var all=(name+" "+text);
+  var score=6,found=[],elems=[],effects=[],effectIds={};
+  SKILL_ELEMS.forEach(function(el){
+    var hit=el.words.some(function(w){return all.indexOf(w)>=0});
+    if(hit){elems.push(el);found.push(el.label+"属性")}
+  });
+  if(elems.length)score+=8+Math.min(elems.length-1,2)*4;
+  SKILL_EFFECT_DEFS.forEach(function(def){
+    var hit=def.words.some(function(w){return all.indexOf(w)>=0});
+    if(hit&&!effectIds[def.id]){effectIds[def.id]=true;effects.push(def);score+=def.score;found.push(def.label)}
+  });
+  elems.forEach(function(el){
+    if(el.effect&&!effectIds[el.effect]){
+      var def=null;
+      SKILL_EFFECT_DEFS.forEach(function(d){if(d.id===el.effect)def=d});
+      if(def){effectIds[def.id]=true;effects.push(def)}
+    }
+  });
+  var scaleHits=[];
+  SKILL_SCALE_WORDS.forEach(function(g){
+    var hit=g.words.filter(function(w){return all.indexOf(w)>=0});
+    if(hit.length){score+=g.score;scaleHits.push(hit[0])}
+  });
+  /* 数字が大きいほど強い（対数で頭打ち。再鑑定でも同じ） */
+  var nums=all.match(/[0-9]+(?:\.[0-9]+)?/g),maxNum=0;
+  if(nums)nums.forEach(function(n){maxNum=Math.max(maxNum,parseFloat(n)||0)});
+  if(maxNum>=3)score+=clamp(Math.log(maxNum+1)/Math.log(10)*7,0,26);
+  /* 具体的に書くほど少し強くなる（文字数だけの水増しは頭打ち） */
+  var uniq={};for(var i=0;i<text.length;i++)uniq[text[i]]=true;
+  score+=clamp(Object.keys(uniq).length/9,0,8);
+  score=Math.round(clamp(score,1,120));
+  var rankInfo=skillRankOf(score);
+  var power=Math.min(60,1.7*Math.exp(score*.038));
+  var radius=Math.round(clamp(95+score*3.2,90,520));
+  var cd=Math.round(clamp(2.8+score*.2,3,30)*10)/10;
+  var dur=Math.round(clamp(2+score*.06,2,9)*10)/10;
+  var rawPrice=25*Math.exp(score*.078);
+  var price=rawPrice<1000?Math.round(rawPrice/10)*10
+    :rawPrice<10000?Math.round(rawPrice/100)*100
+    :Math.round(rawPrice/500)*500;
+  price=clamp(price,30,99999);
+  var elem=elems[0]||null;
+  var pattern="blast";
+  if(effectIds.beam)pattern="beam";
+  else if(effectIds.meteor)pattern="meteor";
+  else if(effectIds.blackhole)pattern="blackhole";
+  else if(effectIds.rain)pattern="rain";
+  else if(effectIds.summon)pattern="summon";
+  else if(effectIds.heal||effectIds.shield||effectIds.timestop)pattern="support";
+  var damageIds=["explosion","meteor","blackhole","beam","rain","chain","freeze","burn","poison","vacuum","knockback","pierce","homing"];
+  var hasDamage=!!elem||damageIds.some(function(id){return effectIds[id]});
+  if(!name){
+    var patLabel={beam:"光線",meteor:"隕石",blackhole:"重力渦",rain:"雨",summon:"召喚",support:"守護",blast:"衝撃"}[pattern];
+    name=((elem?elem.label:"無")+(patLabel||"衝撃")+"の技").slice(0,SKILL_NAME_MAX);
+  }
+  var palette=["#ff8a3d","#5cc8ff","#c084fc","#7CFC9B","#ff8fb3","#ffe45e","#22e6c8"];
+  var color=elem?elem.color:palette[parseInt(skillHash(all),36)%palette.length];
+  var icon=elem?elem.icon:name.charAt(0)||"技";
+  var comment;
+  if(rankInfo.rank==="SSS")comment="AI鑑定：これはもう災害級。「"+(scaleHits[0]||found[0]||"その言葉")+"」の格が桁違いで、価格も相応に跳ね上がった。";
+  else if(rankInfo.rank==="SS"||rankInfo.rank==="S")comment="AI鑑定：かなり強い部類。"+(found.length?"「"+found.slice(0,3).join("・")+"」がきれいに噛み合っている。":"言葉の圧がすごい。")+"使いこなせばボス戦の切り札になる。";
+  else if(rankInfo.rank==="A"||rankInfo.rank==="B")comment="AI鑑定：実戦で頼れる強さ。"+(found.length?"「"+found.slice(0,3).join("・")+"」の組み合わせが効いている。":"")+"熟練度を上げればさらに化ける。";
+  else if(rankInfo.rank==="C"||rankInfo.rank==="D")comment="AI鑑定：手頃で使いやすい技。クールタイムが短めなので、回して熟練度を稼ぐのに向いている。";
+  else comment="AI鑑定：かわいい強さ。でも安くて連打できるから、極めれば侮れない一手になる。";
+  return {name:name,text:text,score:score,rank:rankInfo.rank,rankColor:rankInfo.color,
+    price:price,power:Math.round(power*10)/10,radius:radius,cd:cd,dur:dur,
+    elem:elem?elem.id:"none",elemLabel:elem?elem.label:"無",color:color,icon:icon,
+    effects:effects.map(function(d){return d.id}),
+    effectLabels:effects.map(function(d){return d.label}),
+    pattern:pattern,hasDamage:hasDamage,comment:comment,found:found};
+}
+/* 熟練度: 使う・当てる・倒すでEXP。Lv.100まで、称号と節目強化あり */
+function skillExpNext(lv){
+  if(lv>=SKILL_LV_MAX)return 0;
+  return Math.round(14+lv*4.5+Math.pow(lv,1.55));
+}
+function skillTitle(lv){
+  if(lv>=100)return "神域";
+  if(lv>=75)return "超極み";
+  if(lv>=50)return "極み";
+  if(lv>=35)return "達人";
+  if(lv>=20)return "熟達";
+  if(lv>=10)return "熟練";
+  if(lv>=5)return "修行中";
+  return "見習い";
+}
+function skillNextMilestone(lv){
+  var ms=[10,25,50,75,100];
+  for(var i=0;i<ms.length;i++)if(lv<ms[i])return ms[i];
+  return 0;
+}
+function skillStats(sk){
+  var lv=clamp(sk.lv||1,1,SKILL_LV_MAX);
+  var power=sk.power*(1+.012*(lv-1));
+  var radius=sk.radius*(1+.004*(lv-1));
+  var cd=sk.cd*(1-.003*(lv-1));
+  var dur=sk.dur*(1+.005*(lv-1));
+  if(lv>=10)radius*=1.10;
+  if(lv>=25)power*=1.15;
+  if(lv>=50){power*=1.25;cd*=.85}
+  if(lv>=75){dur*=1.20;radius*=1.15}
+  if(lv>=100){power*=1.50;cd*=.80}
+  return {lv:lv,power:Math.round(power*10)/10,radius:Math.round(radius),
+    cd:Math.max(1.2,Math.round(cd*10)/10),dur:Math.round(dur*10)/10,
+    title:skillTitle(lv),milestone:skillNextMilestone(lv)};
+}
+function skillById(id){
+  if(!META.customSkills)return null;
+  for(var i=0;i<META.customSkills.length;i++)if(META.customSkills[i].id===id)return META.customSkills[i];
+  return null;
+}
+function equippedSkills(){
+  return (META.equippedSkills||[]).map(skillById).filter(Boolean).slice(0,2);
+}
+function sanitizeCustomSkills(d){
+  var out=[],seen={};
+  var list=(d&&Array.isArray(d.customSkills))?d.customSkills.slice(0,SKILL_MAX):[];
+  list.forEach(function(raw){
+    if(!raw||typeof raw!=="object")return;
+    var text=normalizeSkillText(raw.text);
+    if(!text)return;
+    /* 性能は保存値ではなく文章から再鑑定して決める（改ざん・旧形式対策） */
+    var ap=appraiseSkill(raw.name,text);
+    var id=String(raw.id||"").replace(/[^a-zA-Z0-9_-]/g,"").slice(0,40);
+    if(!id||seen[id])id="sk-"+skillHash(ap.name+"|"+ap.text)+"-"+out.length;
+    seen[id]=true;
+    function num(v,max){return (typeof v==="number"&&isFinite(v))?clamp(Math.floor(v),0,max):0}
+    var lv=clamp(num(raw.lv,SKILL_LV_MAX)||1,1,SKILL_LV_MAX);
+    out.push({id:id,name:ap.name,text:ap.text,rank:ap.rank,rankColor:ap.rankColor,
+      price:ap.price,power:ap.power,radius:ap.radius,cd:ap.cd,dur:ap.dur,
+      elem:ap.elem,elemLabel:ap.elemLabel,color:ap.color,icon:ap.icon,
+      effects:ap.effects,effectLabels:ap.effectLabels,pattern:ap.pattern,hasDamage:ap.hasDamage,
+      lv:lv,exp:lv>=SKILL_LV_MAX?0:num(raw.exp,1000000),
+      uses:num(raw.uses,100000000),hits:num(raw.hits,100000000),kills:num(raw.kills,100000000)});
+  });
+  var equipped=[];
+  var eqList=(d&&Array.isArray(d.equippedSkills))?d.equippedSkills:[];
+  eqList.forEach(function(id){
+    if(equipped.length<2&&out.some(function(sk){return sk.id===id})&&equipped.indexOf(id)<0)equipped.push(id);
+  });
+  return {customSkills:out,equippedSkills:equipped};
+}
+function serializeCustomSkills(meta){
+  var clean=sanitizeCustomSkills(meta);
+  return clean;
+}
+
 /* プレイヤーレベルと称号 */
 var TITLES=[[30,"夜明けを統べる者"],[20,"伝説の深夜店員"],[16,"終焉を見届ける者"],[12,"コンビニの騎士"],
             [8,"闇夜の守護者"],[5,"夜勤戦士"],[3,"深夜の新人"],[1,"見習い店員"]];
 function titleFor(lv){for(var i=0;i<TITLES.length;i++)if(lv>=TITLES[i][0])return TITLES[i][1];return TITLES[TITLES.length-1][1]}
 function playerXpNext(lv){return 80+(lv-1)*55+Math.pow(lv-1,1.5)*10|0}
 function nextUnlockText(lv){
-  if(lv<3)return "Lv.3で「ガチャ10連」が解放されるよ";
+  if(lv<3)return "Lv.3で「店員ガチャ10連」が解放されるよ";
   if(lv<5)return "Lv.5で称号「夜勤戦士」＋宝石5個";
   if(lv<8)return "Lv.8で称号「闇夜の守護者」＋宝石5個";
   if(lv<12)return "Lv.12で称号「コンビニの騎士」＋宝石10個";
@@ -1526,7 +1844,8 @@ function defaultSave(){
   return {coins:320,gems:10,owned:{rookie:1},equipped:"rookie",unlocked:1,
           stars:{},best:0,totalKills:0,totalClears:0,gachaPulls:0,
           playerLevel:1,playerXp:0,weapons:{bokuto:1},equippedWeapon:"bokuto",missions:{},
-          weaponPitySSR:0,weaponPityUR:0,weaponPityNew:0};
+          weaponPitySSR:0,weaponPityUR:0,weaponPityNew:0,
+          customSkills:[],equippedSkills:[]};
 }
 function encodeWeaponOwnership(weapons){
   var bytes=[],levels=[],i;
@@ -1572,16 +1891,18 @@ function decodeWeaponOwnership(d){
   return weapons;
 }
 function isLegacySave(d){
-  return !!(d&&typeof d==="object"&&(!d.weaponBits||d.weapons));
+  return !!(d&&typeof d==="object"&&(!d.weaponBits||d.weapons||d.saveVersion!==3));
 }
 function serializeSave(meta){
   var enc=encodeWeaponOwnership(meta.weapons);
+  var sk=serializeCustomSkills(meta);
   return {
     coins:meta.coins,gems:meta.gems,owned:meta.owned,equipped:meta.equipped,
     unlocked:meta.unlocked,stars:meta.stars,best:meta.best,
     totalKills:meta.totalKills,totalClears:meta.totalClears,
     gachaPulls:meta.gachaPulls,playerLevel:meta.playerLevel,playerXp:meta.playerXp,
-    saveVersion:2,weaponBits:enc.weaponBits,weaponLevels:enc.weaponLevels,
+    saveVersion:3,weaponBits:enc.weaponBits,weaponLevels:enc.weaponLevels,
+    customSkills:sk.customSkills,equippedSkills:sk.equippedSkills,
     equippedWeapon:meta.equippedWeapon,missions:meta.missions,
     weaponPitySSR:clamp(meta.weaponPitySSR||0,0,WEAPON_PITY.ssr-1),
     weaponPityUR:clamp(meta.weaponPityUR||0,0,WEAPON_PITY.ur-1),
@@ -1612,6 +1933,8 @@ function sanitizeSave(d){
   s.weaponPitySSR=clamp(Math.floor(d.weaponPitySSR||0),0,WEAPON_PITY.ssr-1);
   s.weaponPityUR=clamp(Math.floor(d.weaponPityUR||0),0,WEAPON_PITY.ur-1);
   s.weaponPityNew=clamp(Math.floor(d.weaponPityNew||0),0,WEAPON_PITY.newWeapon-1);
+  var skClean=sanitizeCustomSkills(d);
+  s.customSkills=skClean.customSkills;s.equippedSkills=skClean.equippedSkills;
   if(d.missions&&typeof d.missions==="object"){
     Object.keys(d.missions).slice(0,40).forEach(function(k){
       if(d.missions[k])s.missions[String(k).slice(0,32)]=1;
@@ -1651,13 +1974,15 @@ var MISSIONS=[
  {id:"stage12",  name:"STAGE 12までクリアする", goal:12,   get:function(){return Object.keys(META.stars).length},reward:{coins:1500,gems:20}},
  {id:"stage18",  name:"全18ステージ制覇！",     goal:18,   get:function(){return Object.keys(META.stars).length},reward:{coins:5000,gems:80}},
  {id:"stars30",  name:"星を合計30個あつめる",   goal:30,   get:totalStars,                                 reward:{coins:1200,gems:15}},
- {id:"gacha10",  name:"ガチャを10回まわす",     goal:10,   get:function(){return META.gachaPulls},        reward:{coins:300}},
- {id:"gacha50",  name:"ガチャを50回まわす",     goal:50,   get:function(){return META.gachaPulls},        reward:{gems:20}},
- {id:"weapon15", name:"武器を15種あつめる",     goal:15,   get:function(){return weaponOwnedCount()},reward:{coins:1000,gems:10}},
- {id:"weapon37", name:"武器を37種あつめる",     goal:37,   get:function(){return weaponOwnedCount()},reward:{coins:5000,gems:60}},
- {id:"weapon100",name:"武器を100種あつめる",    goal:100,  get:function(){return weaponOwnedCount()},reward:{coins:8000,gems:80}},
- {id:"weapon300",name:"武器を300種あつめる",    goal:300,  get:function(){return weaponOwnedCount()},reward:{coins:20000,gems:200}},
- {id:"weapon1000",name:"武器を全1000種コンプリート",goal:1000,get:function(){return weaponOwnedCount()},reward:{coins:100000,gems:1000}},
+ {id:"gacha10",  name:"店員ガチャを10回まわす", goal:10,   get:function(){return META.gachaPulls},        reward:{coins:300}},
+ {id:"gacha50",  name:"店員ガチャを50回まわす", goal:50,   get:function(){return META.gachaPulls},        reward:{gems:20}},
+ {id:"skill1",   name:"技工房で自作技を1個作る",goal:1,    get:function(){return (META.customSkills||[]).length},reward:{coins:300}},
+ {id:"skill3",   name:"自作技を3個あつめる",    goal:3,    get:function(){return (META.customSkills||[]).length},reward:{coins:800,gems:10}},
+ {id:"skill8",   name:"自作技を8個あつめる",    goal:8,    get:function(){return (META.customSkills||[]).length},reward:{coins:2500,gems:30}},
+ {id:"master10", name:"自作技の熟練Lv.10に到達",goal:10,   get:function(){return (META.customSkills||[]).reduce(function(a,sk){return Math.max(a,sk.lv||1)},0)},reward:{coins:1000,gems:10}},
+ {id:"master25", name:"自作技の熟練Lv.25に到達",goal:25,   get:function(){return (META.customSkills||[]).reduce(function(a,sk){return Math.max(a,sk.lv||1)},0)},reward:{coins:3000,gems:30}},
+ {id:"master50", name:"自作技を「極み」Lv.50へ", goal:50,   get:function(){return (META.customSkills||[]).reduce(function(a,sk){return Math.max(a,sk.lv||1)},0)},reward:{coins:8000,gems:80}},
+ {id:"master100",name:"自作技を「神域」Lv.100へ",goal:100,  get:function(){return (META.customSkills||[]).reduce(function(a,sk){return Math.max(a,sk.lv||1)},0)},reward:{coins:30000,gems:300}},
  {id:"staff6",   name:"店員を6人あつめる",      goal:6,    get:function(){return Object.keys(META.owned).length}, reward:{coins:800,gems:10}},
  {id:"plv10",    name:"プレイヤーレベル10になる",goal:10,  get:function(){return META.playerLevel},       reward:{coins:1000,gems:15}},
  {id:"score50k", name:"ベストスコア50,000",     goal:50000,get:function(){return META.best},              reward:{coins:1000,gems:10}}
@@ -1944,6 +2269,7 @@ function newGame(stageIdx){
     fever:0,feverReady:false,buffT:0,pvx:0,pvy:0,
     gimmickT:6,windT:0,windA:0,saleZone:null,slowT:0,
     enemies:[],shots:[],enemyShots:[],zones:[],gems:[],parts:[],floats:[],bolts:[],pickups:[],
+    skillCd:[0,0],skillZones:[],pendingStrikes:[],summons:[],beams:[],timeStopT:0,skillRun:{},
     spawnTimer:.5,nextId:1,hintTimer:5,camX:0,camY:0
   };
 }
@@ -2041,7 +2367,8 @@ function spawnEnemy(type,elite,x,y){
     elite:!!elite,eliteKind:eliteKind,shieldHp:eliteKind==="shield"?hp*.45:0,
     shootT:rand(1.2,2.4),abilityT:rand(2.5,4),dashT:0,dashVx:0,dashVy:0,teleT:0,
     bossT:3.2,bossPhase:0,bossMode:"",bossVx:0,bossVy:0,
-    hitFlash:0,slowT:0,kbx:0,kby:0,wob:rand(0,6.28),orbCd:0,small:false,dead:false
+    hitFlash:0,slowT:0,kbx:0,kby:0,wob:rand(0,6.28),orbCd:0,small:false,dead:false,
+    burnT:0,burnDps:0,burnSkillId:null,poisonT:0,poisonDps:0,poisonSkillId:null,skillHitAt:{}
   });
 }
 function collideProps(o,r){
@@ -2335,6 +2662,430 @@ function activateFever(){
   updateHUD();
 }
 
+
+/* ---------- 自作技: 発動・熟練EXP・演出 ---------- */
+var skillBannerTimer=null;
+function showSkillBanner(sk,stats){
+  var b=$("skillBanner");if(!b)return;
+  $("skillBannerName").textContent=sk.name;
+  $("skillBannerName").style.color=stats.lv>=100?"#ffe45e":sk.color;
+  $("skillBannerSub").textContent=sk.rank+"ランク ・ 熟練Lv."+stats.lv+"「"+stats.title+"」";
+  b.classList.add("on");
+  clearTimeout(skillBannerTimer);
+  skillBannerTimer=setTimeout(function(){b.classList.remove("on")},1100);
+}
+function skillRunTrack(sk){
+  if(!G.skillRun)G.skillRun={};
+  if(!G.skillRun[sk.id])
+    G.skillRun[sk.id]={id:sk.id,name:sk.name,exp:0,uses:0,hits:0,kills:0,lvFrom:sk.lv,lvTo:sk.lv};
+  return G.skillRun[sk.id];
+}
+function gainSkillExp(sk,amt){
+  if(!sk||amt<=0)return;
+  var track=G?skillRunTrack(sk):null;
+  if(track){track.exp+=amt;track.lvTo=sk.lv}
+  if(sk.lv>=SKILL_LV_MAX)return;
+  sk.exp+=amt;
+  var leveled=false,milestone=0;
+  while(sk.lv<SKILL_LV_MAX&&sk.exp>=skillExpNext(sk.lv)){
+    sk.exp-=skillExpNext(sk.lv);sk.lv++;leveled=true;
+    if([10,25,50,75,100].indexOf(sk.lv)>=0)milestone=sk.lv;
+  }
+  if(sk.lv>=SKILL_LV_MAX)sk.exp=0;
+  if(track)track.lvTo=sk.lv;
+  if(leveled&&G&&state==="playing"){
+    floater(G.px,G.py-64*S,"「"+sk.name+"」熟練Lv."+sk.lv+"！",sk.lv>=100?"#ffe45e":sk.color,18,true);
+    burst(G.px,G.py,sk.lv>=100?"#ffe45e":sk.color,sk.lv>=50?44:24,280,6);
+    sfx.levelup();
+    if(milestone)
+      toast("✦ 「"+sk.name+"」Lv."+milestone+" 到達！",
+        milestone===100?"神域に到達。威力・演出が最大強化された！":
+        milestone===75?"効果時間と範囲がさらに強化された！":
+        milestone===50?"威力が大きく上がり、クールタイムが短くなった！":
+        milestone===25?"威力アップ＋二重発動するようになった！":
+        "範囲が広がった！");
+    persist();
+  }
+}
+function skillDamage(sk,e,dmg,kbx,kby,opts){
+  if(!e||e.dead)return false;
+  opts=opts||{};
+  var wasAlive=!e.dead;
+  /* 当てた熟練EXPは同じ敵へ連打で稼げないよう間隔を空ける */
+  if(!e.skillHitAt)e.skillHitAt={};
+  var now=G?G.t:0;
+  if(now-(e.skillHitAt[sk.id]||-9)>=2){
+    e.skillHitAt[sk.id]=now;
+    sk.hits++;if(G)skillRunTrack(sk).hits++;
+    gainSkillExp(sk,1);
+  }
+  damageEnemy(e,dmg,!!opts.crit,kbx,kby);
+  if(wasAlive&&e.dead){
+    sk.kills++;if(G)skillRunTrack(sk).kills++;
+    gainSkillExp(sk,e.type==="boss"?60:e.elite?22:5);
+    return true;
+  }
+  return false;
+}
+function applySkillStatus(sk,e,baseDmg,stats){
+  if(e.dead)return;
+  var fx=sk.effects||[];
+  if(fx.indexOf("burn")>=0){e.burnT=Math.max(e.burnT||0,stats.dur);e.burnDps=Math.max(e.burnDps||0,baseDmg*.14);e.burnSkillId=sk.id}
+  if(fx.indexOf("poison")>=0){e.poisonT=Math.max(e.poisonT||0,stats.dur*1.5);e.poisonDps=Math.max(e.poisonDps||0,baseDmg*.11);e.poisonSkillId=sk.id}
+  if(fx.indexOf("freeze")>=0){e.slowT=Math.max(e.slowT||0,stats.dur*.8)}
+}
+function skillBlast(sk,cx,cy,radius,dmg,stats,opts){
+  opts=opts||{};
+  burst(cx,cy,stats.lv>=100?"#ffe45e":sk.color,opts.big?54:30,opts.big?430:320,6);
+  burst(cx,cy,"#ffffff",12,210,4);
+  G.shake=Math.max(G.shake,opts.big?9:5);
+  var hit=0;
+  G.enemies.slice().forEach(function(e){
+    if(e.dead)return;
+    var d=Math.hypot(e.x-cx,e.y-cy);
+    if(d>radius*S+e.r)return;
+    hit++;
+    var kb=(sk.effects.indexOf("knockback")>=0||opts.knock)?4.2:1.6;
+    var ux=d>1?(e.x-cx)/d:0,uy=d>1?(e.y-cy)/d:0;
+    skillDamage(sk,e,dmg,ux*kb*60,uy*kb*60,{crit:stats.lv>=50});
+    applySkillStatus(sk,e,dmg,stats);
+  });
+  return hit;
+}
+function skillTarget(radius){
+  var best=null,bestCount=-1,nearest=null,nd=1e18;
+  G.enemies.forEach(function(e){
+    if(e.dead)return;
+    var d=dist2(G.px,G.py,e.x,e.y);
+    if(d<nd){nd=d;nearest=e}
+    if(d>Math.pow(700*S+160,2))return;
+    var count=0;
+    G.enemies.forEach(function(o){
+      if(!o.dead&&dist2(e.x,e.y,o.x,o.y)<Math.pow(radius*S+o.r,2))count++;
+    });
+    if(count>bestCount){bestCount=count;best=e}
+  });
+  return best||nearest;
+}
+function castSkill(slot){
+  if(!G||state!=="playing")return;
+  var skills=equippedSkills(),sk=skills[slot];
+  if(!sk)return;
+  if(!G.skillCd)G.skillCd=[0,0];
+  if(G.skillCd[slot]>0)return;
+  var stats=skillStats(sk);
+  var fx=sk.effects||[];
+  var target=sk.hasDamage?skillTarget(stats.radius):null;
+  if(sk.hasDamage&&!target){
+    toast("敵がいないよ","敵が近づいてから「"+sk.name+"」を使おう");
+    return;
+  }
+  G.skillCd[slot]=stats.cd;
+  sk.uses++;skillRunTrack(sk).uses++;
+  gainSkillExp(sk,6);
+  showSkillBanner(sk,stats);
+  audio();
+  if(sk.pattern==="beam")sfx.zap();
+  else if(fx.indexOf("heal")>=0&&!sk.hasDamage)sfx.heart();
+  else sfx.boom();
+  if(navigator.vibrate)navigator.vibrate(stats.lv>=50?[35,30,60]:35);
+  var baseDmg=st().dmg*stats.power;
+  var components=0;
+  ["explosion","meteor","blackhole","beam","rain","summon","heal","shield","timestop"].forEach(function(id){
+    if(fx.indexOf(id)>=0)components++;
+  });
+  if(sk.hasDamage&&components===0)components=1;
+  var split=components>1?Math.sqrt(components):1;
+  var dmg=baseDmg/split;
+  var cx=target?target.x:G.px,cy=target?target.y:G.py;
+
+  /* 支援系は攻撃と重なっても全部発動する（文章どおりに働く） */
+  if(fx.indexOf("heal")>=0){
+    var healAmt=Math.round(G.maxhp*clamp(.12+sk.power*.008,0,.55)*(1+.004*(stats.lv-1)));
+    G.hp=Math.min(G.maxhp,G.hp+healAmt);
+    floater(G.px,G.py-48*S,"HP +"+healAmt,"#7CFC9B",20,true);
+    burst(G.px,G.py,"#7CFC9B",30,230,5);sfx.heart();
+  }
+  if(fx.indexOf("shield")>=0){
+    G.shield=Math.max(G.shield,1);
+    G.invuln=Math.max(G.invuln,stats.dur*.45);
+    floater(G.px,G.py-48*S,"シールド！","#a6c8ff",19,true);
+    burst(G.px,G.py,"#a6c8ff",30,230,5);sfx.shield();
+  }
+  if(fx.indexOf("timestop")>=0){
+    G.timeStopT=Math.max(G.timeStopT||0,clamp(1.2+sk.power*.09,1.5,6)*(1+.004*(stats.lv-1)));
+    floater(G.px,G.py-56*S,"時間停止！","#c084fc",22,true);
+    G.flash=Math.max(G.flash,.16);sfx.ssr();
+  }
+  if(fx.indexOf("summon")>=0){
+    var n=clamp(1+Math.floor(sk.power/14),1,4)+(stats.lv>=75?1:0);
+    for(var i=0;i<n;i++)
+      G.summons.push({skillId:sk.id,t:8+stats.dur,cd:i*.18,angle:i/n*Math.PI*2,
+        dmg:dmg*.38,color:sk.color,icon:sk.icon,x:G.px,y:G.py});
+    floater(G.px,G.py-48*S,"召喚 ×"+n+"！",sk.color,19,true);
+  }
+
+  if(sk.hasDamage){
+    if(sk.pattern==="beam"||fx.indexOf("beam")>=0){
+      var ang=Math.atan2(cy-G.py,cx-G.px);
+      var len=(640+stats.radius)*S,width=(44+stats.power*1.4)*S;
+      var ex=G.px+Math.cos(ang)*len,ey=G.py+Math.sin(ang)*len;
+      G.beams.push({x1:G.px,y1:G.py-8*S,x2:ex,y2:ey,color:stats.lv>=100?"#ffe45e":sk.color,life:.32,width:width});
+      G.shake=Math.max(G.shake,7);sfx.zap();
+      G.enemies.slice().forEach(function(e){
+        if(e.dead)return;
+        var vx=ex-G.px,vy=ey-G.py,wx=e.x-G.px,wy=e.y-G.py;
+        var tt=clamp((wx*vx+wy*vy)/(vx*vx+vy*vy),0,1);
+        var px=G.px+vx*tt,py=G.py+vy*tt;
+        if(Math.hypot(e.x-px,e.y-py)<width/2+e.r){
+          skillDamage(sk,e,dmg*1.15,Math.cos(ang)*260,Math.sin(ang)*260,{crit:stats.lv>=50});
+          applySkillStatus(sk,e,dmg,stats);
+        }
+      });
+    }
+    if(fx.indexOf("meteor")>=0){
+      var strikes=clamp(3+Math.floor(sk.power/5),3,12)+(stats.lv>=75?3:0);
+      for(var m=0;m<strikes;m++){
+        var mt=m===0?target:G.enemies[Math.floor(Math.random()*Math.max(1,G.enemies.length))];
+        var mx=mt&&!mt.dead?mt.x+rand(-70,70):cx+rand(-220,220);
+        var my=mt&&!mt.dead?mt.y+rand(-70,70):cy+rand(-220,220);
+        G.pendingStrikes.push({skillId:sk.id,t:.12+m*.14,x:clamp(mx,40,G.world.w-40),
+          y:clamp(my,40,G.world.h-40),r:stats.radius*.48,dmg:dmg*.72,color:sk.color,big:m===0});
+      }
+    }
+    if(fx.indexOf("blackhole")>=0||fx.indexOf("vacuum")>=0){
+      G.skillZones.push({skillId:sk.id,kind:"vacuum",x:cx,y:cy,r:stats.radius*1.05,
+        t:stats.dur,dur:stats.dur,dps:dmg*.42,color:sk.color,tick:0});
+    }
+    if(fx.indexOf("rain")>=0){
+      G.skillZones.push({skillId:sk.id,kind:"rain",x:cx,y:cy,r:stats.radius*1.2,
+        t:stats.dur,dur:stats.dur,dps:dmg*.48,color:sk.color,tick:0});
+    }
+    var didMain=fx.indexOf("beam")>=0||fx.indexOf("meteor")>=0||
+      fx.indexOf("blackhole")>=0||fx.indexOf("rain")>=0;
+    if(fx.indexOf("explosion")>=0||!didMain){
+      skillBlast(sk,cx,cy,stats.radius*(fx.indexOf("explosion")>=0?1.15:1),
+        dmg*(fx.indexOf("explosion")>=0?1.2:1),stats,
+        {big:stats.power>=18,knock:fx.indexOf("explosion")>=0});
+    }
+    if(fx.indexOf("chain")>=0){
+      var from=target,seen={};if(from)seen[from.id]=true;
+      var chains=clamp(2+Math.floor(sk.power/6),2,9);
+      for(var c=0;c<chains;c++){
+        var nb=null,bd=Math.pow(260*S+70,2);
+        G.enemies.forEach(function(e){
+          if(e.dead||seen[e.id]||!from)return;
+          var d=dist2(from.x,from.y,e.x,e.y);
+          if(d<bd){bd=d;nb=e}
+        });
+        if(!nb)break;
+        seen[nb.id]=true;
+        G.bolts.push({x1:from.x,y1:from.y,x2:nb.x,y2:nb.y,life:.18});
+        skillDamage(sk,nb,dmg*.62,0,0,{crit:stats.lv>=50});
+        applySkillStatus(sk,nb,dmg,stats);
+        from=nb;
+      }
+      sfx.zap();
+    }
+    /* 熟練Lv.25以上: 二重発動（少し遅れて小さい波） */
+    if(stats.lv>=25&&sk.pattern!=="beam"){
+      G.pendingStrikes.push({skillId:sk.id,t:.48,x:cx,y:cy,r:stats.radius*.72,
+        dmg:dmg*.45,color:stats.lv>=100?"#ffe45e":sk.color,big:false});
+    }
+  }
+  updateSkillButtons();
+}
+function updateSkills(dt){
+  if(!G)return;
+  if(!G.skillCd)G.skillCd=[0,0];
+  for(var i=0;i<2;i++)if(G.skillCd[i]>0)G.skillCd[i]=Math.max(0,G.skillCd[i]-dt);
+  if(G.timeStopT>0)G.timeStopT=Math.max(0,G.timeStopT-dt);
+  /* 状態異常（燃焼・毒）の継続ダメージ。倒せばその技の熟練EXPになる */
+  G.enemies.slice().forEach(function(e){
+    if(e.dead)return;
+    [["burnT","burnDps","burnSkillId"],["poisonT","poisonDps","poisonSkillId"]].forEach(function(f){
+      if(e[f[0]]>0){
+        e[f[0]]-=dt;
+        var sk=skillById(e[f[2]]);
+        if(sk)skillDamage(sk,e,(e[f[1]]||0)*dt,0,0);
+        else damageEnemy(e,(e[f[1]]||0)*dt,false);
+        if(Math.random()<dt*7)burst(e.x,e.y,f[0]==="burnT"?"#ff8a3d":"#7CFC9B",1,60,3.4);
+      }
+    });
+  });
+  for(var p=G.pendingStrikes.length-1;p>=0;p--){
+    var ps=G.pendingStrikes[p];ps.t-=dt;
+    if(ps.t>0)continue;
+    G.pendingStrikes.splice(p,1);
+    var psk=skillById(ps.skillId);
+    if(psk&&state==="playing"){
+      skillBlast(psk,ps.x,ps.y,ps.r,ps.dmg,skillStats(psk),{big:ps.big,knock:true});
+      sfx.boom();
+    }
+  }
+  for(var z=G.skillZones.length-1;z>=0;z--){
+    var zn=G.skillZones[z];zn.t-=dt;zn.tick-=dt;
+    var zsk=skillById(zn.skillId);
+    if(zn.kind==="vacuum"){
+      G.enemies.forEach(function(e){
+        if(e.dead)return;
+        var dx=zn.x-e.x,dy=zn.y-e.y,d=Math.hypot(dx,dy)||1;
+        if(d<zn.r*S+e.r&&d>26*S){
+          var pull=(e.type==="boss"||e.elite?70:260)*S;
+          e.x+=dx/d*pull*dt;e.y+=dy/d*pull*dt;
+        }
+      });
+    }
+    if(zn.tick<=0&&zsk){
+      zn.tick=.35;
+      G.enemies.slice().forEach(function(e){
+        if(!e.dead&&dist2(zn.x,zn.y,e.x,e.y)<Math.pow(zn.r*S+e.r,2)){
+          skillDamage(zsk,e,zn.dps*.35,0,0,{crit:zsk.lv>=50});
+          applySkillStatus(zsk,e,zn.dps,skillStats(zsk));
+        }
+      });
+      burst(zn.x+rand(-zn.r,zn.r)*S*.7,zn.y+rand(-zn.r,zn.r)*S*.7,zn.color,4,120,4);
+    }
+    if(zn.t<=0)G.skillZones.splice(z,1);
+  }
+  for(var sm=G.summons.length-1;sm>=0;sm--){
+    var su=G.summons[sm];su.t-=dt;su.cd-=dt;su.angle+=dt*2.4;
+    su.x=G.px+Math.cos(su.angle)*74*S;
+    su.y=G.py+Math.sin(su.angle)*74*S-10*S;
+    if(su.cd<=0){
+      var tgt=nearestEnemy(su.x,su.y,430*S+90);
+      if(tgt){
+        su.cd=.72;
+        var ssk=skillById(su.skillId);
+        G.bolts.push({x1:su.x,y1:su.y,x2:tgt.x,y2:tgt.y,life:.14});
+        if(ssk){skillDamage(ssk,tgt,su.dmg,(tgt.x-su.x)*1.2,(tgt.y-su.y)*1.2,{crit:ssk.lv>=50});
+          applySkillStatus(ssk,tgt,su.dmg,skillStats(ssk));}
+        burst(tgt.x,tgt.y,su.color,5,140,4);
+      }else su.cd=.2;
+    }
+    if(su.t<=0)G.summons.splice(sm,1);
+  }
+  for(var b=G.beams.length-1;b>=0;b--){
+    G.beams[b].life-=dt;
+    if(G.beams[b].life<=0)G.beams.splice(b,1);
+  }
+}
+function drawSkillFx(){
+  if(!G.skillZones)return;
+  G.skillZones.forEach(function(z){
+    ctx.save();
+    ctx.globalAlpha=.16+.1*Math.sin(performance.now()/160);
+    ctx.fillStyle=z.color;
+    ctx.beginPath();ctx.arc(z.x,z.y,z.r*S,0,6.29);ctx.fill();
+    ctx.globalAlpha=.85;ctx.strokeStyle=z.color;ctx.lineWidth=3;
+    ctx.setLineDash([12,9]);ctx.lineDashOffset=-performance.now()/(z.kind==="vacuum"?-16:24);
+    ctx.beginPath();ctx.arc(z.x,z.y,z.r*S,0,6.29);ctx.stroke();ctx.setLineDash([]);
+    if(z.kind==="vacuum"){
+      ctx.strokeStyle="rgba(255,255,255,.75)";ctx.lineWidth=2.4;
+      for(var i=0;i<3;i++){
+        var a=performance.now()/300+i*2.09;
+        ctx.beginPath();ctx.arc(z.x,z.y,z.r*S*(.35+i*.22),a,a+2.4);ctx.stroke();
+      }
+    }
+    ctx.restore();
+  });
+  G.pendingStrikes.forEach(function(ps){
+    ctx.save();
+    ctx.fillStyle="rgba(255,80,80,.16)";
+    ctx.beginPath();ctx.arc(ps.x,ps.y,ps.r*S,0,6.29);ctx.fill();
+    ctx.strokeStyle=ps.color;ctx.lineWidth=3;ctx.setLineDash([9,7]);
+    ctx.beginPath();ctx.arc(ps.x,ps.y,ps.r*S,0,6.29);ctx.stroke();ctx.setLineDash([]);
+    ctx.fillStyle="#fff";ctx.font="800 15px 'M PLUS Rounded 1c',sans-serif";ctx.textAlign="center";
+    ctx.fillText("⚠",ps.x,ps.y+5);
+    ctx.restore();
+  });
+  G.beams.forEach(function(bm){
+    ctx.save();
+    ctx.globalAlpha=clamp(bm.life/.32,0,1);
+    ctx.strokeStyle=bm.color;ctx.lineCap="round";
+    ctx.shadowColor=bm.color;ctx.shadowBlur=22;
+    ctx.lineWidth=bm.width;
+    ctx.beginPath();ctx.moveTo(bm.x1,bm.y1);ctx.lineTo(bm.x2,bm.y2);ctx.stroke();
+    ctx.strokeStyle="rgba(255,255,255,.92)";ctx.lineWidth=Math.max(3,bm.width*.32);
+    ctx.beginPath();ctx.moveTo(bm.x1,bm.y1);ctx.lineTo(bm.x2,bm.y2);ctx.stroke();
+    ctx.restore();
+  });
+  G.summons.forEach(function(su){
+    ctx.save();ctx.translate(su.x,su.y+Math.sin(performance.now()/220+su.angle)*3*S);
+    ctx.fillStyle=su.color;ctx.shadowColor=su.color;ctx.shadowBlur=16;
+    ctx.beginPath();ctx.arc(0,0,17*S,0,6.29);ctx.fill();
+    ctx.shadowBlur=0;ctx.fillStyle="#141033";
+    ctx.font="800 "+Math.round(15*S)+"px 'M PLUS Rounded 1c',sans-serif";ctx.textAlign="center";
+    ctx.fillText(su.icon,0,5.5*S);
+    ctx.restore();
+  });
+  if(G.timeStopT>0){
+    ctx.save();
+    ctx.strokeStyle="rgba(192,132,252,.8)";ctx.lineWidth=4;
+    ctx.setLineDash([16,12]);ctx.lineDashOffset=performance.now()/30;
+    ctx.beginPath();ctx.arc(G.px,G.py,(150+Math.sin(performance.now()/200)*10)*S,0,6.29);ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle="#e9d5ff";ctx.font="800 16px 'M PLUS Rounded 1c',sans-serif";ctx.textAlign="center";
+    ctx.fillText("時間停止 "+G.timeStopT.toFixed(1),G.px,G.py-92*S);
+    ctx.restore();
+  }
+}
+function renderSkillButtons(){
+  var box=$("skillBtns");if(!box)return;
+  box.innerHTML="";
+  equippedSkills().forEach(function(sk,slot){
+    var stats=skillStats(sk);
+    var btn=document.createElement("button");
+    btn.className="skillBtn ready";
+    btn.style.borderColor=stats.lv>=100?"#ffe45e":sk.color;
+    btn.setAttribute("aria-label","自作技「"+sk.name+"」を発動");
+    btn.innerHTML='<span class="cdFill"></span><span class="sIcon" style="color:'+sk.color+'">'+esc(sk.icon)+'</span>'
+      +'<span class="sName">'+esc(sk.name.slice(0,5))+'</span>'
+      +'<span class="sLv">熟練Lv.'+stats.lv+'</span><span class="cdNum"></span>';
+    btn.addEventListener("pointerdown",function(e){
+      /* 移動中の指を邪魔しない: clearMoveInputは呼ばない */
+      e.preventDefault();audio();castSkill(slot);
+    });
+    box.appendChild(btn);
+  });
+  updateSkillButtons();
+}
+function updateSkillButtons(){
+  var box=$("skillBtns");if(!box||!G)return;
+  var skills=equippedSkills();
+  for(var i=0;i<box.children.length;i++){
+    var btn=box.children[i],sk=skills[i];
+    if(!sk)continue;
+    var stats=skillStats(sk);
+    var cd=G.skillCd?G.skillCd[i]||0:0;
+    var fill=btn.querySelector(".cdFill"),num=btn.querySelector(".cdNum");
+    var lvEl=btn.querySelector(".sLv");
+    if(fill)fill.style.height=cd>0?clamp(cd/stats.cd*100,0,100)+"%":"0%";
+    if(num)num.textContent=cd>0?(cd>=10?Math.ceil(cd):cd.toFixed(1)):"";
+    if(lvEl)lvEl.textContent="熟練Lv."+stats.lv;
+    btn.classList.toggle("ready",cd<=0);
+  }
+}
+function renderRunSkillResult(){
+  var box=$("overSkillResult");if(!box)return;
+  var tracks=G&&G.skillRun?Object.keys(G.skillRun).map(function(k){return G.skillRun[k]}):[];
+  tracks=tracks.filter(function(t){return t.uses>0||t.exp>0});
+  if(!tracks.length){box.innerHTML="";return}
+  box.innerHTML='<div class="secHead" style="margin:4px 0 2px"><h3>自作技の熟練度</h3></div>'
+    +tracks.map(function(t){
+      var sk=skillById(t.id);
+      var lvText=t.lvTo>t.lvFrom
+        ?"熟練Lv."+t.lvFrom+" → Lv."+t.lvTo+"（"+skillTitle(t.lvTo)+"）"
+        :"熟練Lv."+t.lvTo+"（"+skillTitle(t.lvTo)+"）";
+      var next=sk&&sk.lv<SKILL_LV_MAX
+        ?"次のLvまであと"+fmt(Math.max(0,skillExpNext(sk.lv)-sk.exp))+"EXP"
+        :"神域に到達済み";
+      return '<div class="runSkill"><h4>'+esc(t.name)+'</h4><p>'+lvText
+        +" ・ 熟練EXP +"+fmt(t.exp)+"<br>使用"+t.uses+"回 ・ 命中"+t.hits+" ・ 撃破"+t.kills
+        +" ・ "+next+"</p></div>";
+    }).join("");
+}
+
 /* ---------- 宝箱イベント選択（リスクと報酬） ---------- */
 var EVENTS=[
  {id:"safe",icon:"♥",color:"#ff8fb3",name:"まかない大盛り",desc:"HPを60回復＋30コイン。安全策",
@@ -2538,6 +3289,8 @@ function enemyShoot(e){
 function update(dt){
   var s=st(),wb=weaponBonus();
   G.t+=dt;
+  updateSkills(dt);
+  if(state!=="playing")return;
   if(G.hintTimer>0){G.hintTimer-=dt;if(G.hintTimer<=0)$("hint").style.opacity="0"}
   if(G.invuln>0)G.invuln-=dt;
   if(G.flash>0)G.flash-=dt;
@@ -2707,6 +3460,7 @@ function update(dt){
     if(en.dead){G.enemies.splice(k,1);continue}
     if(dist2(en.x,en.y,G.px,G.py)>Math.pow(1500,2)){G.enemies.splice(k,1);continue}
     if(en.hitFlash>0)en.hitFlash-=dt;
+    if(G.timeStopT>0)continue; /* 時間停止中は敵だけ止まる（自分は動ける） */
     if(en.slowT>0)en.slowT-=dt;
     if(en.orbCd>0)en.orbCd-=dt;
     en.wob+=dt*6;
@@ -2959,6 +3713,7 @@ function draw(){
     }
     ctx.restore();
   });
+  drawSkillFx();
   G.enemies.forEach(function(e){
     if(e.x<G.camX-90||e.x>G.camX+W+90||e.y<G.camY-90||e.y>G.camY+H+90)return;
     drawEnemy(e);
@@ -3384,6 +4139,7 @@ function updateHUD(){
   $("feverFill").style.height=clamp(G.fever,0,100)+"%";
   $("feverLab").innerHTML=G.feverReady?"必殺<br>発動！":"必殺<br>"+Math.floor(G.fever)+"%";
   $("feverBtn").classList.toggle("ready",!!G.feverReady);
+  updateSkillButtons();
 }
 
 /* ---------- 進行・精算 ---------- */
@@ -3404,7 +4160,7 @@ function grantPlayerXp(amount){
     META.playerLevel++;
     rewardCoins+=40+META.playerLevel*10;
     if(META.playerLevel%5===0)rewardGems+=5;
-    if(META.playerLevel===3)unlocked.push("ガチャ10連");
+    if(META.playerLevel===3)unlocked.push("店員ガチャ10連");
     if(META.playerLevel===12)rewardGems+=5;
   }
   META.coins+=rewardCoins;META.gems+=rewardGems;
@@ -3428,8 +4184,10 @@ function startGame(stageIdx){
   $("hud").hidden=false;
   $("hint").style.opacity="1";
   for(var oi=0;oi<3;oi++)spawnEnemy("ghost",false);
-  renderBuild();updateHUD();
-  toast("STAGE "+(currentStage+1)+"「"+G.stg.name+"」",G.stg.dur+"秒生き残れ！ ギミック: "+GIMMICKS[G.stg.gimmick].name+"（"+GIMMICKS[G.stg.gimmick].desc+"）");
+  renderBuild();renderSkillButtons();updateHUD();
+  var eqSkills=equippedSkills();
+  toast("STAGE "+(currentStage+1)+"「"+G.stg.name+"」",G.stg.dur+"秒生き残れ！ ギミック: "+GIMMICKS[G.stg.gimmick].name+"（"+GIMMICKS[G.stg.gimmick].desc+"）"
+    +(eqSkills.length?"／左下ボタンで自作技「"+eqSkills.map(function(sk){return sk.name}).join("」「")+"」発動！":"／技工房で自作技を作ると左下ボタンで使えるよ"));
   tone(659,.15,"triangle",.1);tone(988,.2,"triangle",.1,null,.1);
 }
 function gameOver(cleared){
@@ -3465,8 +4223,8 @@ function gameOver(cleared){
     ?"ステージクリア！<br><span class=\"neon\">"+"★".repeat(stars)+"☆".repeat(3-stars)+"</span>"
     :"力尽きた…";
   var msg=cleared
-    ?"「"+G.stg.name+"」を生き残った！"+(G.firstClear?" 初クリアで宝石+5！":"")+" コインで武器ガチャ・店員ガチャを引こう。"
-    :"あと"+Math.max(0,Math.ceil(G.stg.dur-G.t))+"秒だった… 武器やカードの組み合わせを変えれば次はいける！";
+    ?"「"+G.stg.name+"」を生き残った！"+(G.firstClear?" 初クリアで宝石+5！":"")+" コインで技工房の新しい技を買おう。"
+    :"あと"+Math.max(0,Math.ceil(G.stg.dur-G.t))+"秒だった… 自作技やカードの組み合わせを変えれば次はいける！";
   msg+=" プレイヤーEXP +"+pxp;
   if(lv.leveled){
     msg+=" ／ プレイヤーレベル "+lv.from+"→"+lv.to+"！ 報酬 "+lv.rewardCoins+"コイン"
@@ -3483,6 +4241,7 @@ function gameOver(cleared){
   $("stLevel").textContent=G.level;
   $("stTime").textContent=Math.floor(G.t)+"秒";
   $("overBest").textContent=isBest?"★ ベストスコア更新！":"ベストスコア "+fmt(META.best);
+  renderRunSkillResult();
   $("nextBtn").hidden=!(cleared&&G.stageIdx<STAGES.length-1);
   $("endlessBtn").hidden=!cleared;
   setTimeout(function(){if(state==="over")$("over").hidden=false},cleared?500:650);
@@ -3524,8 +4283,10 @@ function openQuitConfirm(){
   var xpDue=Math.max(0,(G.kills+Math.floor(G.t/5))-(G.settledPlayerXp||0));
   $("quitConfirmText").textContent=(G.endless?"無限勤務を切り上げて、":"")
     +"ここまでの獲得分を精算してホームへ戻ります。ステージのクリア扱いにはなりません。";
+  var skillExpDue=G.skillRun?Object.keys(G.skillRun).reduce(function(a,k){return a+(G.skillRun[k].exp||0)},0):0;
   $("quitGainText").textContent="+"+dueC+" コイン"
-    +(dueG?" ／ ◆+"+dueG+" 宝石":"")+" ／ プレイヤーEXP +"+xpDue;
+    +(dueG?" ／ ◆+"+dueG+" 宝石":"")+" ／ プレイヤーEXP +"+xpDue
+    +(skillExpDue?" ／ 熟練EXP +"+fmt(skillExpDue):"");
   $("quitConfirm").hidden=false;
 }
 function closeQuitConfirm(){
@@ -3551,18 +4312,21 @@ function setGachaMode(mode){
   gachaMode=mode;
   $("segWeapon").classList.toggle("on",mode==="weapon");
   $("segChar").classList.toggle("on",mode==="char");
+  $("gachaTitle").textContent=mode==="weapon"?"技工房":"店員ガチャ";
+  $("workshop").hidden=mode!=="weapon";
+  $("gachaWrap").hidden=mode==="weapon";
   $("gachaSub").innerHTML=mode==="weapon"
-    ?"全"+WEAPONS.length+"種（LR 5／UR 15／SSR 60／SR 140／R 300／N 480）。SSRはSRの約4倍！ ダブりでLvアップ、Lv.MAX返還はN20〜LR1000コイン。"
+    ?"武器ガチャは卒業。自分で文章を書いて技を作り、AI鑑定の価格で買う方式だよ。買った技は2つまで装備できて、熟練Lv.100まで極められる。"
     :"店員はここでGET！ 全"+CHARS.length+"人。ダブるとレベルアップ（最大Lv.5）、Lv.5のダブりは60コイン返還。引いた店員は「装備」タブで出勤させてね。";
   $("gachaRates").innerHTML=mode==="weapon"
-    ?"LR 0.1% ／ UR 0.4% ／ SSR 3% ／ SR 12% ／ R 30% ／ N 54.5%（10回はR以上1つ確定）<br>"+weaponPityText()
+    ?"鑑定ランク F〜SSS ・ 弱い技は数十コイン、災害級は数万コイン。同じ文章は同じ価格になるよ。"
     :"SSR 3% ／ SR 12% ／ R 30% ／ N 55%（10回はR以上1つ確定）";
   updateCoinUI();
 }
 function updateCoinUI(){
   $("coinNum").textContent=fmt(META.coins);
   $("gemNum").textContent=fmt(META.gems);
-  $("gachaDot").hidden=!(META.coins>=100||META.gems>=10);
+  $("gachaDot").hidden=!(META.coins>=60||META.gems>=15);
   var cost=GACHA_COST[gachaMode];
   var b1=$("gacha1Btn"),b10=$("gacha10Btn");
   if(b1)b1.innerHTML="1回まわす<small>"+(META.coins>=cost.coin?cost.coin+"コイン":META.gems>=cost.gem?"宝石"+cost.gem+"個":cost.coin+"コイン")+"</small>";
@@ -3584,12 +4348,24 @@ function renderHome(){
   $("heroName").textContent=c.name;
   var rar=$("heroRar");rar.textContent=c.rar;rar.className="rar "+c.rar;
   $("heroDesc").textContent=c.desc;
-  $("heroWeaponFace").textContent=wb.w.face;
-  $("heroWeaponFace").style.background=wb.w.color;
-  $("heroWeaponName").textContent=wb.w.name;
-  var wrar=$("heroWeaponRar");wrar.textContent=wb.w.rar;wrar.className="rar "+wb.w.rar;
-  $("heroWeaponLv").textContent="Lv."+wb.lv;
-  $("heroWeaponPow").textContent="戦闘力 "+fmt(combatPower(wb.w,wb.lv));
+  var eqSkills=equippedSkills();
+  if(eqSkills.length){
+    var topSkill=eqSkills.slice().sort(function(a,b){return skillStats(b).power-skillStats(a).power})[0];
+    $("heroWeaponFace").textContent=topSkill.icon;
+    $("heroWeaponFace").style.background=topSkill.color;
+    $("heroWeaponName").textContent=eqSkills.map(function(sk){return sk.name}).join(" ＋ ");
+    var wrar=$("heroWeaponRar");wrar.textContent=topSkill.rank;
+    wrar.className="rar";wrar.style.background=topSkill.rankColor;
+    $("heroWeaponLv").textContent=eqSkills.map(function(sk){return "熟練Lv."+sk.lv+"「"+skillTitle(sk.lv)+"」"}).join(" ／ ");
+    $("heroWeaponPow").textContent="合計威力 ×"+(Math.round(eqSkills.reduce(function(a,sk){return a+skillStats(sk).power},0)*10)/10);
+  }else{
+    $("heroWeaponFace").textContent="✎";
+    $("heroWeaponFace").style.background="#ffe45e";
+    $("heroWeaponName").textContent=(META.customSkills||[]).length?"技を装備しよう":"まだ技がない";
+    var wrar2=$("heroWeaponRar");wrar2.textContent="-";wrar2.className="rar N";wrar2.style.background="";
+    $("heroWeaponLv").textContent=(META.customSkills||[]).length?"装備タブで2つまで選べる":"技工房で作ろう";
+    $("heroWeaponPow").textContent="文章→AI鑑定→購入";
+  }
   $("plvBadge").textContent="Lv."+META.playerLevel;
   var need=playerXpNext(META.playerLevel);
   $("plvFill").style.width=clamp(META.playerXp/need*100,0,100)+"%";
@@ -3598,7 +4374,7 @@ function renderHome(){
   $("plvNext").textContent=nextUnlockText(META.playerLevel);
   var cleared=Object.keys(META.stars).length;
   $("hsStage").textContent=cleared+"/"+STAGES.length;
-  $("hsChar").textContent=weaponOwnedCount()+"/"+WEAPONS.length;
+  $("hsChar").textContent=(META.customSkills||[]).length+"個";
   $("hsStaff").textContent=Object.keys(META.owned).length+"/"+CHARS.length;
   $("hsBest").textContent=fmt(META.best);
   var nextIdx=Math.min(META.unlocked-1,STAGES.length-1);
@@ -3606,7 +4382,7 @@ function renderHome(){
   $("quickStartTitle").textContent="▶ STAGE "+(nextIdx+1)+"「"+STAGES[nextIdx].name+"」へ出撃";
   $("quickStartSub").textContent=STAGES[nextIdx].dur+"秒生き残れ・ギミック「"+GIMMICKS[STAGES[nextIdx].gimmick].name+"」・報酬 "+STAGES[nextIdx].reward+"コイン〜";
   $("quickStartBtn").onclick=function(){startGame(nextIdx)};
-  renderStages();renderChars();renderWeapons();renderMissions();setGachaMode(gachaMode);
+  renderStages();renderChars();renderSkills();renderMissions();setGachaMode(gachaMode);
 }
 function renderStages(){
   var box=$("stageGrid");box.innerHTML="";
@@ -3665,64 +4441,204 @@ function renderChars(){
     box.appendChild(card);
   });
 }
-var weaponFilter="all",weaponSearchText="",weaponSortMode="power";
-var WEAPON_PAGE_SIZE=40,weaponVisible=WEAPON_PAGE_SIZE;
-function renderWeapons(){
-  var box=$("weaponGrid");box.innerHTML="";
-  var ownedCount=weaponOwnedCount();
-  $("weaponCount").textContent="所持 "+ownedCount+" / "+WEAPONS.length+"種";
-  var eq=weaponById(META.equippedWeapon),eqPow=combatPower(eq,META.weapons[eq.id]||1);
-  var terms=weaponSearchText.trim().toLowerCase().split(/\s+/).filter(Boolean);
-  var list=WEAPONS.filter(function(w){
-    if(weaponFilter==="owned"&&!META.weapons[w.id])return false;
-    if(weaponFilter!=="all"&&weaponFilter!=="owned"&&w.rar!==weaponFilter)return false;
-    for(var i=0;i<terms.length;i++)if(w.searchText.indexOf(terms[i])<0)return false;
+/* ---------- 技工房UI（鑑定・購入）と自作技コレクション ---------- */
+var currentAppraisal=null,appraising=false;
+function skillMsg(t){var el=$("skillMsg");if(el)el.textContent=t||""}
+function clearAppraisal(){
+  currentAppraisal=null;
+  var box=$("appraisalBox");
+  if(box){box.hidden=true;box.innerHTML=""}
+  skillMsg("");
+}
+function updateSkillCharCount(){
+  var el=$("skillCharCount");
+  if(el)el.textContent=$("skillText").value.length+" / "+SKILL_TEXT_MAX+"文字";
+}
+function findOwnedSkill(name,text){
+  return (META.customSkills||[]).filter(function(sk){
+    return sk.name===name&&normalizeSkillText(sk.text)===normalizeSkillText(text);
+  })[0]||null;
+}
+function renderAppraisal(ap){
+  var box=$("appraisalBox");
+  var owned=findOwnedSkill(ap.name,ap.text);
+  var full=(META.customSkills||[]).length>=SKILL_MAX;
+  var afford=META.coins>=ap.price;
+  var tags=[ap.elemLabel+"属性"].concat(ap.effectLabels);
+  if(!ap.effectLabels.length)tags.push("衝撃波");
+  box.hidden=false;
+  box.innerHTML='<div class="appraisal">'
+    +'<div class="apHead"><div class="apRank" style="background:'+ap.rankColor+'">'+ap.rank+'<small>AI RANK</small></div>'
+    +'<div><h3>'+esc(ap.name)+'</h3><p>'+esc(ap.text)+'</p></div></div>'
+    +'<div class="apStats">'
+    +'<div><b>×'+ap.power+'</b><span>威力（通常攻撃比）</span></div>'
+    +'<div><b>'+ap.radius+'</b><span>範囲</span></div>'
+    +'<div><b>'+ap.cd+'秒</b><span>クールタイム</span></div>'
+    +'<div><b>'+ap.dur+'秒</b><span>効果時間</span></div>'
+    +'</div>'
+    +'<div class="tagRow">'+tags.map(function(t){return '<span class="skillTag">'+esc(t)+'</span>'}).join("")+'</div>'
+    +'<p class="apComment">'+esc(ap.comment)+'</p>'
+    +'<p class="apComment" style="color:#9fd8ff">買ったあとは使って倒すほど熟練度がたまり、Lv.100「神域」まで極められるよ。</p>'
+    +'<div class="apPrice"><div class="price">'+fmt(ap.price)+' コイン<small>所持 '+fmt(META.coins)+' コイン'
+    +(afford?"":" ・ あと"+fmt(ap.price-META.coins)+"コイン足りない")+'</small></div>'
+    +'<button class="bigbtn" id="buySkillBtn"'+((owned||full||!afford)?" disabled":"")+'>'
+    +(owned?"もう持ってるよ":full?"コレクションが満杯":afford?"この技を買う":"コインが足りない")
+    +'</button></div></div>';
+  var btn=$("buySkillBtn");
+  if(btn)btn.onclick=buyCurrentSkill;
+}
+function runAppraisal(){
+  if(appraising)return;
+  var name=$("skillName").value,text=$("skillText").value;
+  if(normalizeSkillText(text).length<2){
+    skillMsg("技の内容をもう少し書いてね。例のボタンから始めてもOKだよ。");
+    return;
+  }
+  audio();appraising=true;
+  var btn=$("appraiseBtn");btn.disabled=true;btn.textContent="AI鑑定中…";
+  var box=$("appraisalBox");
+  box.hidden=false;
+  box.innerHTML='<div class="appraisal scanning">文章の言葉の強さを読んでいます<span class="scanDots">…</span><br>'
+    +'<span style="font-size:12px;color:#c3cfff">属性・効果・規模からランクと価格を決めるよ</span></div>';
+  skillMsg("");
+  var ap=appraiseSkill(name,text);
+  setTimeout(function(){
+    appraising=false;btn.disabled=false;btn.textContent="✦ AI鑑定する";
+    /* 鑑定中に文章が変わっていたら古い結果を出さない */
+    if($("skillName").value!==name||$("skillText").value!==text){clearAppraisal();return}
+    currentAppraisal={name:name,text:text,result:ap};
+    renderAppraisal(ap);
+    sfx.rare();
+  },650);
+}
+function buyCurrentSkill(){
+  if(!currentAppraisal)return;
+  if($("skillName").value!==currentAppraisal.name||$("skillText").value!==currentAppraisal.text){
+    clearAppraisal();skillMsg("文章が変わったから、もう一度AI鑑定してね。");return;
+  }
+  var ap=currentAppraisal.result;
+  if(findOwnedSkill(ap.name,ap.text)){skillMsg("その技はもう持ってるよ。コレクションで装備してね。");renderAppraisal(ap);return}
+  if((META.customSkills||[]).length>=SKILL_MAX){skillMsg("コレクションが満杯だよ（最大"+SKILL_MAX+"個）。使わない技を削除してね。");return}
+  if(META.coins<ap.price){skillMsg("コインがあと"+fmt(ap.price-META.coins)+"足りないよ。ステージで稼いでこよう。");renderAppraisal(ap);return}
+  META.coins-=ap.price;
+  var sk={id:"sk-"+skillHash(ap.name+"|"+ap.text)+"-"+Date.now().toString(36),
+    name:ap.name,text:ap.text,rank:ap.rank,rankColor:ap.rankColor,price:ap.price,
+    power:ap.power,radius:ap.radius,cd:ap.cd,dur:ap.dur,elem:ap.elem,elemLabel:ap.elemLabel,
+    color:ap.color,icon:ap.icon,effects:ap.effects.slice(),effectLabels:ap.effectLabels.slice(),
+    pattern:ap.pattern,hasDamage:ap.hasDamage,lv:1,exp:0,uses:0,hits:0,kills:0};
+  if(!META.customSkills)META.customSkills=[];
+  if(!META.equippedSkills)META.equippedSkills=[];
+  META.customSkills.push(sk);
+  var autoEquipped=false;
+  if(META.equippedSkills.length<2){META.equippedSkills.push(sk.id);autoEquipped=true}
+  persist();bumpCoins();sfx.win();
+  renderHome();
+  /* renderHomeで鑑定結果が消えないよう、購入後の表示を出し直す */
+  currentAppraisal={name:currentAppraisal.name,text:currentAppraisal.text,result:ap};
+  renderAppraisal(ap);
+  skillMsg("「"+sk.name+"」を買ったよ！"+(autoEquipped?"そのまま装備したから、プレイ中は左下のボタンで発動できるよ。":"装備は2つまで。コレクションで入れ替えてね。"));
+}
+var skillFilter="all",skillSearchText="",skillSortMode="power";
+function renderSkills(){
+  var box=$("weaponGrid");if(!box)return;
+  box.innerHTML="";
+  var skills=META.customSkills||[];
+  var eqIds=META.equippedSkills||[];
+  $("weaponCount").textContent="所持 "+skills.length+" / "+SKILL_MAX+"個 ・ 装備 "+eqIds.length+"/2";
+  var terms=skillSearchText.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  var list=skills.filter(function(sk){
+    if(skillFilter==="equipped"&&eqIds.indexOf(sk.id)<0)return false;
+    if(skillFilter==="low"&&["SSS","SS","S","A"].indexOf(sk.rank)>=0)return false;
+    if(["SSS","SS","S","A"].indexOf(skillFilter)>=0&&sk.rank!==skillFilter)return false;
+    var hay=(sk.name+" "+sk.text+" "+sk.elemLabel+" "+sk.rank+" "+(sk.effectLabels||[]).join(" ")).toLowerCase();
+    for(var i=0;i<terms.length;i++)if(hay.indexOf(terms[i])<0)return false;
     return true;
   }).slice();
-  function cpOf(w){return combatPower(w,META.weapons[w.id]||1)}
   list.sort(function(a,b){
-    if(weaponSortMode==="name")return a.name.localeCompare(b.name,"ja");
-    if(weaponSortMode==="rarity"&&b.rank!==a.rank)return b.rank-a.rank;
-    if(weaponSortMode==="level"){
-      var la=META.weapons[a.id]||0,lb=META.weapons[b.id]||0;
-      if(lb!==la)return lb-la;
-    }
-    return cpOf(b)-cpOf(a)||a.no-b.no;
+    if(skillSortMode==="name")return a.name.localeCompare(b.name,"ja");
+    if(skillSortMode==="level")return b.lv-a.lv||skillStats(b).power-skillStats(a).power;
+    if(skillSortMode==="price")return b.price-a.price;
+    return skillStats(b).power-skillStats(a).power;
   });
-  var shown=list.slice(0,weaponVisible);
-  $("weaponResultCount").textContent="表示 "+shown.length+" / 該当 "+list.length+"種"
-    +"（所持 "+ownedCount+"/"+WEAPONS.length+"種・40種ずつ表示）";
-  var more=$("weaponMoreBtn");
-  more.hidden=shown.length>=list.length;
-  if(!more.hidden)more.textContent="もっと見る（残り"+(list.length-shown.length)+"種）";
-  if(!list.length)box.innerHTML='<p class="pageSub">この条件の武器は見つからなかったよ。検索や絞り込みを変えてみてね。</p>';
-  shown.forEach(function(w){
-    var lv=META.weapons[w.id],card=document.createElement("div");
-    var cp=cpOf(w);
-    var diff=eqPow?Math.round((cp/eqPow-1)*100):0;
-    var cmp=META.equippedWeapon===w.id?'<span class="cmp same">装備中</span>'
-      :'<span class="cmp '+(diff>0?"up":diff<0?"down":"same")+'">装備中と比べて '+(diff>0?"▲+":diff<0?"▼":"±")+diff+'%</span>';
-    card.className="charCard r"+w.rar+(lv?"":" unknown")+(META.equippedWeapon===w.id?" equipped":"");
-    card.innerHTML='<div class="face" style="background:'+w.color+'">'+w.face+'</div>'
-      +'<div class="no">No.'+("000"+w.no).slice(-4)+'</div>'
-      +'<h4>'+esc(w.name)+'<span class="rar '+w.rar+'">'+w.rar+'</span></h4>'
-      +'<p>'+esc(w.desc)+'</p>'
-      +'<div class="powLine">戦闘力 '+fmt(cp)+'（火力 ×'+weaponBonusFor(w,lv||1).pow.toFixed(1)+'）<br>'+cmp+'</div>'
-      +(lv?'<div class="lv">所持 Lv.'+lv+'</div>':'<div class="lv" style="color:#9fd8ff">未所持（Lv.1の数値）</div>');
+  $("weaponResultCount").textContent="表示 "+list.length+" / 所持 "+skills.length+"個";
+  var more=$("weaponMoreBtn");if(more)more.hidden=true;
+  if(!list.length){
+    box.innerHTML='<p class="pageSub">'+(skills.length
+      ?"この条件の技は見つからなかったよ。検索や絞り込みを変えてみてね。"
+      :"まだ自作技がないよ。「技工房」で文章を書いて、AI鑑定で最初の技を作ろう。")+'</p>';
+    return;
+  }
+  list.forEach(function(sk){
+    var stats=skillStats(sk);
+    var equipped=eqIds.indexOf(sk.id)>=0;
+    var next=skillExpNext(sk.lv);
+    var pct=sk.lv>=SKILL_LV_MAX?100:clamp(sk.exp/next*100,0,100);
+    var card=document.createElement("div");
+    card.className="charCard skillCard"+(equipped?" equipped":"");
+    card.style.borderColor=equipped?"#ffe45e":sk.color;
+    card.innerHTML='<div class="face" style="background:'+sk.color+'">'+esc(sk.icon)+'</div>'
+      +'<h4>'+esc(sk.name)+'<span class="rar" style="background:'+sk.rankColor+'">'+sk.rank+'</span></h4>'
+      +'<p class="skillText">'+esc(sk.text)+'</p>'
+      +'<div class="powLine">威力 ×'+stats.power+' ・ 範囲 '+stats.radius+' ・ CT '+stats.cd+'秒<br>'
+      +esc(sk.elemLabel)+'属性'+(sk.effectLabels&&sk.effectLabels.length?" ・ "+esc(sk.effectLabels.join("・")):"")
+      +' ・ '+fmt(sk.price)+'コイン</div>'
+      +'<div class="lv">熟練Lv.'+sk.lv+'「'+stats.title+'」'+(equipped?"・装備中":"")+'</div>'
+      +'<div class="skillExp"><i style="width:'+pct+'%"></i></div>'
+      +'<div class="skillMeta">'
+      +(sk.lv>=SKILL_LV_MAX?"<b>神域に到達</b> ・ 熟練EXP MAX"
+        :"熟練EXP "+fmt(sk.exp)+" / "+fmt(next)+" ・ 次のLvまであと"+fmt(next-sk.exp)
+          +(stats.milestone?"<br>つぎの節目強化: Lv."+stats.milestone:""))
+      +'<br>使用'+fmt(sk.uses)+'回 ・ 命中'+fmt(sk.hits)+' ・ 撃破'+fmt(sk.kills)
+      +'</div>';
+    var row=document.createElement("div");row.className="skillBtnsRow";
     var btn=document.createElement("button");
-    if(lv){
-      btn.className="equip";
-      btn.textContent=META.equippedWeapon===w.id?"装備中":"この武器を装備";
-      btn.onclick=function(){META.equippedWeapon=w.id;persist();renderHome();sfx.card()};
-    }else{
-      btn.className="equip get";
-      btn.textContent="武器ガチャでGET";
-      btn.onclick=function(){setGachaMode("weapon");showTab("gacha")};
-    }
-    card.appendChild(btn);
+    btn.className="equip";
+    btn.textContent=equipped?"装備中（外す）":(eqIds.length>=2?"装備は2つまで":"この技を装備");
+    btn.disabled=!equipped&&eqIds.length>=2;
+    btn.onclick=function(){
+      if(equipped)META.equippedSkills=eqIds.filter(function(id){return id!==sk.id});
+      else if((META.equippedSkills||[]).length<2)META.equippedSkills.push(sk.id);
+      persist();renderHome();sfx.card();
+    };
+    var del=document.createElement("button");
+    del.className="skillDel";del.textContent="削除";
+    del.setAttribute("aria-label","技「"+sk.name+"」を削除");
+    del.onclick=function(){
+      if(del.dataset.confirm!=="1"){
+        del.dataset.confirm="1";del.textContent="本当に？";del.classList.add("confirm");
+        setTimeout(function(){del.dataset.confirm="";del.textContent="削除";del.classList.remove("confirm")},2600);
+        return;
+      }
+      META.customSkills=(META.customSkills||[]).filter(function(x){return x.id!==sk.id});
+      META.equippedSkills=(META.equippedSkills||[]).filter(function(id){return id!==sk.id});
+      persist();renderHome();sfx.card();
+    };
+    row.appendChild(btn);row.appendChild(del);
+    card.appendChild(row);
     box.appendChild(card);
   });
 }
+function bindSkillWorkshop(){
+  var nameEl=$("skillName"),textEl=$("skillText");
+  if(!nameEl||!textEl)return;
+  [nameEl,textEl].forEach(function(el){
+    el.addEventListener("input",function(){clearAppraisal();updateSkillCharCount()});
+  });
+  $("appraiseBtn").onclick=runAppraisal;
+  $("skillCollectionJump").onclick=function(){audio();showTab("char")};
+  var chips=document.querySelectorAll("[data-ex-text]");
+  for(var i=0;i<chips.length;i++){
+    (function(chip){
+      chip.onclick=function(){
+        nameEl.value=chip.dataset.exName||"";
+        textEl.value=chip.dataset.exText||"";
+        clearAppraisal();updateSkillCharCount();audio();tone(880,.08,"triangle",.06);
+      };
+    })(chips[i]);
+  }
+  updateSkillCharCount();
+}
+
 function showTab(tab){
   if(tab==="admin"&&!fb.isAdmin)tab="home";
   currentTab=tab;
@@ -3827,6 +4743,7 @@ function planCharPulls(count){
 }
 var gachaBusy=false;
 function pullGacha(count){
+  if(gachaMode!=="char"){setGachaMode("weapon");return}
   if(gachaBusy)return;
   audio();
   var isChar=gachaMode==="char",cost=GACHA_COST[gachaMode];
@@ -4304,7 +5221,7 @@ function showAdminTab(tab){
 }
 function renderAdminOverview(){
   var stats=[
-    [STAGES.length,"ステージ"],[WEAPONS.length+"種","武器"],[CHARS.length+"人","店員"],
+    [STAGES.length,"ステージ"],[(META.customSkills||[]).length+"個","自分の自作技"],[CHARS.length+"人","店員"],
     ["Lv."+META.playerLevel,"自分のレベル"],[fmt(META.coins),"自分のコイン"],[fmt(META.gems),"自分の宝石"],
     [Object.keys(META.stars).length+"/"+STAGES.length,"自分のクリア"],[fmt(META.totalKills),"累計撃破"],[fmt(META.best),"ベスト"]
   ];
@@ -4313,7 +5230,7 @@ function renderAdminOverview(){
   }).join("");
   $("adminOverviewText").textContent="ログイン中: "
     +(fb.user?(fb.user.displayName||fb.user.email||"管理者"):"-")
-    +" ／ ユーザーのコイン・宝石・武器付与、ステージ解放、BANは「ユーザー」タブから操作できます。";
+    +" ／ ユーザーのコイン・宝石・通常攻撃武器の付与、ステージ解放、BANは「ユーザー」タブから操作できます。自作技は各プレイヤーが技工房で作ります。";
   var ann=$("announce");
   $("adminCurrentAnnounce").textContent=(!ann.hidden&&ann.textContent)
     ?ann.textContent.replace(/^お知らせ：/,""):"現在お知らせはありません。";
@@ -4468,6 +5385,7 @@ window.addEventListener("keydown",function(e){
   if(typing&&k!=="escape")return; /* 入力欄の文字（p/r/スペース等）をゲーム操作にしない */
   if(["arrowleft","arrowright","arrowup","arrowdown"," "].indexOf(k)>=0&&state!=="menu")e.preventDefault();
   if(k===" "&&state==="playing"){activateFever();e.preventDefault()}
+  if(state==="playing"&&(k==="1"||k==="2"))castSkill(+k-1);
   if((k===" "||k==="enter")&&state==="over"&&!$("over").hidden)startGame(currentStage);
   if(k==="r"&&(state==="over"||state==="pause"))startGame(currentStage);
   if(k==="p"||k==="escape"){
@@ -4510,7 +5428,7 @@ $("quitPlayBtn").onclick=openQuitConfirm;
 $("quitYesBtn").onclick=function(){sfx.coin();quitToHome()};
 $("quitNoBtn").onclick=closeQuitConfirm;
 $("homeBtn").onclick=function(){showHome("home")};
-$("overGachaBtn").onclick=function(){showHome("gacha")};
+$("overGachaBtn").onclick=function(){setGachaMode("weapon");showHome("gacha")};
 $("pauseBtn").onclick=function(){audio();togglePause()};
 $("feverBtn").addEventListener("pointerdown",function(e){e.preventDefault();audio();activateFever()});
 $("muteBtn").onclick=function(){
@@ -4537,26 +5455,20 @@ $("charGachaJump").onclick=function(){audio();setGachaMode("char");showTab("gach
 var filterBtns=$("weaponFilter").children;
 for(var fb2=0;fb2<filterBtns.length;fb2++){
   (function(btn){btn.onclick=function(){
-    weaponFilter=btn.dataset.filter;
-    weaponVisible=WEAPON_PAGE_SIZE;
+    skillFilter=btn.dataset.filter;
     for(var i=0;i<filterBtns.length;i++)filterBtns[i].classList.toggle("on",filterBtns[i]===btn);
-    renderWeapons();
+    renderSkills();
   }})(filterBtns[fb2]);
 }
 $("weaponSearch").addEventListener("input",function(e){
-  weaponSearchText=e.target.value;
-  weaponVisible=WEAPON_PAGE_SIZE;
-  renderWeapons();
+  skillSearchText=e.target.value;
+  renderSkills();
 });
 $("weaponSort").addEventListener("change",function(e){
-  weaponSortMode=e.target.value;
-  weaponVisible=WEAPON_PAGE_SIZE;
-  renderWeapons();
+  skillSortMode=e.target.value;
+  renderSkills();
 });
-$("weaponMoreBtn").onclick=function(){
-  weaponVisible+=WEAPON_PAGE_SIZE;
-  renderWeapons();sfx.card();
-};
+bindSkillWorkshop();
 var navBtns=$("homeNav").children;
 for(var nb=0;nb<navBtns.length;nb++){
   (function(btn){btn.onclick=function(){audio();tone(880,.08,"triangle",.06);showTab(btn.dataset.tab)}})(navBtns[nb]);

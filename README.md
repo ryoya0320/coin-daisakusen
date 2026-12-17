@@ -12,26 +12,46 @@
   シナジーが揃うと進化カード、ホームにはミッション報酬があります
 - エリアは画面よりずっと広く、カメラが追いかけます。右下にミニマップあり
 - 宝石を集めてレベルアップし、強化カードを1枚選ぶ（成長はゆっくりめ）
-- コイン／宝石で武器ガチャ（全1000種・1回100コイン）と店員ガチャ（全12人・1回150コイン）。
-  武器は既存37種＋決定的生成963種で、内訳はLR 5／UR 15／SSR 60／SR 140／R 300／N 480。
-  排出率はLR 0.1%／UR 0.4%／SSR 3%／SR 12%／R 30%／N 54.5%（10連はR以上1つ確定）。
-  天井／救済はSSR以上80回・UR以上300回・新規武器25回で確定し、残り回数をガチャ画面に表示。
-  武器はレアリティで火力が大きく違い、SSRは同レベルSRの約4倍、UR・LRはさらに上
-  （基礎火力・攻撃間隔・範囲・射程・貫通・会心・特殊効果・エフェクト色／形状が個体ごとに違う）。
-  ダブるとレベルアップ（最大Lv.5）、Lv.MAXダブりは武器がレアリティ別返還（N20〜LR1000コイン）、
-  店員60コイン返還。コレクションは検索・レアリティ絞り込み・所持のみ・戦闘力順などの並び替えに対応し、
-  40種ずつ段階表示する
-- ステージを遊ぶとプレイヤーレベルが上がり、称号・報酬・解放要素（Lv.3でガチャ10連）が付きます
+- 技は武器ガチャではなく「技工房」で作る。技名（任意）と技の内容を自由文で書き、
+  「AI鑑定」で文章の意味語（炎／氷／雷／闇／光／毒／爆発／隕石／ブラックホール／
+  ビーム／雨／回復／シールド／時間停止／召喚など）・規模語・数字を読み取り、
+  属性・範囲・威力・追加効果・クールタイム・ランク（F〜SSS）とコイン価格を提示する。
+  単一HTMLに外部AI APIキーを埋め込まないため鑑定は端末内の決定的なエンジンで、
+  同じ文章は必ず同じ鑑定結果・価格になる（再鑑定で安くできない）。
+  強い言葉ほど威力・範囲が上がるが、価格は指数的に、クールタイムも長くなる
+  （弱い技は数十コイン、災害級は数万コイン）。鑑定結果を見てからコインで購入でき、
+  残高不足は明示される。購入した技はコレクション（最大40個）に保存され、最大2つまで装備できる。
+  プレイ中は左下の装備技ボタン（クールタイム残り表示付き）で発動し、技名が短く表示される。
+  効果は実際のゲーム内挙動・色・範囲・状態異常（燃焼／凍結／毒／連鎖／吹き飛ばし／
+  吸い込み／回復／シールド／時間停止／召喚など）に反映される
+- 自作技には熟練度がある。使って当てる・倒すほど熟練EXPがたまり、Lv.100まで上がる。
+  称号は見習い→修行中→熟練→熟達→達人→極み→超極み→神域と変わり、レベルが上がると
+  威力・範囲・効果時間が少しずつ伸び、クールタイムが少し短くなる。
+  節目（Lv.10範囲拡大／25威力アップ＋二重発動／50威力大アップ＋CT短縮／
+  75効果時間・範囲強化／100神域で最大強化）で追加効果や演出が強化される。
+  技工房／コレクションで各技のレベル・熟練EXPバー・次のレベルまで・総使用回数・
+  撃破数・現在の威力等が見え、プレイ結果画面でもそのランの熟練度の伸びが分かる
+- 店員は店員ガチャ（全12人・1回150コイン／宝石15個）。排出率はSSR 3%／SR 12%／R 30%／N 55%
+  （10連はR以上1つ確定、プレイヤーLv.3解放）。ダブるとレベルアップ（最大Lv.5）、
+  Lv.5ダブりは60コイン返還。通常攻撃の武器データ（全1000種）は既存セーブ互換と
+  管理者付与用に内部で保持するが、入手は技工房の自作技が中心になる
+- ステージを遊ぶとプレイヤーレベルが上がり、称号・報酬・解放要素（Lv.3で店員ガチャ10連）が付きます
 
 ## アカウントとセーブ
 - ゲストのまま遊ぶと、この端末にローカルセーブされます
-- アカウントを作成／ログインすると、コイン・武器・ステージ進行・プレイヤーレベルが
+- アカウントを作成／ログインすると、コイン・自作技と熟練度・ステージ進行・プレイヤーレベルが
   ゲーム専用 Firebase プロジェクト `konbini-survival` の Firestore にクラウド保存され、
   別の端末でも続きから遊べます（新規アカウントにはゲストの進行が引き継がれます）
 - ログイン中はゲストのローカルセーブを上書きしません。ログアウトするとゲストの続きに戻れます
+- 自作技は `customSkills`（最大40個。技名16文字・文章120文字まで、ランク・価格・
+  熟練Lv/EXP・使用/命中/撃破数）と `equippedSkills`（装備中、最大2個）で保存します
+  （セーブ形式 `saveVersion: 3`）。技の性能は読み込み時に文章から再鑑定して決めるため、
+  保存値を書き換えても威力は変わりません。入力文はHTMLとして解釈されないよう
+  エスケープして表示します
 - 武器1000種の所有は `weaponBits`（1000bitを16進250文字）と `weaponLevels`
   （Lv.2以上の武器だけ `番号:Lv` の疎な文字列）で保存します。全1000種Lv.5でも約6KBです。
-  旧形式（`weapons` マップ・最大37種）のセーブは、名前・所有・レベル・装備を引き継いで自動移行します
+  旧形式（`weapons` マップ・最大37種）と v2 形式のセーブは、自作技が空の状態で
+  そのまま引き継いで v3 へ自動移行します
 - パスワードは Firebase Auth が管理し、アプリ側では保存しません
 - `index.html` 内の Firebase Web 設定（apiKey など）は公開前提のクライアント設定で、
   秘密鍵ではありません。アクセス制御は下の Firestore セキュリティルールで行います
@@ -60,6 +80,12 @@
 ## セットアップ手順（Firebase 側で必要な作業）
 
 ### 現在の状態（2026-12-17 時点）
+- 技工房（自作技＋AI鑑定＋熟練Lv.100）が入り、セーブ形式が
+  `saveVersion: 3`（v2 の内容＋`customSkills` / `equippedSkills`）に変わりました。
+  **Firestoreルールの再公開が必要です**（下の手順1）。再公開までは、ゲストの
+  ローカルセーブは通常どおり使えますが、ログイン中のクラウド保存は旧ルールに
+  弾かれて権限エラーになります（既存クラウドセーブの読み込みは可能で、
+  再公開後の次の保存で v3 へ自動移行します）。
 - 武器ガチャが全1000種（LR/UR入り・天井付き）になり、セーブ形式が
   `saveVersion: 2`（`weaponBits` / `weaponLevels` / 天井カウンタ）に変わりました。
   `firestore.rules` と下のルール全文は新形式対応に更新済みですが、
@@ -141,8 +167,11 @@ service cloud.firestore {
     // セーブデータの形と上限チェック（極端な値の書き込みを防ぐ）
     // 武器1000種の所有は weaponBits（1000bitを16進250文字）と
     // weaponLevels（Lv.2以上の武器だけ "番号:Lv" の疎な文字列）で保存する。
-    // 全1000種Lv.5でも約6KBで、ドキュメント上限1MiBに十分収まる。
-    // 旧形式（weaponsマップ・最大37種）も移行期間は受け付ける。
+    // 自作技（技工房）は customSkills（最大40個のリスト。技名・文章・
+    // ランク・価格・熟練Lv/EXP・使用/命中/撃破数）と equippedSkills
+    // （装備中、最大2個）で保存する。技の性能はクライアントが文章から
+    // 再鑑定して決めるため、保存値を書き換えても威力は変わらない。
+    // 旧形式（weaponsマップ・最大37種）と v2 形式も移行期間は受け付ける。
     function validSaveCommon(s) {
       return s.get('coins', -1) is int && s.get('coins', -1) >= 0 && s.get('coins', -1) <= 99999999 &&
         s.get('gems', -1) is int && s.get('gems', -1) >= 0 && s.get('gems', -1) <= 9999999 &&
@@ -199,8 +228,37 @@ service cloud.firestore {
         s.get('weaponPityNew', -1) is int && s.get('weaponPityNew', -1) >= 0 && s.get('weaponPityNew', -1) <= 24;
     }
 
+    function validSaveV3(s) {
+      return s is map &&
+        s.keys().hasOnly(['coins', 'gems', 'owned', 'equipped', 'unlocked',
+                          'stars', 'best', 'totalKills', 'totalClears',
+                          'gachaPulls', 'playerLevel', 'playerXp',
+                          'saveVersion', 'weaponBits', 'weaponLevels',
+                          'customSkills', 'equippedSkills',
+                          'equippedWeapon', 'missions',
+                          'weaponPitySSR', 'weaponPityUR', 'weaponPityNew']) &&
+        s.keys().hasAll(['coins', 'gems', 'owned', 'equipped', 'unlocked',
+                         'stars', 'best', 'totalKills', 'totalClears',
+                         'gachaPulls', 'playerLevel', 'playerXp',
+                         'saveVersion', 'weaponBits', 'weaponLevels',
+                         'customSkills', 'equippedSkills',
+                         'equippedWeapon', 'missions',
+                         'weaponPitySSR', 'weaponPityUR', 'weaponPityNew']) &&
+        validSaveCommon(s) &&
+        s.get('saveVersion', 0) is int && s.get('saveVersion', 0) == 3 &&
+        s.get('weaponBits', '') is string && s.get('weaponBits', '').size() == 250 &&
+        s.get('weaponBits', '').matches('^[0-9a-f]{250}$') &&
+        s.get('weaponLevels', '') is string && s.get('weaponLevels', '').size() <= 8000 &&
+        s.get('weaponLevels', '').matches('^([0-9]{1,3}:[2-5](,[0-9]{1,3}:[2-5])*)?$') &&
+        s.get('customSkills', []) is list && s.get('customSkills', []).size() <= 40 &&
+        s.get('equippedSkills', []) is list && s.get('equippedSkills', []).size() <= 2 &&
+        s.get('weaponPitySSR', -1) is int && s.get('weaponPitySSR', -1) >= 0 && s.get('weaponPitySSR', -1) <= 79 &&
+        s.get('weaponPityUR', -1) is int && s.get('weaponPityUR', -1) >= 0 && s.get('weaponPityUR', -1) <= 299 &&
+        s.get('weaponPityNew', -1) is int && s.get('weaponPityNew', -1) >= 0 && s.get('weaponPityNew', -1) <= 24;
+    }
+
     function validSave(s) {
-      return validSaveV2(s) || validSaveLegacy(s);
+      return validSaveV3(s) || validSaveV2(s) || validSaveLegacy(s);
     }
 
     function validUserDoc(d) {
