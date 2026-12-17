@@ -503,6 +503,70 @@
   #page-admin .themeBtn.on{border-color:var(--adm-accent);background:var(--adm-soft)}
   #page-admin .fine{color:var(--adm-sub)}
   #adminMsg,#adminAnnounceMsg{color:var(--adm-accent)!important;font-weight:800}
+  /* 武器付与（対象ユーザー内） */
+  #page-admin .grantSection{margin-top:14px;padding-top:14px;border-top:1.5px dashed var(--adm-border)}
+  #page-admin .grantHead{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  #page-admin .grantHead h4{margin:0;font-size:15px;color:var(--adm-text)}
+  #page-admin .grantHead span{flex:0 0 auto;background:var(--adm-soft);border:1.5px solid var(--adm-border);
+    color:var(--adm-accent);border-radius:99px;padding:4px 10px;font-size:11.5px;font-weight:800}
+  #page-admin .grantSteps{margin-top:5px!important;line-height:1.55}
+  #page-admin .grantTools{display:grid;grid-template-columns:minmax(0,1fr) 112px;gap:8px;margin-top:10px}
+  #page-admin .grantTools .field{width:100%;min-width:0;margin-top:0}
+  #page-admin .grantResultText{margin-top:8px!important;font-weight:800}
+  #page-admin .grantWeaponList{display:grid;gap:8px;margin-top:8px}
+  #page-admin .grantWeapon{width:100%;display:flex;align-items:center;gap:10px;text-align:left;
+    background:var(--adm-card);border:1.5px solid var(--adm-border);border-radius:18px;
+    color:var(--adm-text);padding:10px 11px;min-height:58px;box-shadow:0 4px 12px rgba(190,90,130,.07)}
+  #page-admin .grantWeapon.sel{border-color:var(--adm-accent);background:var(--adm-soft);
+    box-shadow:0 0 0 2px var(--adm-accent2) inset}
+  #page-admin .grantWeapon .gface{flex:0 0 40px;width:40px;height:40px;border-radius:13px;
+    display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:800;color:#2a1030}
+  #page-admin .grantWeapon .gmain{flex:1;min-width:0}
+  #page-admin .grantWeapon .gname{display:block;font-size:13.5px;font-weight:800;line-height:1.35;overflow-wrap:anywhere}
+  #page-admin .grantWeapon .gmeta{display:block;margin-top:2px;color:var(--adm-sub);font-size:11px;font-weight:700;line-height:1.4;overflow-wrap:anywhere}
+  #page-admin .grantWeapon .gstatus{flex:0 0 auto;border-radius:99px;padding:5px 8px;font-size:11px;font-weight:800;
+    background:var(--adm-bg);border:1.5px solid var(--adm-border);color:var(--adm-sub)}
+  #page-admin .grantWeapon .gstatus.owned{background:var(--adm-accent);border-color:var(--adm-accent);color:#fff}
+  #page-admin .grantMore{width:100%;margin-top:9px}
+  #page-admin .grantSelected{margin-top:10px;background:var(--adm-soft);border:1.5px solid var(--adm-border);
+    border-radius:20px;padding:12px}
+  #page-admin .grantSelected[hidden]{display:none}
+  #page-admin .grantSelectedLabel{margin:0!important;color:var(--adm-accent)!important;font-size:11px!important;font-weight:800}
+  #page-admin .grantSelected h4{margin:3px 0 3px;font-size:16px;line-height:1.35;color:var(--adm-text);overflow-wrap:anywhere}
+  #page-admin .grantSelected p{line-height:1.55}
+  #page-admin .grantLevels{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:10px}
+  #page-admin .grantLevelBtn{min-height:46px;border-radius:14px;border:1.5px solid var(--adm-border);
+    background:var(--adm-card);color:var(--adm-text);font-size:13px;font-weight:800;padding:8px 2px}
+  #page-admin .grantLevelBtn.on{background:linear-gradient(180deg,var(--adm-accent2),var(--adm-accent));
+    border-color:var(--adm-accent);color:#fff;box-shadow:0 4px 0 rgba(190,70,115,.35)}
+  #page-admin .grantSummary{margin-top:10px!important;background:var(--adm-card);border:1.5px solid var(--adm-border);
+    border-radius:14px;padding:9px 11px;color:var(--adm-text)!important;font-weight:800}
+  #page-admin .grantOpen{width:100%;margin-top:10px}
+  #page-admin .grantOpen:disabled,#page-admin .grantConfirmBtns button:disabled{opacity:.55}
+  #adminWeaponMsg{margin-top:10px!important;font-weight:800;line-height:1.55}
+  #adminWeaponMsg.success{color:#1d9e75!important}
+  #adminWeaponMsg.error{color:#e0456b!important}
+  #page-admin .grantConfirm{position:fixed;inset:0;z-index:40;display:flex;align-items:center;justify-content:center;
+    padding:16px;background:rgba(58,20,38,.55);backdrop-filter:blur(3px)}
+  #page-admin .grantConfirm[hidden]{display:none}
+  #page-admin .grantConfirmPanel{width:min(430px,100%);max-height:calc(100dvh - 32px);overflow-y:auto;
+    background:var(--adm-card);color:var(--adm-text);border:1.5px solid var(--adm-border);
+    border-radius:26px;padding:18px 16px;box-shadow:0 18px 48px rgba(58,20,38,.35)}
+  #page-admin .grantConfirmPanel h3{margin:0 0 12px;font-size:18px}
+  #page-admin .grantConfirmList{margin:0;display:grid;gap:7px}
+  #page-admin .grantConfirmList>div{display:grid;grid-template-columns:96px minmax(0,1fr);gap:10px;
+    background:var(--adm-bg);border:1.5px solid var(--adm-border);border-radius:14px;padding:9px 11px}
+  #page-admin .grantConfirmList dt{color:var(--adm-sub);font-size:11.5px;font-weight:800}
+  #page-admin .grantConfirmList dd{margin:0;font-size:13px;font-weight:800;line-height:1.45;overflow-wrap:anywhere}
+  #adminGrantConfirmNote{margin-top:11px!important;line-height:1.6;font-weight:700}
+  #adminGrantConfirmMsg{margin-top:9px!important;color:#e0456b!important;font-weight:800;line-height:1.55}
+  #adminGrantConfirmMsg:empty{display:none}
+  #page-admin .grantConfirmBtns{display:grid;grid-template-columns:1fr 1.25fr;gap:9px;margin-top:14px}
+  @media(max-width:420px){
+    #page-admin .grantTools{grid-template-columns:minmax(0,1fr) 104px}
+    #page-admin .grantWeapon .gstatus{padding:5px 6px}
+    #page-admin .grantConfirmList>div{grid-template-columns:82px minmax(0,1fr)}
+  }
   @media(max-width:560px){
     #page-admin{padding:12px 10px 14px;border-radius:22px}
     #page-admin .adminTabs button{font-size:11.5px;padding:8px 1px}
@@ -751,6 +815,44 @@
               <select class="field" id="adminStageSel" aria-label="解放ステージ"></select>
               <button class="okBtn" id="adminUnlock">ステージ解放</button>
             </div>
+            <div class="grantSection" id="adminWeaponGrant">
+              <div class="grantHead">
+                <h4>武器を付与</h4>
+                <span id="adminWeaponOwnedCount">所有 -/1000種</span>
+              </div>
+              <p class="grantSteps">①武器を検索 → ②武器を選ぶ → ③付与レベルを選ぶ → ④確認して付与。所有済みの武器はレベルが下がらず、指定レベル以下なら現在のレベルのままです。</p>
+              <div class="grantTools">
+                <input class="field" id="adminWeaponSearch" type="search" placeholder="武器名・ID・No.で検索" autocomplete="off" aria-label="付与する武器を検索">
+                <select class="field" id="adminWeaponRarity" aria-label="レアリティで絞り込み">
+                  <option value="all">全レア</option>
+                  <option value="LR">LR</option>
+                  <option value="UR">UR</option>
+                  <option value="SSR">SSR</option>
+                  <option value="SR">SR</option>
+                  <option value="R">R</option>
+                  <option value="N">N</option>
+                </select>
+              </div>
+              <p class="grantResultText" id="adminWeaponResultCount"></p>
+              <div class="grantSelected" id="adminWeaponSelected" hidden>
+                <p class="grantSelectedLabel">選択中の武器</p>
+                <h4 id="adminWeaponSelectedName"></h4>
+                <p id="adminWeaponSelectedMeta"></p>
+                <p id="adminWeaponCurrent"></p>
+                <div class="grantLevels" id="adminWeaponLevels" role="group" aria-label="付与レベル">
+                  <button type="button" class="grantLevelBtn" data-level="1">Lv.1</button>
+                  <button type="button" class="grantLevelBtn" data-level="2">Lv.2</button>
+                  <button type="button" class="grantLevelBtn" data-level="3">Lv.3</button>
+                  <button type="button" class="grantLevelBtn" data-level="4">Lv.4</button>
+                  <button type="button" class="grantLevelBtn" data-level="5">Lv.5</button>
+                </div>
+                <p class="grantSummary" id="adminWeaponSummary"></p>
+                <button type="button" class="miniBtn primary grantOpen" id="adminWeaponGrantBtn">確認して付与する</button>
+              </div>
+              <div class="grantWeaponList" id="adminWeaponList"></div>
+              <button type="button" class="miniBtn grantMore" id="adminWeaponMore" hidden>もっと見る</button>
+              <p id="adminWeaponMsg" role="status" aria-live="polite"></p>
+            </div>
             <div class="adminRow">
               <button class="dangerBtn" id="adminReset">セーブをリセット</button>
               <button class="dangerBtn" id="adminBan">BANする</button>
@@ -804,6 +906,28 @@
             </div>
           </div>
           <p class="fine">ルール全文と管理者付与の手順は README.md（firestore.rules）にあります。パスワードはFirebase Authが管理し、このアプリでは保存しません。</p>
+        </div>
+
+        <div class="grantConfirm" id="adminGrantConfirm" hidden role="dialog" aria-modal="true" aria-labelledby="adminGrantConfirmTitle">
+          <div class="grantConfirmPanel">
+            <h3 id="adminGrantConfirmTitle">この内容で付与しますか？</h3>
+            <dl class="grantConfirmList">
+              <div><dt>プレイヤー</dt><dd id="adminGrantConfirmPlayer"></dd></div>
+              <div><dt>武器</dt><dd id="adminGrantConfirmWeapon"></dd></div>
+              <div><dt>レアリティ</dt><dd id="adminGrantConfirmRarity"></dd></div>
+              <div><dt>武器ID</dt><dd id="adminGrantConfirmId"></dd></div>
+              <div><dt>現在の状態</dt><dd id="adminGrantConfirmCurrent"></dd></div>
+              <div><dt>付与レベル</dt><dd id="adminGrantConfirmLevel"></dd></div>
+              <div><dt>付与後</dt><dd id="adminGrantConfirmAfter"></dd></div>
+              <div><dt>所有数</dt><dd id="adminGrantConfirmCount"></dd></div>
+            </dl>
+            <p id="adminGrantConfirmNote"></p>
+            <p id="adminGrantConfirmMsg" role="alert"></p>
+            <div class="grantConfirmBtns">
+              <button type="button" class="miniBtn" id="adminGrantCancel">キャンセル</button>
+              <button type="button" class="miniBtn primary" id="adminGrantYes">付与する</button>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -3758,6 +3882,9 @@ function buildDome(){
 
 /* ---------- 管理者画面（専用管理者アカウントのみ） ---------- */
 var adminTarget=null;
+var adminWeaponSelected=null,adminWeaponLevel=1,adminWeaponVisible=20;
+var adminWeaponGrantBusy=false,adminPendingGrant=null;
+var ADMIN_WEAPON_PAGE_SIZE=20;
 function renderAdminRates(){
   $("adminRates").textContent="武器"+WEAPONS.length+"種（LR "+WEAPONS_BY_RAR.LR.length+"／UR "+WEAPONS_BY_RAR.UR.length
     +"／SSR "+WEAPONS_BY_RAR.SSR.length+"／SR "+WEAPONS_BY_RAR.SR.length+"／R "+WEAPONS_BY_RAR.R.length
@@ -3776,6 +3903,271 @@ function renderAdminRates(){
   }
 }
 function adminMsg(t){$("adminMsg").textContent=t}
+function adminWeaponMsg(t,kind){
+  var el=$("adminWeaponMsg");if(!el)return;
+  el.textContent=t||"";el.className=kind||"";
+}
+function adminTargetSaveWeapons(){
+  return adminTarget?sanitizeSave(adminTarget.data.save||{}).weapons:{};
+}
+function adminWeaponPadNo(w){return ("000"+w.no).slice(-4)}
+function adminWeaponFiltered(){
+  var q=$("adminWeaponSearch").value.trim().toLowerCase();
+  var rar=$("adminWeaponRarity").value;
+  var terms=q.split(/\s+/).filter(Boolean);
+  var list=WEAPONS.filter(function(w){
+    if(rar!=="all"&&w.rar!==rar)return false;
+    var hay=w.searchText+" no."+adminWeaponPadNo(w)+" "+adminWeaponPadNo(w)+" #"+w.no;
+    for(var i=0;i<terms.length;i++)if(hay.indexOf(terms[i])<0)return false;
+    return true;
+  }).slice();
+  function score(w){
+    if(!q)return 3;
+    if(q===w.id||q===String(w.no)||q===adminWeaponPadNo(w)||q==="no."+adminWeaponPadNo(w))return 0;
+    if(w.id.indexOf(q)===0||w.name.toLowerCase().indexOf(q)===0)return 1;
+    if(w.name.toLowerCase().indexOf(q)>=0)return 2;
+    return 3;
+  }
+  list.sort(function(a,b){
+    return score(a)-score(b)||b.rank-a.rank||a.no-b.no;
+  });
+  return list;
+}
+function adminGrantOutcome(weapons,w,level){
+  var current=weapons[w.id]||0,before=Object.keys(weapons).length;
+  return {current:current,level:level,finalLevel:Math.max(current,level),
+          beforeCount:before,afterCount:before+(current?0:1)};
+}
+function adminGrantOutcomeText(o){
+  if(!o.current)return "未所有 → Lv."+o.level+"で新規付与。所有数は "+o.beforeCount+"種 → "+o.afterCount+"種になります。";
+  if(o.level>o.current)return "所有 Lv."+o.current+" → Lv."+o.level+"へレベルアップ。所有数は "+o.beforeCount+"種のままです。";
+  return "所有 Lv."+o.current+"。指定したLv."+o.level+"以下なので、Lv."+o.current+"のまま下がりません。所有数は "+o.beforeCount+"種のままです。";
+}
+function renderAdminWeaponSelected(){
+  var box=$("adminWeaponSelected");
+  if(!adminTarget||!adminWeaponSelected){box.hidden=true;return}
+  var w=adminWeaponSelected,weapons=adminTargetSaveWeapons();
+  var o=adminGrantOutcome(weapons,w,adminWeaponLevel);
+  box.hidden=false;
+  $("adminWeaponSelectedName").textContent=w.name;
+  $("adminWeaponSelectedMeta").textContent=w.rar+" ／ No."+adminWeaponPadNo(w)+" ／ ID: "+w.id
+    +" ／ 付与後Lv."+o.finalLevel+"の戦闘力 "+fmt(combatPower(w,o.finalLevel));
+  $("adminWeaponCurrent").textContent=o.current
+    ?"このプレイヤーは所有済みです（現在 Lv."+o.current+"）。"
+    :"このプレイヤーはまだ所有していません。";
+  var btns=$("adminWeaponLevels").children;
+  for(var i=0;i<btns.length;i++){
+    var on=parseInt(btns[i].dataset.level,10)===adminWeaponLevel;
+    btns[i].classList.toggle("on",on);
+    btns[i].setAttribute("aria-pressed",on?"true":"false");
+  }
+  $("adminWeaponSummary").textContent=adminGrantOutcomeText(o);
+  var grantBtn=$("adminWeaponGrantBtn");
+  grantBtn.disabled=adminWeaponGrantBusy;
+  grantBtn.textContent=adminWeaponGrantBusy?"最新データを確認中…"
+    :(!o.current?"確認して新規付与する":o.level>o.current?"確認してレベルアップする":"確認する（現在のLvのまま）");
+}
+function renderAdminWeaponGrant(){
+  var listBox=$("adminWeaponList"),more=$("adminWeaponMore");
+  if(!adminTarget){
+    $("adminWeaponOwnedCount").textContent="所有 -/"+WEAPONS.length+"種";
+    $("adminWeaponResultCount").textContent="";
+    listBox.innerHTML="";more.hidden=true;renderAdminWeaponSelected();return;
+  }
+  var weapons=adminTargetSaveWeapons();
+  var ownedCount=Object.keys(weapons).length;
+  $("adminWeaponOwnedCount").textContent="所有 "+ownedCount+"/"+WEAPONS.length+"種";
+  var list=adminWeaponFiltered();
+  var shown=list.slice(0,adminWeaponVisible);
+  $("adminWeaponResultCount").textContent="表示 "+shown.length+" / 該当 "+list.length+"種"
+    +"（"+ADMIN_WEAPON_PAGE_SIZE+"種ずつ表示）";
+  more.hidden=shown.length>=list.length;
+  if(!more.hidden)more.textContent="もっと見る（残り"+(list.length-shown.length)+"種）";
+  listBox.innerHTML=list.length?"":"<p>この条件の武器は見つかりませんでした。検索語やレアリティを変えてください。</p>";
+  shown.forEach(function(w){
+    var lv=weapons[w.id]||0;
+    var b=document.createElement("button");
+    b.type="button";
+    b.className="grantWeapon"+(adminWeaponSelected&&adminWeaponSelected.id===w.id?" sel":"");
+    b.setAttribute("aria-pressed",adminWeaponSelected&&adminWeaponSelected.id===w.id?"true":"false");
+    b.innerHTML='<span class="gface" style="background:'+w.color+'">'+esc(w.face)+'</span>'
+      +'<span class="gmain"><span class="gname">'+esc(w.name)+'</span>'
+      +'<span class="gmeta">'+w.rar+' ・ No.'+adminWeaponPadNo(w)+' ・ ID: '+esc(w.id)
+      +' ・ 戦闘力(Lv.1) '+fmt(combatPower(w,1))+'</span></span>'
+      +'<span class="gstatus'+(lv?" owned":"")+'">'+(lv?"所有 Lv."+lv:"未所有")+'</span>';
+    b.onclick=function(){selectAdminWeapon(w)};
+    listBox.appendChild(b);
+  });
+  renderAdminWeaponSelected();
+}
+function selectAdminWeapon(w){
+  if(adminWeaponGrantBusy)return;
+  adminWeaponSelected=w;
+  var current=adminTargetSaveWeapons()[w.id]||0;
+  adminWeaponLevel=!current?1:Math.min(5,current+1);
+  adminWeaponMsg("","");
+  renderAdminWeaponGrant();
+  $("adminWeaponSelected").scrollIntoView({block:"nearest"});
+  sfx.card();
+}
+function refreshAdminTargetInfo(){
+  if(!adminTarget)return;
+  var sv=adminTarget.data.save||{};
+  var targetWeaponCount=Object.keys(sanitizeSave(sv).weapons).length;
+  $("adminTargetName").textContent=(adminTarget.data.displayName||"(名前なし)")+" さん";
+  $("adminTargetInfo").textContent=(adminTarget.data.email||"")+" ／ プレイヤーLv."+(sv.playerLevel||1)
+    +" ／ コイン"+fmt(sv.coins||0)+" ／ 宝石"+fmt(sv.gems||0)
+    +" ／ 武器 "+targetWeaponCount+"/"+WEAPONS.length+"種"
+    +" ／ 解放ステージ "+(sv.unlocked||1)+" ／ "+(adminTarget.data.banned?"BAN中":"通常");
+  $("adminBan").textContent=adminTarget.data.banned?"BANを解除する":"BANする";
+}
+function adminGrantErrorText(e){
+  var code=(e&&e.code)||"";
+  if(code.indexOf("permission-denied")>=0)return "Firestoreの権限で拒否されました。管理者権限とルールの公開状態を確認してください。";
+  if(code.indexOf("unavailable")>=0||code.indexOf("network")>=0)return "通信できませんでした。接続を確認して、もう一度試してください。";
+  if(code.indexOf("not-found")>=0)return "対象プレイヤーが見つかりませんでした。";
+  return (e&&e.message)||"不明なエラーが発生しました。";
+}
+function closeAdminGrantConfirm(){
+  $("adminGrantConfirm").hidden=true;
+  $("adminGrantConfirmMsg").textContent="";
+  adminPendingGrant=null;
+}
+function openAdminGrantConfirm(){
+  if(adminWeaponGrantBusy)return;
+  if(!fb.isAdmin||!fb.ready||!adminTarget||!adminWeaponSelected){
+    adminWeaponMsg("付与できません。管理者でログインし、プレイヤーと武器を選んでください。","error");
+    return;
+  }
+  var uid=adminTarget.uid,weapon=adminWeaponSelected,level=adminWeaponLevel;
+  adminWeaponGrantBusy=true;
+  renderAdminWeaponSelected();
+  adminWeaponMsg("対象プレイヤーの最新データを確認しています…","");
+  fb.db.collection("users").doc(uid).get().then(function(doc){
+    if(!adminTarget||adminTarget.uid!==uid)throw new Error("対象プレイヤーが変わりました。もう一度選んでください。");
+    if(!doc.exists)throw new Error("対象プレイヤーが見つかりませんでした。");
+    adminTarget.data=doc.data()||{};
+    refreshAdminTargetInfo();
+    renderAdminWeaponGrant();
+    var o=adminGrantOutcome(adminTargetSaveWeapons(),weapon,level);
+    adminPendingGrant={uid:uid,weaponId:weapon.id,level:level};
+    $("adminGrantConfirmPlayer").textContent=(adminTarget.data.displayName||"(名前なし)")+" さん"
+      +(adminTarget.data.email?"（"+adminTarget.data.email+"）":"");
+    $("adminGrantConfirmWeapon").textContent=weapon.name;
+    $("adminGrantConfirmRarity").textContent=weapon.rar;
+    $("adminGrantConfirmId").textContent=weapon.id+"（No."+adminWeaponPadNo(weapon)+"）";
+    $("adminGrantConfirmCurrent").textContent=o.current?"所有済み Lv."+o.current:"未所有";
+    $("adminGrantConfirmLevel").textContent="Lv."+level;
+    $("adminGrantConfirmAfter").textContent="Lv."+o.finalLevel
+      +(!o.current?"（新規付与）":level>o.current?"（レベルアップ）":"（変更なし）");
+    $("adminGrantConfirmCount").textContent=o.beforeCount+"種 → "+o.afterCount+"種";
+    $("adminGrantConfirmNote").textContent=isLegacySave(adminTarget.data.save)
+      ?"旧形式セーブのため、付与と同時に新形式（weaponBits / weaponLevels）へ移行します。装備は自動では変わりません。"
+      :"付与後は対象プレイヤーの所有武器に反映されます。装備は自動では変わりません。";
+    $("adminGrantConfirmMsg").textContent="";
+    $("adminGrantYes").textContent=(o.current&&level<=o.current)?"このままにする":"付与する";
+    $("adminGrantYes").disabled=false;
+    $("adminGrantCancel").disabled=false;
+    $("adminGrantConfirm").hidden=false;
+    adminWeaponMsg("","");
+    $("adminGrantCancel").focus();
+  }).catch(function(e){
+    adminWeaponMsg("付与前の確認に失敗しました："+adminGrantErrorText(e),"error");
+  }).then(function(){
+    adminWeaponGrantBusy=false;
+    renderAdminWeaponSelected();
+  });
+}
+function executeAdminWeaponGrant(){
+  if(adminWeaponGrantBusy||!adminPendingGrant)return;
+  if(!fb.isAdmin||!fb.ready||!adminTarget||adminTarget.uid!==adminPendingGrant.uid){
+    $("adminGrantConfirmMsg").textContent="付与に失敗しました：対象プレイヤーが変わったか、管理者権限がありません。";
+    adminWeaponMsg("付与に失敗しました：対象プレイヤーが変わったか、管理者権限がありません。","error");
+    return;
+  }
+  var pending=adminPendingGrant,weapon=WEAPON_BY_ID[pending.weaponId];
+  if(!weapon){
+    $("adminGrantConfirmMsg").textContent="付与に失敗しました：武器が見つかりませんでした。";
+    return;
+  }
+  adminWeaponGrantBusy=true;
+  $("adminGrantYes").disabled=true;
+  $("adminGrantCancel").disabled=true;
+  $("adminGrantYes").textContent="付与中…";
+  $("adminGrantConfirmMsg").textContent="";
+  adminWeaponMsg("付与しています…","");
+  var ref=fb.db.collection("users").doc(pending.uid);
+  fb.db.runTransaction(function(tx){
+    return tx.get(ref).then(function(doc){
+      if(!doc.exists)throw new Error("対象プレイヤーが見つかりませんでした。");
+      var data=doc.data()||{};
+      var rawSave=(data.save&&typeof data.save==="object"&&!Array.isArray(data.save))?data.save:null;
+      var legacy=isLegacySave(rawSave);
+      var clean=sanitizeSave(rawSave||{});
+      var weapons=clean.weapons;
+      var o=adminGrantOutcome(weapons,weapon,pending.level);
+      weapons[weapon.id]=o.finalLevel;
+      clean.weapons=weapons;
+      var enc=encodeWeaponOwnership(weapons);
+      var newSave={
+        coins:clean.coins,gems:clean.gems,owned:clean.owned,equipped:clean.equipped,
+        unlocked:clean.unlocked,stars:clean.stars,best:clean.best,
+        totalKills:clean.totalKills,totalClears:clean.totalClears,
+        gachaPulls:clean.gachaPulls,playerLevel:clean.playerLevel,playerXp:clean.playerXp,
+        saveVersion:2,weaponBits:enc.weaponBits,weaponLevels:enc.weaponLevels,
+        equippedWeapon:clean.equippedWeapon,missions:clean.missions,
+        weaponPitySSR:clean.weaponPitySSR,weaponPityUR:clean.weaponPityUR,
+        weaponPityNew:clean.weaponPityNew
+      };
+      if(!rawSave){
+        tx.update(ref,{save:newSave,
+          updatedAt:firebase.firestore.FieldValue.serverTimestamp()});
+      }else{
+        /* 最新セーブを基準に武器所有だけを更新し、旧weaponsマップや
+           未知キーは消して新形式へ移行する（同時更新はトランザクションで守る）。 */
+        var patch={updatedAt:firebase.firestore.FieldValue.serverTimestamp()};
+        Object.keys(newSave).forEach(function(k){patch["save."+k]=newSave[k]});
+        Object.keys(rawSave).forEach(function(k){
+          if(!Object.prototype.hasOwnProperty.call(newSave,k)){
+            patch["save."+k]=firebase.firestore.FieldValue.delete();
+          }
+        });
+        tx.update(ref,patch);
+      }
+      return {data:data,newSave:newSave,current:o.current,level:pending.level,
+              finalLevel:o.finalLevel,beforeCount:o.beforeCount,
+              afterCount:o.afterCount,legacy:legacy};
+    });
+  }).then(function(result){
+    adminTarget.data=result.data;
+    adminTarget.data.save=result.newSave;
+    closeAdminGrantConfirm();
+    refreshAdminTargetInfo();
+    renderAdminWeaponGrant();
+    var action=!result.current?"新規付与しました"
+      :result.level>result.current?"レベルアップしました":"現在のレベルを維持しました";
+    var msg="付与完了："+(result.data.displayName||"(名前なし)")+" さんへ「"+weapon.name+"」（"+weapon.rar+"）を"
+      +action+"。武器は Lv."+result.finalLevel+"、所有数は "+result.beforeCount+"種 → "+result.afterCount+"種です。"
+      +(result.legacy?"旧形式セーブも新形式へ移行しました。":"");
+    adminWeaponMsg(msg,"success");
+    adminMsg(msg);
+    sfx.heart();
+    if(fb.user&&pending.uid===fb.user.uid){
+      META=sanitizeSave(result.newSave);
+      renderHome();
+    }
+  }).catch(function(e){
+    var msg="付与に失敗しました："+adminGrantErrorText(e);
+    $("adminGrantConfirmMsg").textContent=msg;
+    adminWeaponMsg(msg,"error");
+  }).then(function(){
+    adminWeaponGrantBusy=false;
+    $("adminGrantYes").disabled=false;
+    $("adminGrantCancel").disabled=false;
+    if(adminPendingGrant)$("adminGrantYes").textContent="もう一度付与する";
+    renderAdminWeaponSelected();
+  });
+}
 function adminSearch(){
   if(!fb.isAdmin||!fb.ready)return;
   var q=$("adminSearch").value.trim().toLowerCase();
@@ -3797,6 +4189,8 @@ function adminSearch(){
     box.innerHTML=users.length?"":"<p>見つからなかったよ。</p>";
     users.forEach(function(u){
       var b=document.createElement("button");
+      b.type="button";
+      b.dataset.uid=u.uid;
       b.className="userRow"+(adminTarget&&adminTarget.uid===u.uid?" sel":"");
       var sv=u.data.save||{};
       b.innerHTML="<span>"+esc(u.data.displayName||"(名前なし)")+(u.data.banned?" 【BAN中】":"")
@@ -3805,6 +4199,17 @@ function adminSearch(){
       b.onclick=function(){selectAdminTarget(u)};
       box.appendChild(b);
     });
+    if(adminTarget){
+      for(var ui=0;ui<users.length;ui++){
+        if(users[ui].uid===adminTarget.uid){
+          adminTarget.data=users[ui].data;
+          refreshAdminTargetInfo();
+          renderAdminWeaponGrant();
+          break;
+        }
+      }
+    }
+    adminSearchRefreshSel();
   }).catch(function(e){
     box.innerHTML="<p>検索に失敗しました。Firestoreの権限設定を確認してください。</p>";
   });
@@ -3812,20 +4217,22 @@ function adminSearch(){
 function selectAdminTarget(u){
   adminTarget=u;
   $("adminTargetBox").hidden=false;
-  var sv=u.data.save||{};
-  var targetWeaponCount=Object.keys(sanitizeSave(sv).weapons).length;
-  $("adminTargetName").textContent=(u.data.displayName||"(名前なし)")+" さん";
-  $("adminTargetInfo").textContent=(u.data.email||"")+" ／ プレイヤーLv."+(sv.playerLevel||1)
-    +" ／ コイン"+fmt(sv.coins||0)+" ／ 宝石"+fmt(sv.gems||0)
-    +" ／ 武器 "+targetWeaponCount+"/"+WEAPONS.length+"種"
-    +" ／ 解放ステージ "+(sv.unlocked||1)+" ／ "+(u.data.banned?"BAN中":"通常");
-  $("adminBan").textContent=u.data.banned?"BANを解除する":"BANする";
+  refreshAdminTargetInfo();
   adminMsg("");
+  adminWeaponMsg("","");
+  /* プレイヤーを変えたら武器選択をリセットして誤付与を防ぐ */
+  adminWeaponSelected=null;
+  adminWeaponLevel=1;
+  adminWeaponVisible=ADMIN_WEAPON_PAGE_SIZE;
+  closeAdminGrantConfirm();
+  renderAdminWeaponGrant();
   adminSearchRefreshSel();
 }
 function adminSearchRefreshSel(){
   var rows=$("adminUsers").children;
-  for(var i=0;i<rows.length;i++)rows[i].classList.remove("sel");
+  for(var i=0;i<rows.length;i++){
+    rows[i].classList.toggle("sel",!!(adminTarget&&rows[i].dataset.uid===adminTarget.uid));
+  }
 }
 function adminUpdate(patch,msg){
   if(!fb.isAdmin||!adminTarget)return;
@@ -3857,6 +4264,7 @@ function showAdminTab(tab){
     $("apanel-"+t).hidden=t!==tab;
   });
   if(tab==="overview")renderAdminOverview();
+  if(tab==="users")renderAdminWeaponGrant();
   if(tab==="gacha")renderAdminRates();
 }
 function renderAdminOverview(){
@@ -3870,7 +4278,7 @@ function renderAdminOverview(){
   }).join("");
   $("adminOverviewText").textContent="ログイン中: "
     +(fb.user?(fb.user.displayName||fb.user.email||"管理者"):"-")
-    +" ／ ユーザーのコイン・宝石付与、ステージ解放、BANは「ユーザー」タブから操作できます。";
+    +" ／ ユーザーのコイン・宝石・武器付与、ステージ解放、BANは「ユーザー」タブから操作できます。";
   var ann=$("announce");
   $("adminCurrentAnnounce").textContent=(!ann.hidden&&ann.textContent)
     ?ann.textContent.replace(/^お知らせ：/,""):"現在お知らせはありません。";
@@ -3892,6 +4300,29 @@ function bindAdmin(){
   $("adminRefreshBtn").onclick=function(){fetchAnnouncement();setTimeout(renderAdminOverview,600);sfx.card()};
   $("adminSearchBtn").onclick=adminSearch;
   $("adminSearch").addEventListener("keydown",function(e){if(e.key==="Enter")adminSearch()});
+  $("adminWeaponSearch").addEventListener("input",function(){
+    adminWeaponVisible=ADMIN_WEAPON_PAGE_SIZE;renderAdminWeaponGrant();
+  });
+  $("adminWeaponRarity").addEventListener("change",function(){
+    adminWeaponVisible=ADMIN_WEAPON_PAGE_SIZE;renderAdminWeaponGrant();
+  });
+  $("adminWeaponMore").onclick=function(){
+    adminWeaponVisible+=ADMIN_WEAPON_PAGE_SIZE;renderAdminWeaponGrant();sfx.card();
+  };
+  var levelBtns=$("adminWeaponLevels").children;
+  for(var li=0;li<levelBtns.length;li++){
+    (function(btn){btn.onclick=function(){
+      if(adminWeaponGrantBusy)return;
+      adminWeaponLevel=parseInt(btn.dataset.level,10)||1;
+      renderAdminWeaponSelected();sfx.card();
+    }})(levelBtns[li]);
+  }
+  $("adminWeaponGrantBtn").onclick=openAdminGrantConfirm;
+  $("adminGrantCancel").onclick=function(){if(!adminWeaponGrantBusy)closeAdminGrantConfirm()};
+  $("adminGrantYes").onclick=executeAdminWeaponGrant;
+  $("adminGrantConfirm").addEventListener("click",function(e){
+    if(e.target===this&&!adminWeaponGrantBusy)closeAdminGrantConfirm();
+  });
   $("adminGiveCoin").onclick=function(){
     var n=Math.max(1,parseInt($("adminCoinAmt").value,10)||0);
     adminUpdate({"save.coins":firebase.firestore.FieldValue.increment(n)},n+"コインを付与しました");
@@ -3951,7 +4382,8 @@ window.addEventListener("keydown",function(e){
   if((k===" "||k==="enter")&&state==="over"&&!$("over").hidden)startGame(currentStage);
   if(k==="r"&&(state==="over"||state==="pause"))startGame(currentStage);
   if(k==="p"||k==="escape"){
-    if(!$("quitConfirm").hidden)closeQuitConfirm();
+    if(!$("adminGrantConfirm").hidden){if(!adminWeaponGrantBusy)closeAdminGrantConfirm()}
+    else if(!$("quitConfirm").hidden)closeQuitConfirm();
     else if(!$("auth").hidden)$("auth").hidden=true;
     else togglePause();
   }
