@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
-<meta name="build" content="2026-12-18-exclusive-blackhole1" />
+<meta name="build" content="2026-12-18-exclusive-grant-fix2" />
 <script>
 /* iPhoneのピンチ／ダブルタップ拡大を全画面で抑止する。
    縦スクロール・ドラッグ移動・ボタン・入力欄は通常どおり使えるよう、
@@ -102,7 +102,7 @@
   #combo.on{opacity:1;transform:scale(1)}
   #combo small{display:block;font-size:10px;color:#fff;letter-spacing:.2em}
   #hint{position:absolute;left:50%;bottom:calc(98px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translateX(-50%);background:rgba(8,12,38,.78);border:1.5px solid rgba(255,255,255,.22);padding:8px 16px;border-radius:99px;font-weight:800;font-size:14px;white-space:nowrap;transition:opacity .5s}
-  #toast{position:absolute;left:50%;top:19%;transform:translate(-50%,-8px) scale(.92);background:linear-gradient(135deg,#ffcf3f,#ff8a3d);color:#3a1c00;font-weight:800;font-size:clamp(15px,4vw,20px);padding:10px 20px;border-radius:16px;box-shadow:0 10px 30px rgba(255,150,40,.45);opacity:0;pointer-events:none;transition:all .22s;text-align:center;max-width:92%;z-index:6}
+  #toast{position:absolute;left:50%;top:19%;transform:translate(-50%,-8px) scale(.92);background:linear-gradient(135deg,#ffcf3f,#ff8a3d);color:#3a1c00;font-weight:800;font-size:clamp(15px,4vw,20px);padding:10px 20px;border-radius:16px;box-shadow:0 10px 30px rgba(255,150,40,.45);opacity:0;pointer-events:none;transition:all .22s;text-align:center;max-width:92%;z-index:35}
   #toast.on{opacity:1;transform:translate(-50%,0) scale(1)}
   #toast small{display:block;font-size:12px;font-weight:700}
 
@@ -283,6 +283,7 @@
   .miniBtn:disabled{opacity:.5}
   .saveState{font-size:11px;font-weight:800;color:#7CFC9B}
   .saveState.warn{color:#ffb3c2}
+  .buildVer{color:#8b97c9;font-size:10.5px;font-weight:700}
   .announce{background:linear-gradient(90deg,rgba(255,92,122,.28),rgba(255,180,60,.2));border:1.5px solid rgba(255,160,180,.55);border-radius:14px;padding:10px 14px;font-weight:800;font-size:13.5px;line-height:1.55;margin-bottom:12px}
   .announce[hidden]{display:none}
   .field{width:100%;border:1.5px solid rgba(255,255,255,.3);background:rgba(8,12,38,.85);color:#fff;border-radius:12px;padding:13px 14px;font-size:16px;font-family:inherit;font-weight:700;margin-top:9px}
@@ -680,8 +681,27 @@
     border-radius:12px;font-weight:800;font-size:12.5px;min-height:44px}
   .skillDel.confirm{background:#ff5c7a;color:#fff;border-color:#ff5c7a}
   /* 専用技（EX）: 黒×金×紫。購入不可・削除不可 */
-  .skillCard.exclusive{background:linear-gradient(180deg,rgba(38,16,72,.96),rgba(8,6,28,.97));
+  .skillCard.exclusive{grid-column:1/-1;background:linear-gradient(180deg,rgba(38,16,72,.96),rgba(8,6,28,.97));
     box-shadow:0 0 22px rgba(167,139,250,.45),inset 0 0 0 1px rgba(255,228,94,.35)}
+  .skillCard.exclusive h4{font-size:16.5px}
+  /* 専用技（EX）の付与状態バナー: 技工房とコレクションの両方に出す */
+  .exBanner{border:1.5px solid rgba(255,228,94,.65);border-radius:16px;padding:11px 13px;margin:0 0 12px;
+    background:linear-gradient(180deg,rgba(38,16,72,.92),rgba(10,8,36,.94));text-align:left}
+  .exBanner[hidden]{display:none}
+  .exBanner b{color:#ffe45e}
+  .exBanner p{margin:0;color:#e6ebff;font-size:13px;font-weight:700;line-height:1.6}
+  .exBanner p+p{margin-top:5px;color:#c3cfff;font-size:12.5px}
+  .exBanner .exBtns{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}
+  .exBanner .exBtns button{border:1.5px solid rgba(255,228,94,.7);background:rgba(255,228,94,.14);color:#ffe45e;
+    border-radius:12px;padding:9px 14px;font-weight:800;font-size:13px;min-height:44px}
+  .exBanner .exBtns button.primary{background:linear-gradient(180deg,#ffe45e,#ffb03a);color:#2a1500;border-color:#ffe45e}
+  .exBanner .exBtns button:active{transform:scale(.96)}
+  #adminExclusiveMsg{margin-top:10px!important;font-weight:800;line-height:1.55}
+  #adminExclusiveMsg.success{color:#1d9e75!important}
+  #adminExclusiveMsg.error{color:#e0456b!important}
+  #adminExclusiveConfirmNote{margin-top:11px!important;line-height:1.6;font-weight:700}
+  #adminExclusiveConfirmMsg{margin-top:9px!important;color:#e0456b!important;font-weight:800;line-height:1.55}
+  #adminExclusiveConfirmMsg:empty{display:none}
   .exTag{display:inline-block;margin-left:6px;padding:2px 9px;border-radius:99px;vertical-align:2px;
     font-size:11px;font-weight:800;color:#ffe45e;background:#17102e;border:1.5px solid #ffe45e}
   .skillDel.exLock{border-color:rgba(255,228,94,.6);background:rgba(255,228,94,.10);color:#ffe45e}
@@ -746,7 +766,6 @@
     <div id="skillBtns"></div>
     <div id="skillBanner" aria-hidden="true"><span class="bName" id="skillBannerName"></span><span class="bSub" id="skillBannerSub"></span></div>
     <div id="hint">ドラッグで移動！ 広いエリアを逃げ回ろう</div>
-    <div id="toast"></div>
   </div>
 
   <!-- ホーム -->
@@ -759,7 +778,7 @@
       </div>
       <div class="accountBar">
         <div class="who"><span id="accountName">ゲストでプレイ中</span>
-          <small><span class="saveState" id="saveState">この端末に保存中</span></small></div>
+          <small><span class="saveState" id="saveState">この端末に保存中</span> <span class="buildVer" id="buildVer"></span></small></div>
         <div class="spacer"></div>
         <button class="miniBtn" id="loginBtn">ログイン</button>
         <button class="miniBtn primary" id="registerBtn">アカウント作成</button>
@@ -840,6 +859,7 @@
         
         <div id="workshop">
           <p class="wsLead">技の内容を<b>文章で書いて</b>ね。AIが強さを鑑定して、ランクと<b>コイン価格</b>を決めるよ。<br>強い言葉ほど威力・範囲が上がるけど、価格とクールタイムも上がるよ。</p>
+          <div class="exBanner" id="exBannerWorkshop" hidden></div>
           <details class="exampleBox" id="exampleBox">
             <summary>✦ 例文を見てみる<span class="exSub">弱い〜最強・回復・変な技 11個</span></summary>
             <div class="exampleGrid" aria-label="技の例文">
@@ -896,6 +916,7 @@
         </div>
         <div class="secHead"><h3>自作技</h3><span id="weaponCount"></span></div>
         <p class="pageSub" style="margin-bottom:9px">技工房で作った技のコレクション。最大2つまで装備できて、使って倒すほど熟練度がたまりLv.100まで極められるよ。Lv.10／25／50／75／100で追加強化が入るよ。</p>
+        <div class="exBanner" id="exBannerChar" hidden></div>
         <div class="weaponTools">
           <input class="field" id="weaponSearch" type="search" placeholder="技名・内容・属性で検索" autocomplete="off" aria-label="自作技を検索">
           <select class="field" id="weaponSort" aria-label="自作技の並び順">
@@ -908,6 +929,7 @@
         <div class="filterRow" id="weaponFilter">
           <button data-filter="all" class="on">すべて</button>
           <button data-filter="equipped">装備中</button>
+          <button data-filter="EX" id="filterExBtn" hidden>EX専用</button>
           <button data-filter="LR">LR</button>
           <button data-filter="UR">UR</button>
           <button data-filter="SSS">SSS</button>
@@ -942,6 +964,13 @@
             <div class="adminRow">
               <button class="miniBtn primary" data-goto-atab="users">ユーザーを管理する</button>
               <button class="miniBtn" data-goto-atab="announce">お知らせを出す</button>
+            </div>
+          </div>
+          <div class="adminBox">
+            <h3>専用技（EX）の付与状態</h3>
+            <p id="adminExclusiveOverview">確認中…</p>
+            <div class="adminRow">
+              <button class="miniBtn primary" id="adminExclusiveSelfBtn">ユーザー管理で自分を選んで付与する</button>
             </div>
           </div>
           <div class="adminBox">
@@ -1012,6 +1041,19 @@
               <div class="grantWeaponList" id="adminWeaponList"></div>
               <button type="button" class="miniBtn grantMore" id="adminWeaponMore" hidden>もっと見る</button>
               <p id="adminWeaponMsg" role="status" aria-live="polite"></p>
+            </div>
+            <div class="grantSection" id="adminExclusiveGrant">
+              <div class="grantHead">
+                <h4>専用技を付与（EX）</h4>
+                <span id="adminExclusiveState">未確認</span>
+              </div>
+              <p class="grantSteps">「万象喰らい ― 零界終焉ブラックホール」（EX専用・CT3秒・全吸収）をこのプレイヤーへ付与します。鑑定・購入・例生成では入手できません。付与後は対象が開き直すと、技工房コレクションの一番上にEX専用として表示され、装備・発動できます。自分自身への付与もここからできます。</p>
+              <p class="grantResultText" id="adminExclusiveStatus"></p>
+              <div class="adminRow">
+                <button type="button" class="miniBtn primary" id="adminExclusiveGrantBtn">専用技を付与する</button>
+                <button type="button" class="dangerBtn" id="adminExclusiveRevokeBtn" hidden>付与を取り消す</button>
+              </div>
+              <p id="adminExclusiveMsg" role="status" aria-live="polite"></p>
             </div>
             <div class="adminRow">
               <button class="dangerBtn" id="adminReset">セーブをリセット</button>
@@ -1086,6 +1128,24 @@
             <div class="grantConfirmBtns">
               <button type="button" class="miniBtn" id="adminGrantCancel">キャンセル</button>
               <button type="button" class="miniBtn primary" id="adminGrantYes">付与する</button>
+            </div>
+          </div>
+        </div>
+        <div class="grantConfirm" id="adminExclusiveConfirm" hidden role="dialog" aria-modal="true" aria-labelledby="adminExclusiveConfirmTitle">
+          <div class="grantConfirmPanel">
+            <h3 id="adminExclusiveConfirmTitle">専用技を付与しますか？</h3>
+            <dl class="grantConfirmList">
+              <div><dt>プレイヤー</dt><dd id="adminExclusiveConfirmPlayer"></dd></div>
+              <div><dt>技</dt><dd id="adminExclusiveConfirmSkill"></dd></div>
+              <div><dt>現在の状態</dt><dd id="adminExclusiveConfirmCurrent"></dd></div>
+              <div><dt>付与後</dt><dd id="adminExclusiveConfirmAfter"></dd></div>
+              <div><dt>コレクション</dt><dd id="adminExclusiveConfirmCount"></dd></div>
+            </dl>
+            <p id="adminExclusiveConfirmNote"></p>
+            <p id="adminExclusiveConfirmMsg" role="alert"></p>
+            <div class="grantConfirmBtns">
+              <button type="button" class="miniBtn" id="adminExclusiveCancel">キャンセル</button>
+              <button type="button" class="miniBtn primary" id="adminExclusiveYes">付与する</button>
             </div>
           </div>
         </div>
@@ -1197,6 +1257,7 @@
       </div>
     </div>
   </div>
+  <div id="toast" role="status" aria-live="polite"></div>
 </div>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
@@ -1215,6 +1276,10 @@
    ・管理者画面: 管理者アカウント（カスタムクレーム admin:true
      または Firestore の admins/{uid} ドキュメントがある人）
      にだけ表示。一般ユーザー・ゲストには一切見えない。
+   ・専用技（EX）: 本人専用フラグ admins/{uid}.exclusiveSkill:true
+     （コンソールのみ）または管理画面からの手動付与記録
+     exclusiveGrants/{uid} があるアカウントだけに付与・表示する。
+     表示名では判定せず、管理者なら誰でも自動付与にはしない。
    ・パスワードは Firebase Auth が管理し、ここでは保存しない。
    ============================================================ */
 /* ゲーム専用 Firebase プロジェクト「konbini-survival」の Web クライアント設定。
@@ -1672,13 +1737,18 @@ function skillRankOf(score){
   for(var i=0;i<SKILL_RANKS.length;i++)if(score>=SKILL_RANKS[i].min)return SKILL_RANKS[i];
   return SKILL_RANKS[SKILL_RANKS.length-1];
 }
-/* ---------- 専用技（EX）: 管理者アカウント「り」だけの最強技 ----------
+/* ---------- 専用技（EX）: 付与されたアカウントだけの最強技 ----------
    購入・例生成・通常鑑定では入手できない。識別は固定IDで行い、
    名前・文章を真似て鑑定しても通常技（最大LR）にしかならない。
+   付与対象は次のどちらかで、表示名には一切依存しない:
+   (1) 本人専用フラグ: admins/{本人のuid}.exclusiveSkill === true
+       （Firebaseコンソールでのみ付けられる。本人1人に限定）
+   (2) 管理画面からの手動付与: exclusiveGrants/{対象uid} の付与記録
+       （管理者だけが書ける。管理者なら誰でも自動付与、ではない）
    所持・表示・装備・発動は isExclusiveOwner() が真の時だけ許可し、
-   ゲスト／一般ユーザー／名前の違う管理者のセーブに紛れ込んでいても
-   同期処理（syncExclusiveSkill）で取り除く。性能は保存値によらず
-   常にこの定義へ正規化するので、セーブ書き換えでも強化できない。 */
+   ゲスト／一般ユーザー／付与されていない管理者のセーブに紛れ込んで
+   いても同期処理（syncExclusiveSkill）で取り除く。性能は保存値に
+   よらず常にこの定義へ正規化するので、セーブ書き換えでも強化できない。 */
 var EX_SKILL_ID="ex-zero-realm-blackhole";
 var EX_SKILL_NAME="万象喰らい ― 零界終焉ブラックホール";
 var EX_SKILL_TEXT="ブラックホールで全てを吸い込む。敵も敵の攻撃も、HPを減らすものは全て吸い込まれて無効化される。吸収した力で回復し、最後に大爆発する。";
@@ -1699,10 +1769,16 @@ function makeExclusiveSkill(progress){
     uses:n(p.uses,100000000),hits:n(p.hits,100000000),kills:n(p.kills,100000000)};
 }
 /* 専用技の持ち主か。fb は後方で定義されるため未定義でも落ちないよう守る。
-   管理者判定（admins/{uid} or カスタムクレーム）に加え表示名「り」が必須。 */
+   判定材料は checkExclusiveEntitlement() が集める付与記録だけ
+   （本人専用フラグ / 管理画面からの付与記録）。表示名は見ない。 */
 function isExclusiveOwner(){
-  return typeof fb!=="undefined"&&!!fb&&!!fb.user&&!!fb.isAdmin&&
-    String(fb.user.displayName||"").trim()==="り";
+  return typeof fb!=="undefined"&&!!fb&&!!fb.user&&!!fb.exclusiveEntitled;
+}
+function exclusiveSkillOwned(){
+  if(typeof META==="undefined"||!META||!Array.isArray(META.customSkills))return null;
+  for(var i=0;i<META.customSkills.length;i++)
+    if(META.customSkills[i].id===EX_SKILL_ID)return META.customSkills[i];
+  return null;
 }
 function skillHash(str){
   var h=2166136261;
@@ -1977,18 +2053,20 @@ function equippedSkills(){
 }
 function sanitizeCustomSkills(d){
   var out=[],seen={};
-  var list=(d&&Array.isArray(d.customSkills))?d.customSkills.slice(0,SKILL_MAX):[];
+  var list=(d&&Array.isArray(d.customSkills))?d.customSkills:[];
+  /* 専用技は上限40個の内側で最優先に残す。セーブの末尾にあっても
+     sliceで切り捨てられて消えないよう、先に取り出して先頭へ置く。
+     持ち主かどうかはここでは決めず、表示・装備の門と同期処理で判定する
+     （ログイン直後は付与判定が終わる前にセーブを読むため）。 */
+  var exRaw=null;
   list.forEach(function(raw){
-    if(!raw||typeof raw!=="object")return;
-    /* 専用技は固定IDで見分け、名前・性能を正規の定義へ戻す（熟練だけ引き継ぐ）。
-       持ち主かどうかはここでは決めず、表示・装備の門と同期処理で判定する
-       （ログイン直後は管理者判定が終わる前にセーブを読むため）。 */
-    if(raw.id===EX_SKILL_ID){
-      if(seen[EX_SKILL_ID])return;
-      seen[EX_SKILL_ID]=true;
-      out.push(makeExclusiveSkill(raw));
-      return;
-    }
+    if(!exRaw&&raw&&typeof raw==="object"&&raw.id===EX_SKILL_ID)exRaw=raw;
+  });
+  if(exRaw){seen[EX_SKILL_ID]=true;out.push(makeExclusiveSkill(exRaw))}
+  var normalCap=SKILL_MAX-(exRaw?1:0),normalCount=0;
+  list.forEach(function(raw){
+    if(!raw||typeof raw!=="object"||raw.id===EX_SKILL_ID)return;
+    if(normalCount>=normalCap)return;
     var text=normalizeSkillText(raw.text);
     if(!text)return;
     var ap=appraiseSkill(raw.name,text);
@@ -2016,9 +2094,15 @@ function sanitizeCustomSkills(d){
       effects:ap.effects,effectLabels:ap.effectLabels,pattern:ap.pattern,hasDamage:ap.hasDamage,
       lv:lv,exp:lv>=SKILL_LV_MAX?0:num(raw.exp,1000000),
       uses:num(raw.uses,100000000),hits:num(raw.hits,100000000),kills:num(raw.kills,100000000)});
+    normalCount++;
   });
   var equipped=[];
-  var eqList=(d&&Array.isArray(d.equippedSkills))?d.equippedSkills:[];
+  var eqList=(d&&Array.isArray(d.equippedSkills))?d.equippedSkills.slice():[];
+  /* 装備枠でも専用技を優先して残す（3件目に紛れていても落とさない） */
+  if(eqList.indexOf(EX_SKILL_ID)>=0&&out.some(function(sk){return sk.id===EX_SKILL_ID})){
+    equipped.push(EX_SKILL_ID);
+    eqList=eqList.filter(function(id){return id!==EX_SKILL_ID});
+  }
   eqList.forEach(function(id){
     if(equipped.length<2&&out.some(function(sk){return sk.id===id})&&equipped.indexOf(id)<0)equipped.push(id);
   });
@@ -2226,13 +2310,13 @@ var MISSIONS=[
  {id:"stars30",  name:"星を合計30個あつめる",   goal:30,   get:totalStars,                                 reward:{coins:1200,gems:15}},
  {id:"gacha10",  name:"店員ガチャを10回まわす", goal:10,   get:function(){return META.gachaPulls},        reward:{coins:300}},
  {id:"gacha50",  name:"店員ガチャを50回まわす", goal:50,   get:function(){return META.gachaPulls},        reward:{gems:20}},
- {id:"skill1",   name:"技工房で自作技を1個作る",goal:1,    get:function(){return (META.customSkills||[]).length},reward:{coins:300}},
- {id:"skill3",   name:"自作技を3個あつめる",    goal:3,    get:function(){return (META.customSkills||[]).length},reward:{coins:800,gems:10}},
- {id:"skill8",   name:"自作技を8個あつめる",    goal:8,    get:function(){return (META.customSkills||[]).length},reward:{coins:2500,gems:30}},
- {id:"master10", name:"自作技の熟練Lv.10に到達",goal:10,   get:function(){return (META.customSkills||[]).reduce(function(a,sk){return Math.max(a,sk.lv||1)},0)},reward:{coins:1000,gems:10}},
- {id:"master25", name:"自作技の熟練Lv.25に到達",goal:25,   get:function(){return (META.customSkills||[]).reduce(function(a,sk){return Math.max(a,sk.lv||1)},0)},reward:{coins:3000,gems:30}},
- {id:"master50", name:"自作技を「極み」Lv.50へ", goal:50,   get:function(){return (META.customSkills||[]).reduce(function(a,sk){return Math.max(a,sk.lv||1)},0)},reward:{coins:8000,gems:80}},
- {id:"master100",name:"自作技を「神域」Lv.100へ",goal:100,  get:function(){return (META.customSkills||[]).reduce(function(a,sk){return Math.max(a,sk.lv||1)},0)},reward:{coins:30000,gems:300}},
+ {id:"skill1",   name:"技工房で自作技を1個作る",goal:1,    get:function(){return visibleCustomSkills().length},reward:{coins:300}},
+ {id:"skill3",   name:"自作技を3個あつめる",    goal:3,    get:function(){return visibleCustomSkills().length},reward:{coins:800,gems:10}},
+ {id:"skill8",   name:"自作技を8個あつめる",    goal:8,    get:function(){return visibleCustomSkills().length},reward:{coins:2500,gems:30}},
+ {id:"master10", name:"自作技の熟練Lv.10に到達",goal:10,   get:function(){return visibleCustomSkills().reduce(function(a,sk){return Math.max(a,sk.lv||1)},0)},reward:{coins:1000,gems:10}},
+ {id:"master25", name:"自作技の熟練Lv.25に到達",goal:25,   get:function(){return visibleCustomSkills().reduce(function(a,sk){return Math.max(a,sk.lv||1)},0)},reward:{coins:3000,gems:30}},
+ {id:"master50", name:"自作技を「極み」Lv.50へ", goal:50,   get:function(){return visibleCustomSkills().reduce(function(a,sk){return Math.max(a,sk.lv||1)},0)},reward:{coins:8000,gems:80}},
+ {id:"master100",name:"自作技を「神域」Lv.100へ",goal:100,  get:function(){return visibleCustomSkills().reduce(function(a,sk){return Math.max(a,sk.lv||1)},0)},reward:{coins:30000,gems:300}},
  {id:"staff6",   name:"店員を6人あつめる",      goal:6,    get:function(){return Object.keys(META.owned).length}, reward:{coins:800,gems:10}},
  {id:"plv10",    name:"プレイヤーレベル10になる",goal:10,  get:function(){return META.playerLevel},       reward:{coins:1000,gems:15}},
  {id:"score50k", name:"ベストスコア50,000",     goal:50000,get:function(){return META.best},              reward:{coins:1000,gems:10}}
@@ -2279,7 +2363,12 @@ function renderMissions(){
    - Firestore セキュリティルールでも、他ユーザーのデータ書き換えは
      管理者だけに許可すること（クライアント表示だけに頼らない）。
 */
-var fb={ready:false,auth:null,db:null,user:null,isAdmin:false,adminChecked:false,banned:false,cloudTimer:null,unsub:null};
+var fb={ready:false,auth:null,db:null,user:null,isAdmin:false,adminChecked:false,banned:false,cloudTimer:null,unsub:null,
+  cloudLoaded:false,
+  /* 専用技（EX）の付与判定。entitled は付与記録がある時だけ真になる */
+  exclusiveEntitled:false,exclusiveChecked:true,exclusiveUnknown:false,exclusiveChecking:false,
+  exclusiveSource:"",exclusiveJustGranted:false,exclusiveBlockedFull:false,exclusiveSaveFailed:false,
+  exclusiveCheckPromise:null};
 function setSaveState(text,warn){
   var el=$("saveState");el.textContent=text;el.classList.toggle("warn",!!warn);
 }
@@ -2287,28 +2376,47 @@ function persist(){
   /* ゲストのローカルセーブはログイン中のデータで上書きしない。
      ログアウトしたらゲストの続きに戻れるようにするため。 */
   if(!fb.user){try{localStorage.setItem(SAVE_KEY,JSON.stringify(serializeSave(META)))}catch(e){}}
-  if(fb.ready&&fb.user){
+  if(fb.ready&&fb.user&&fb.cloudLoaded){
     setSaveState("クラウドへ保存中…");
     clearTimeout(fb.cloudTimer);
     fb.cloudTimer=setTimeout(saveToCloud,700);
+  }else if(fb.user&&!fb.cloudLoaded){
+    /* クラウドセーブを読み終わる前に保存すると、ゲストや古い進行で
+       本物のクラウドセーブ（専用技含む）を上書きしてしまうので止める */
+    setSaveState("クラウドセーブ未読込のため保存を止めています。再読み込みしてね",true);
   }else{
     setSaveState(fb.ready?"ゲスト保存中（この端末）":"ゲスト保存中（この端末・クラウド未接続）");
   }
   updateCoinUI();
 }
+/* すぐ保存して成否を返す。付与直後など、消えると困る場面で使う */
+function persistNow(){
+  if(!fb.user){
+    try{localStorage.setItem(SAVE_KEY,JSON.stringify(serializeSave(META)))}catch(e){}
+    updateCoinUI();
+    return Promise.resolve(true);
+  }
+  if(!fb.ready||!fb.cloudLoaded)return Promise.resolve(false);
+  clearTimeout(fb.cloudTimer);
+  setSaveState("クラウドへ保存中…");
+  updateCoinUI();
+  return saveToCloud();
+}
 function saveToCloud(){
-  if(!fb.ready||!fb.user)return;
-  fb.db.collection("users").doc(fb.user.uid).set({
+  if(!fb.ready||!fb.user||!fb.cloudLoaded)return Promise.resolve(false);
+  return fb.db.collection("users").doc(fb.user.uid).set({
     email:fb.user.email||"",nameLower:(fb.user.displayName||"").toLowerCase(),
     displayName:fb.user.displayName||"",save:serializeSave(META),
     updatedAt:firebase.firestore.FieldValue.serverTimestamp()
   },{merge:true}).then(function(){
     var d=new Date();
     setSaveState("クラウド保存済み "+d.getHours()+":"+("0"+d.getMinutes()).slice(-2));
+    return true;
   }).catch(function(e){
     setSaveState(e&&e.code==="permission-denied"
       ?"クラウド保存できません（Firestoreルール未反映の可能性）"
       :"クラウド保存に失敗しました",true);
+    return false;
   });
 }
 function updateAccountUI(){
@@ -2319,49 +2427,239 @@ function updateAccountUI(){
     :"ゲストでプレイ中";
   $("adminNavBtn").hidden=!fb.isAdmin;
   if(!fb.isAdmin&&currentTab==="admin")showTab("home");
+  renderExclusiveBanners();
 }
-/* 専用技（EX）の付与・剥奪を一手に担う。
-   - 持ち主（管理者かつ表示名「り」）: 無ければ付与し、空きがあれば装備する。
-     既に持っていれば重複付与しない（熟練もそのまま）。
-   - 持ち主でないことが確定した時（ゲスト、または管理者判定完了後）:
-     セーブに紛れ込んだ専用技を取り除いて保存し直す。
-   - 管理者判定の途中では何もしない（熟練を消さないため）。 */
+/* 装備枠が埋まっている時に、専用技と入れ替える候補（専用技以外の最後の装備） */
+function exclusiveSwapOutSkill(){
+  var eq=equippedSkills().filter(function(sk){return !isExclusiveSkill(sk)});
+  return eq.length?eq[eq.length-1]:null;
+}
+function equipExclusiveSkill(){
+  if(!isExclusiveOwner()||!exclusiveSkillOwned())return;
+  if(!Array.isArray(META.equippedSkills))META.equippedSkills=[];
+  if(META.equippedSkills.indexOf(EX_SKILL_ID)>=0)return;
+  if(META.equippedSkills.length>=2){
+    var out=exclusiveSwapOutSkill();
+    if(out)META.equippedSkills=META.equippedSkills.filter(function(id){return id!==out.id});
+    META.equippedSkills=META.equippedSkills.slice(0,1);
+  }
+  META.equippedSkills.push(EX_SKILL_ID);
+  fb.exclusiveJustGranted=false;
+  persistNow().then(function(ok){fb.exclusiveSaveFailed=!ok&&!!fb.user&&fb.cloudLoaded;renderExclusiveBanners()});
+  renderHome();
+  toast("✦ 専用技を装備したよ","プレイ中は左下のボタンで発動できるよ（CT3秒）",2600);
+  if(typeof sfx!=="undefined"&&sfx.card)sfx.card();
+}
+/* 専用技（EX）の付与状態を技工房とコレクションに常に出す。
+   付与されていない人には技名・効果の詳細は出さず、条件だけ伝える。 */
+function exclusiveBannerHTML(where){
+  var owned=exclusiveSkillOwned();
+  var equipped=owned&&(META.equippedSkills||[]).indexOf(EX_SKILL_ID)>=0;
+  var btns="",main="",sub="";
+  function btn(action,label,primary){
+    return '<button type="button" data-ex-action="'+action+'"'+(primary?' class="primary"':"")+">"+label+"</button>";
+  }
+  if(isExclusiveOwner()&&owned&&fb.exclusiveJustGranted){
+    main="✦ 専用技「<b>"+esc(EX_SKILL_NAME)+"</b>」が付与されたよ！";
+    sub="EX専用・CT3秒。コレクションの一番上に置いてあるよ。"
+      +(equipped?"装備済みだから、プレイ中は左下のボタンで発動できるよ。":"まだ未装備だよ。下のボタンで装備してね。");
+    if(!equipped)btns+=btn("equip","専用技を装備する",true);
+    btns+=btn("collection","コレクションで見る")+btn("dismiss","閉じる");
+  }else if(isExclusiveOwner()&&!owned&&fb.exclusiveBlockedFull){
+    main="✦ 専用技「<b>"+esc(EX_SKILL_NAME)+"</b>」を受け取れるけど、コレクションが満杯（"+SKILL_MAX+"個）だよ。";
+    sub="勝手に技は消さないよ。使わない技を1つ削除すると、自動で一番上に入るよ。";
+    btns+=btn("collection","コレクションで技を整理する",true);
+  }else if(isExclusiveOwner()&&owned&&!equipped){
+    main="✦ 専用技「<b>"+esc(EX_SKILL_NAME)+"</b>」は未装備だよ（EX専用・CT3秒）。";
+    var out=(META.equippedSkills||[]).length>=2?exclusiveSwapOutSkill():null;
+    sub=out?"装備は2つまでだから、装備すると「"+esc(out.name)+"」と入れ替わるよ。"
+           :"装備するとプレイ中は左下のボタンで発動できるよ。";
+    btns+=btn("equip","専用技を装備する",true)+btn("collection","コレクションで見る");
+  }else if(isExclusiveOwner()&&owned&&equipped){
+    if(where!=="char")return "";
+    main="✦ 専用技「<b>"+esc(EX_SKILL_NAME)+"</b>」装備中（EX専用・CT3秒・熟練Lv."+owned.lv+"）。";
+    sub="この一覧の一番上に固定表示しているよ。プレイ中は左下のボタンで発動できるよ。";
+  }else if(!fb.user){
+    main="EX専用技は、<b>付与されたアカウントでログインした時だけ</b>表示・装備できるよ。";
+    sub="今はゲストでプレイ中だよ。付与されたアカウントでログインしてね。";
+    btns+=btn("login","ログインする",true);
+  }else if(fb.exclusiveChecking||!fb.exclusiveChecked&&!fb.exclusiveUnknown){
+    main="EX専用技の付与状態を確認中…";
+    sub="確認が終わると、付与されていればコレクションの一番上に出るよ。";
+  }else if(fb.exclusiveUnknown){
+    main="EX専用技の付与状態を確認できなかったよ。";
+    sub=fb.isAdmin
+      ?"付与記録（exclusiveGrants）の読み取りが拒否された可能性があるよ。Firestoreルールの再公開と通信を確認して、再確認してね。"
+      :"通信を確認して、もう一度確認してね。";
+    btns+=btn("retry","もう一度確認する",true);
+    if(fb.isAdmin)btns+=btn("admin","管理画面を開く");
+  }else if(fb.isAdmin){
+    main="この管理者アカウントには、まだEX専用技が付与されていないよ。";
+    sub="管理者なら自動で付くわけじゃないよ。管理画面→ユーザーで自分を選んで「専用技を付与」してね。";
+    btns+=btn("admin-self","管理画面で自分に付与する",true);
+  }else{
+    main="このアカウントにはEX専用技が付与されていないよ。";
+    sub="管理者から付与されると、コレクションの一番上に表示されて装備できるようになるよ。";
+  }
+  if(fb.user&&!fb.cloudLoaded&&fb.ready){
+    sub+=(sub?" ":"")+"クラウドセーブを読み込めていないため保存を止めているよ。ページを開き直してね。";
+    btns+=btn("retry","もう一度確認する");
+  }
+  if(isExclusiveOwner()&&fb.exclusiveSaveFailed){
+    sub+=(sub?" ":"")+"クラウド保存に失敗したけど、付与記録があるから開き直せば再び入るよ。";
+    btns+=btn("resave","もう一度保存する");
+  }
+  if(!main)return "";
+  return "<p>"+main+"</p>"+(sub?"<p>"+sub+"</p>":"")+(btns?'<div class="exBtns">'+btns+"</div>":"");
+}
+function renderExclusiveBanners(){
+  [["exBannerWorkshop","workshop"],["exBannerChar","char"]].forEach(function(pair){
+    var el=$(pair[0]);if(!el)return;
+    var html=exclusiveBannerHTML(pair[1]);
+    el.innerHTML=html;
+    el.hidden=!html;
+    if(!html)return;
+    var btns=el.querySelectorAll("[data-ex-action]");
+    for(var i=0;i<btns.length;i++)(function(b){
+      b.onclick=function(){
+        var a=b.dataset.exAction;
+        if(typeof audio==="function")audio();
+        if(a==="login")openAuth("login");
+        else if(a==="collection")showTab("char");
+        else if(a==="equip")equipExclusiveSkill();
+        else if(a==="dismiss"){fb.exclusiveJustGranted=false;renderExclusiveBanners()}
+        else if(a==="retry")checkExclusiveEntitlement();
+        else if(a==="resave")persistNow().then(function(ok){fb.exclusiveSaveFailed=!ok;renderExclusiveBanners()});
+        else if(a==="admin"){showTab("admin")}
+        else if(a==="admin-self"){
+          showTab("admin");showAdminTab("users");
+          if(fb.user&&fb.user.email)$("adminSearch").value=fb.user.email;
+          adminSearch();
+        }
+      };
+    })(btns[i]);
+  });
+  var exBtn=$("filterExBtn");
+  if(exBtn)exBtn.hidden=!isExclusiveOwner();
+}
+/* 専用技（EX）の付与・剥奪を一手に担う。付与記録（entitled）が真実で、
+   セーブ内の技はその写し。保存に失敗しても、次回ログインで再付与される。
+   - 付与あり: 無ければ先頭へ付与し、空きがあれば装備する。既にあれば
+     先頭へ寄せて重複を消す。満杯なら勝手に消さず、バナーで知らせる。
+   - 付与なしが確定: セーブに紛れ込んだ専用技を取り除いて保存し直す。
+   - 判定中・判定不能: 消さない・出さない（熟練を誤って消さない）。 */
 function syncExclusiveSkill(){
   if(typeof META==="undefined"||!META)return false;
   if(!Array.isArray(META.customSkills))META.customSkills=[];
   if(!Array.isArray(META.equippedSkills))META.equippedSkills=[];
-  var idx=-1;
-  for(var i=0;i<META.customSkills.length;i++)
-    if(META.customSkills[i].id===EX_SKILL_ID){idx=i;break}
+  if(fb.banned){renderExclusiveBanners();return false}
+  var idx=-1,dupe=false;
+  for(var i=0;i<META.customSkills.length;i++){
+    if(META.customSkills[i].id===EX_SKILL_ID){if(idx<0)idx=i;else dupe=true}
+  }
   if(isExclusiveOwner()){
-    if(idx>=0)return false;
+    if(idx>=0){
+      var changed=false;
+      if(dupe){
+        var keep=META.customSkills[idx];
+        META.customSkills=META.customSkills.filter(function(sk){return sk.id!==EX_SKILL_ID});
+        META.customSkills.unshift(keep);changed=true;
+      }else if(idx>0){
+        META.customSkills.unshift(META.customSkills.splice(idx,1)[0]);changed=true;
+      }
+      fb.exclusiveBlockedFull=false;
+      if(changed){persist();renderHome()}else renderExclusiveBanners();
+      return changed;
+    }
     if(META.customSkills.length>=SKILL_MAX){
-      toast("専用技を受け取る空きがないよ","コレクションが満杯（"+SKILL_MAX+"個）。技を1つ削除して開き直してね");
+      if(!fb.exclusiveBlockedFull){fb.exclusiveBlockedFull=true;renderHome()}
+      else renderExclusiveBanners();
       return false;
     }
+    fb.exclusiveBlockedFull=false;
     META.customSkills.unshift(makeExclusiveSkill());
     var autoEquipped=false;
     if(META.equippedSkills.length<2&&META.equippedSkills.indexOf(EX_SKILL_ID)<0){
       META.equippedSkills.push(EX_SKILL_ID);autoEquipped=true;
     }
-    persist();renderHome();
+    fb.exclusiveJustGranted=true;
+    renderHome();
     toast("✦ 専用技「"+EX_SKILL_NAME+"」を付与したよ",
-      autoEquipped?"EXランク・CT3秒。そのまま装備したから左下ボタンで発動できるよ"
-                  :"EXランク・CT3秒。コレクションで装備してね（装備は2つまで）");
+      autoEquipped?"EX専用・CT3秒。そのまま装備したから左下ボタンで発動できるよ"
+                  :"EX専用・CT3秒。コレクションの一番上にあるよ。装備してね",4200);
     if(typeof sfx!=="undefined"&&sfx.ssr)sfx.ssr();
+    persistNow().then(function(ok){
+      fb.exclusiveSaveFailed=!ok&&!!fb.user&&fb.cloudLoaded;
+      if(!ok&&fb.user&&fb.cloudLoaded){
+        /* 保存失敗でも付与記録が残るので次回再付与される。1回だけ再試行 */
+        setTimeout(function(){
+          persistNow().then(function(ok2){fb.exclusiveSaveFailed=!ok2;renderExclusiveBanners()});
+        },2500);
+      }
+      renderExclusiveBanners();
+    });
     return true;
   }
-  if(fb.user&&!fb.adminChecked)return false; /* 判定待ち: 消さない・出さない */
-  if(idx<0){
-    if(META.equippedSkills.indexOf(EX_SKILL_ID)>=0){
-      META.equippedSkills=META.equippedSkills.filter(function(id){return id!==EX_SKILL_ID});
-    }
-    return false;
-  }
-  META.customSkills.splice(idx,1);
+  fb.exclusiveBlockedFull=false;
+  if(fb.user&&!fb.exclusiveChecked){renderExclusiveBanners();return false}
+  if(idx<0&&META.equippedSkills.indexOf(EX_SKILL_ID)<0){renderExclusiveBanners();return false}
+  META.customSkills=META.customSkills.filter(function(sk){return sk.id!==EX_SKILL_ID});
   META.equippedSkills=META.equippedSkills.filter(function(id){return id!==EX_SKILL_ID});
+  fb.exclusiveJustGranted=false;
   persist();renderHome();
   return true;
+}
+/* 管理者判定と専用技の付与判定をまとめて行う。
+   - 管理者: カスタムクレーム admin:true または admins/{uid} の存在
+   - 専用技: admins/{uid}.exclusiveSkill===true（本人専用フラグ）または
+     exclusiveGrants/{uid} の付与記録（管理画面からの手動付与）
+   どちらも表示名では判定しない。付与記録が読めない（ルール未再公開・
+   通信エラー）時は「不明」として、専用技を消さず・出さずに再確認を促す。
+   例外として、管理者アカウントのセーブに既に専用技が入っている場合は
+   管理者から付与されたものとして扱う（管理画面の手動付与はルール
+   再公開前でも自分・他の管理者へ効くようにするため。自動付与ではない）。 */
+function checkExclusiveEntitlement(){
+  if(!fb.ready||!fb.user)return Promise.resolve(false);
+  if(fb.exclusiveChecking&&fb.exclusiveCheckPromise)return fb.exclusiveCheckPromise;
+  var uid=fb.user.uid;
+  fb.exclusiveChecking=true;
+  renderExclusiveBanners();
+  var tokenP=fb.user.getIdTokenResult()
+    .then(function(res){return !!(res.claims&&res.claims.admin===true)})
+    .catch(function(){return null});
+  var adminP=fb.db.collection("admins").doc(uid).get()
+    .then(function(d){return {exists:d.exists,flag:!!(d.exists&&d.data()&&d.data().exclusiveSkill===true)}})
+    .catch(function(){return null});
+  var grantP=fb.db.collection("exclusiveGrants").doc(uid).get()
+    .then(function(d){return {exists:!!(d.exists&&d.data()&&d.data().skillId===EX_SKILL_ID)}})
+    .catch(function(e){return {error:(e&&e.code)||"error"}});
+  fb.exclusiveCheckPromise=Promise.all([tokenP,adminP,grantP]).then(function(res){
+    if(!fb.user||fb.user.uid!==uid)return false;
+    var claimAdmin=res[0],adm=res[1],gr=res[2];
+    if(claimAdmin!==null||adm!==null)
+      fb.isAdmin=!!claimAdmin||!!(adm&&adm.exists);
+    fb.adminChecked=claimAdmin!==null||adm!==null;
+    var flag=!!(adm&&adm.flag);
+    var grant=!!(gr&&gr.exists);
+    var adminFallback=fb.isAdmin&&!!exclusiveSkillOwned();
+    fb.exclusiveEntitled=flag||grant||adminFallback;
+    fb.exclusiveSource=flag?"flag":grant?"grant":adminFallback?"admin-grant":"";
+    fb.exclusiveUnknown=!!(gr&&gr.error)&&!fb.exclusiveEntitled;
+    fb.exclusiveChecked=!fb.exclusiveUnknown;
+    fb.exclusiveChecking=false;
+    updateAccountUI();
+    syncExclusiveSkill();
+    renderHome();
+    if(currentTab==="admin")renderAdminOverview();
+    return fb.exclusiveEntitled;
+  }).catch(function(){
+    fb.exclusiveChecking=false;
+    fb.exclusiveUnknown=true;
+    fb.exclusiveChecked=false;
+    renderExclusiveBanners();
+    return false;
+  });
+  return fb.exclusiveCheckPromise;
 }
 function fetchAnnouncement(){
   if(!fb.ready)return;
@@ -2376,15 +2674,22 @@ function fetchAnnouncement(){
 function onAuthUser(user){
   if(fb.unsub){fb.unsub();fb.unsub=null}
   fb.user=user;fb.isAdmin=false;fb.adminChecked=false;fb.banned=false;
+  fb.cloudLoaded=false;
+  fb.exclusiveEntitled=false;fb.exclusiveSource="";fb.exclusiveUnknown=false;
+  fb.exclusiveChecking=false;fb.exclusiveCheckPromise=null;
+  fb.exclusiveJustGranted=false;fb.exclusiveBlockedFull=false;fb.exclusiveSaveFailed=false;
   if(!user){
-    fb.adminChecked=true; /* ゲストは専用技の持ち主ではない（確定） */
+    fb.adminChecked=true;fb.exclusiveChecked=true; /* ゲストは専用技の持ち主ではない（確定） */
     META=loadGuestSave();
     setSaveState("ゲスト保存中（この端末）");
     updateAccountUI();renderHome();syncExclusiveSkill();return;
   }
+  fb.exclusiveChecked=false; /* 付与判定が終わるまで専用技は出さない・消さない */
   setSaveState("クラウドセーブを読み込み中…");
+  updateAccountUI();renderHome();
   var ref=fb.db.collection("users").doc(user.uid);
   ref.get().then(function(doc){
+    if(!fb.user||fb.user.uid!==user.uid)return; /* 読み込み中にログアウト／切替 */
     var needsSaveMigration=false;
     if(doc.exists&&doc.data().save){
       needsSaveMigration=isLegacySave(doc.data().save);
@@ -2392,7 +2697,7 @@ function onAuthUser(user){
       fb.banned=!!doc.data().banned;
     }else{
       /* 新規アカウント: ゲストの進行を引き継いでクラウドへ初回保存。
-         管理者フラグはここでは絶対に付けない。 */
+         管理者フラグ・専用技の付与はここでは絶対に付けない。 */
       ref.set({email:user.email||"",displayName:user.displayName||"",
         nameLower:(user.displayName||"").toLowerCase(),save:serializeSave(META),banned:false,
         createdAt:firebase.firestore.FieldValue.serverTimestamp(),
@@ -2403,6 +2708,7 @@ function onAuthUser(user){
             :"クラウド保存に失敗しました",true);
         });
     }
+    fb.cloudLoaded=true; /* ここから先はクラウドへ保存してよい */
     if(fb.banned){
       var el=$("announce");
       el.textContent="このアカウントは利用停止（BAN）されています。プレイできません。";
@@ -2410,7 +2716,7 @@ function onAuthUser(user){
     }
     setSaveState("クラウド保存済み");
     updateAccountUI();renderHome();fetchAnnouncement();
-    if(needsSaveMigration&&!fb.banned)saveToCloud(); /* 旧37種形式→1000種コンパクト形式へ移行 */
+    if(needsSaveMigration&&!fb.banned)saveToCloud(); /* 旧形式→v3形式へ移行 */
     /* 管理者にBAN／解除されたら再ログインなしで反映する（セーブ自体は上書きしない） */
     fb.unsub=ref.onSnapshot(function(snap){
       if(!snap.exists)return;
@@ -2420,24 +2726,22 @@ function onAuthUser(user){
         var el=$("announce");
         if(b){el.textContent="このアカウントは利用停止（BAN）されています。プレイできません。";el.hidden=false}
         else fetchAnnouncement();
+        renderExclusiveBanners();
       }
     },function(){});
-    /* 管理者判定: カスタムクレーム or admins/{uid}。
-       判定が確定したら専用技（EX）の付与／剥奪を同期する。
-       通信エラー時は確定扱いにしない（専用技の熟練を誤って消さない）。 */
-    user.getIdTokenResult().then(function(res){
-      if(res.claims&&res.claims.admin===true){
-        fb.isAdmin=true;fb.adminChecked=true;updateAccountUI();syncExclusiveSkill();return;
-      }
-      return fb.db.collection("admins").doc(user.uid).get().then(function(adoc){
-        fb.isAdmin=adoc.exists;fb.adminChecked=true;updateAccountUI();syncExclusiveSkill();
-      });
-    }).catch(function(){updateAccountUI()});
+    /* セーブを読んだ後に管理者・専用技の付与判定を行い、
+       付与→再描画→保存まで syncExclusiveSkill が確実に行う */
+    checkExclusiveEntitlement();
   }).catch(function(e){
+    if(!fb.user||fb.user.uid!==user.uid)return;
+    /* セーブが読めなくても管理者・付与判定は止めない。
+       ただし cloudLoaded=false の間は保存を止め、ゲスト進行で
+       本物のクラウドセーブを上書きしない。 */
     setSaveState(e&&e.code==="permission-denied"
       ?"クラウドセーブを読めません（Firestoreルール未反映の可能性）"
-      :"クラウド読み込み失敗（ゲスト保存で継続）",true);
+      :"クラウド読み込み失敗（保存を止めています。再読み込みしてね）",true);
     updateAccountUI();renderHome();
+    checkExclusiveEntitlement();
   });
 }
 function initFirebase(){
@@ -2498,8 +2802,9 @@ function submitAuth(){
     :fb.auth.signInWithEmailAndPassword(email,pass);
   p.then(function(){
       $("auth").hidden=true;sfx.heart();
-      /* 登録直後は表示名が付く前に初回保存が走ることがあるので同期し直す */
-      if(fb.user){updateAccountUI();syncExclusiveSkill();saveToCloud()}
+      /* ログイン直後はセーブ読込と付与判定を onAuthUser が行う。
+         既にログイン済みだった場合だけ判定と保存をやり直す。 */
+      if(fb.user&&fb.cloudLoaded){updateAccountUI();checkExclusiveEntitlement();saveToCloud()}
     })
    .catch(function(e){$("authErr").textContent=authErrorText(e)})
    .then(function(){$("authSubmit").disabled=false});
@@ -2705,10 +3010,10 @@ function addGem(x,y,val){
   G.gems.push({x:x,y:y,vx:rand(-65,65)*S,vy:rand(-65,65)*S,val:val,t:rand(0,6),age:0});
 }
 var toastTimer=null;
-function toast(main,sub){
-  var el=$("toast");el.innerHTML=main+(sub?"<small>"+sub+"</small>":"");
+function toast(main,sub,ms){
+  var el=$("toast");el.innerHTML=esc(main)+(sub?"<small>"+esc(sub)+"</small>":"");
   el.classList.add("on");
-  clearTimeout(toastTimer);toastTimer=setTimeout(function(){el.classList.remove("on")},2000);
+  clearTimeout(toastTimer);toastTimer=setTimeout(function(){el.classList.remove("on")},ms||2000);
 }
 
 /* ---------- 戦闘 ---------- */
@@ -5124,16 +5429,22 @@ function buyCurrentSkill(){
 var skillFilter="all",skillSearchText="",skillSortMode="power";
 function renderSkills(){
   var box=$("weaponGrid");if(!box)return;
+  renderExclusiveBanners();
   box.innerHTML="";
   /* 専用技は持ち主にだけ見せる（ゲスト・一般ユーザー・判定待ちでは出さない） */
   var skills=visibleCustomSkills();
   var eqIds=META.equippedSkills||[];
-  $("weaponCount").textContent="所持 "+skills.length+" / "+SKILL_MAX+"個 ・ 装備 "+eqIds.length+"/2";
+  var eqVisible=equippedSkills();
+  $("weaponCount").textContent="所持 "+skills.length+" / "+SKILL_MAX+"個 ・ 装備 "+eqVisible.length+"/2";
+  /* 専用技は検索・絞り込み・並び順に関係なく常に一番上に固定する */
+  var pinned=isExclusiveOwner()?exclusiveSkillOwned():null;
   var terms=skillSearchText.trim().toLowerCase().split(/\s+/).filter(Boolean);
   var list=skills.filter(function(sk){
+    if(pinned&&sk.id===pinned.id)return false;
+    if(skillFilter==="EX")return false;
     if(skillFilter==="equipped"&&eqIds.indexOf(sk.id)<0)return false;
     if(skillFilter==="low"&&["EX","LR","UR","SSS","SS","S","A"].indexOf(sk.rank)>=0)return false;
-    if(["EX","LR","UR","SSS","SS","S","A"].indexOf(skillFilter)>=0&&sk.rank!==skillFilter)return false;
+    if(["LR","UR","SSS","SS","S","A"].indexOf(skillFilter)>=0&&sk.rank!==skillFilter)return false;
     var hay=(sk.name+" "+sk.text+" "+sk.elemLabel+" "+sk.rank+" "+(sk.effectLabels||[]).join(" ")).toLowerCase();
     for(var i=0;i<terms.length;i++)if(hay.indexOf(terms[i])<0)return false;
     return true;
@@ -5144,15 +5455,17 @@ function renderSkills(){
     if(skillSortMode==="price")return b.price-a.price;
     return skillStats(b).power-skillStats(a).power;
   });
-  $("weaponResultCount").textContent="表示 "+list.length+" / 所持 "+skills.length+"個";
+  var shownCount=list.length+(pinned?1:0);
+  $("weaponResultCount").textContent="表示 "+shownCount+" / 所持 "+skills.length+"個"
+    +(pinned?"（EX専用技は一番上に固定表示）":"");
   var more=$("weaponMoreBtn");if(more)more.hidden=true;
-  if(!list.length){
+  if(!pinned&&!list.length){
     box.innerHTML='<p class="pageSub">'+(skills.length
       ?"この条件の技は見つからなかったよ。検索や絞り込みを変えてみてね。"
       :"まだ自作技がないよ。「技工房」で文章を書いて、AI鑑定で最初の技を作ろう。")+'</p>';
     return;
   }
-  list.forEach(function(sk){
+  function appendSkillCard(sk){
     var stats=skillStats(sk);
     var equipped=eqIds.indexOf(sk.id)>=0;
     var next=skillExpNext(sk.lv);
@@ -5180,12 +5493,26 @@ function renderSkills(){
     var row=document.createElement("div");row.className="skillBtnsRow";
     var btn=document.createElement("button");
     btn.className="equip";
-    btn.textContent=equipped?"装備中（外す）":(eqIds.length>=2?"装備は2つまで":"この技を装備");
-    btn.disabled=!equipped&&eqIds.length>=2;
+    /* 装備枠が埋まっていても、入れ替えで装備できる導線を出す */
+    var swapOut=!equipped&&eqVisible.length>=2?eqVisible[eqVisible.length-1]:null;
+    btn.textContent=equipped?"装備中（外す）":swapOut?"入れ替えて装備する":"この技を装備";
     btn.onclick=function(){
-      if(equipped)META.equippedSkills=eqIds.filter(function(id){return id!==sk.id});
-      else if((META.equippedSkills||[]).length<2)META.equippedSkills.push(sk.id);
+      if(equipped){
+        META.equippedSkills=eqIds.filter(function(id){return id!==sk.id});
+      }else if((META.equippedSkills||[]).length<2){
+        META.equippedSkills.push(sk.id);
+      }else if(swapOut){
+        if(btn.dataset.confirmSwap!=="1"){
+          btn.dataset.confirmSwap="1";
+          btn.textContent="「"+swapOut.name+"」と入れ替える？もう一度押してね";
+          setTimeout(function(){btn.dataset.confirmSwap="";renderSkills()},3200);
+          return;
+        }
+        META.equippedSkills=eqIds.map(function(id){return id===swapOut.id?sk.id:id});
+      }
+      if(isEx)fb.exclusiveJustGranted=false;
       persist();renderHome();sfx.card();
+      if(!equipped)toast("「"+sk.name+"」を装備したよ","プレイ中は左下のボタンで発動できるよ",2400);
     };
     var del=document.createElement("button");
     if(isEx){
@@ -5204,12 +5531,22 @@ function renderSkills(){
       META.customSkills=(META.customSkills||[]).filter(function(x){return x.id!==sk.id});
       META.equippedSkills=(META.equippedSkills||[]).filter(function(id){return id!==sk.id});
       persist();renderHome();sfx.card();
+      /* 満杯で受け取れなかった専用技があれば、空いた枠へ自動で入れる */
+      syncExclusiveSkill();
     };
     }
     row.appendChild(btn);row.appendChild(del);
     card.appendChild(row);
     box.appendChild(card);
-  });
+  }
+  if(pinned)appendSkillCard(pinned);
+  list.forEach(appendSkillCard);
+  if(pinned&&!list.length&&skillFilter!=="EX"){
+    var note=document.createElement("p");
+    note.className="pageSub";
+    note.textContent="絞り込みに合う他の技はないよ。EX専用技だけ一番上に表示しているよ。";
+    box.appendChild(note);
+  }
 }
 /* ---------- ランク別・例AI生成（毎回かぶらない） ----------
    F〜LRのランクを選んで生成できる。ランク帯ごとに部品
@@ -5624,6 +5961,10 @@ function showTab(tab){
   var btns=$("homeNav").children;
   for(var i=0;i<btns.length;i++)btns[i].classList.toggle("on",btns[i].dataset.tab===tab);
   if(tab==="admin"){renderAdminRates();renderAdminOverview()}
+  if(tab==="char"||tab==="gacha"||tab==="admin"){
+    if(fb.user&&fb.ready&&!fb.exclusiveChecked&&!fb.exclusiveChecking)checkExclusiveEntitlement();
+    else syncExclusiveSkill();
+  }
 }
 function showHome(tab){
   state="menu";clearMoveInput();
@@ -5633,6 +5974,7 @@ function showHome(tab){
   G=newGame(Math.min(META.unlocked-1,STAGES.length-1));
   G.px=G.world.w/2;G.py=G.world.h/2+180;
   renderHome();updateAccountUI();
+  syncExclusiveSkill();
   showTab(tab||"home");
 }
 
@@ -6036,17 +6378,8 @@ function executeAdminWeaponGrant(){
       var o=adminGrantOutcome(weapons,weapon,pending.level);
       weapons[weapon.id]=o.finalLevel;
       clean.weapons=weapons;
-      var enc=encodeWeaponOwnership(weapons);
-      var newSave={
-        coins:clean.coins,gems:clean.gems,owned:clean.owned,equipped:clean.equipped,
-        unlocked:clean.unlocked,stars:clean.stars,best:clean.best,
-        totalKills:clean.totalKills,totalClears:clean.totalClears,
-        gachaPulls:clean.gachaPulls,playerLevel:clean.playerLevel,playerXp:clean.playerXp,
-        saveVersion:2,weaponBits:enc.weaponBits,weaponLevels:enc.weaponLevels,
-        equippedWeapon:clean.equippedWeapon,missions:clean.missions,
-        weaponPitySSR:clean.weaponPitySSR,weaponPityUR:clean.weaponPityUR,
-        weaponPityNew:clean.weaponPityNew
-      };
+      /* v3形式のまま保存する（自作技・専用技を消さない） */
+      var newSave=serializeSave(clean);
       if(!rawSave){
         tx.update(ref,{save:newSave,
           updatedAt:firebase.firestore.FieldValue.serverTimestamp()});
@@ -6082,7 +6415,7 @@ function executeAdminWeaponGrant(){
     sfx.heart();
     if(fb.user&&pending.uid===fb.user.uid){
       META=sanitizeSave(result.newSave);
-      renderHome();
+      renderHome();syncExclusiveSkill();
     }
   }).catch(function(e){
     var msg="付与に失敗しました："+adminGrantErrorText(e);
@@ -6094,6 +6427,320 @@ function executeAdminWeaponGrant(){
     $("adminGrantCancel").disabled=false;
     if(adminPendingGrant)$("adminGrantYes").textContent="もう一度付与する";
     renderAdminWeaponSelected();
+  });
+}
+
+/* ---------- 管理者画面: 専用技（EX）の手動付与・取り消し ----------
+   付与記録 exclusiveGrants/{uid}（管理者だけ書ける）が真実で、
+   対象のセーブにも技を入れておく。対象が開き直すと付与判定で
+   コレクション最上部に表示され、装備・発動できる。
+   本人専用フラグ（admins/{uid}.exclusiveSkill）がある人は自動付与
+   されるため、ここからの取り消しでは外せない（コンソールで外す）。 */
+var adminExclusiveState=null; /* {uid,grant:true/false/null,flag,targetAdmin,loading} */
+var adminExclusiveBusy=false,adminPendingExclusive=null;
+function adminExclusiveMsg(t,kind){
+  var el=$("adminExclusiveMsg");if(!el)return;
+  el.textContent=t||"";el.className=kind||"";
+}
+function adminTargetIsSelf(){
+  return !!(fb.user&&adminTarget&&adminTarget.uid===fb.user.uid);
+}
+function adminTargetSaveClean(){
+  if(!adminTarget)return sanitizeSave({});
+  /* 自分自身は画面上の最新METAを基準にする（未保存の進行を巻き戻さない） */
+  if(adminTargetIsSelf())return sanitizeSave(serializeSave(META));
+  return sanitizeSave(adminTarget.data.save||{});
+}
+function adminTargetExclusiveSkill(){
+  var clean=adminTargetSaveClean();
+  for(var i=0;i<clean.customSkills.length;i++)
+    if(clean.customSkills[i].id===EX_SKILL_ID)return clean.customSkills[i];
+  return null;
+}
+function fetchAdminExclusiveState(){
+  if(!adminTarget||!fb.ready)return;
+  var uid=adminTarget.uid;
+  adminExclusiveState={uid:uid,grant:null,flag:false,targetAdmin:false,loading:true};
+  renderAdminExclusive();
+  var grantP=fb.db.collection("exclusiveGrants").doc(uid).get()
+    .then(function(d){return !!(d.exists&&d.data()&&d.data().skillId===EX_SKILL_ID)})
+    .catch(function(){return null}); /* ルール未再公開などでは確認できない */
+  var adminP=fb.db.collection("admins").doc(uid).get()
+    .then(function(d){return {exists:d.exists,flag:!!(d.exists&&d.data()&&d.data().exclusiveSkill===true)}})
+    .catch(function(){return {exists:false,flag:false}});
+  Promise.all([grantP,adminP]).then(function(res){
+    if(!adminTarget||adminTarget.uid!==uid)return;
+    adminExclusiveState={uid:uid,grant:res[0],flag:res[1].flag,targetAdmin:res[1].exists,loading:false};
+    renderAdminExclusive();
+  });
+}
+function renderAdminExclusive(){
+  var stateEl=$("adminExclusiveState"),statusEl=$("adminExclusiveStatus");
+  var grantBtn=$("adminExclusiveGrantBtn"),revokeBtn=$("adminExclusiveRevokeBtn");
+  if(!stateEl||!grantBtn)return;
+  if(!adminTarget){
+    stateEl.textContent="未選択";
+    statusEl.textContent="プレイヤーを選ぶと、専用技の所有・付与状態がここに出ます。";
+    grantBtn.disabled=true;revokeBtn.hidden=true;
+    return;
+  }
+  var clean=adminTargetSaveClean();
+  var owned=adminTargetExclusiveSkill();
+  var equipped=owned&&clean.equippedSkills.indexOf(EX_SKILL_ID)>=0;
+  var st=adminExclusiveState&&adminExclusiveState.uid===adminTarget.uid?adminExclusiveState:null;
+  var name=(adminTarget.data.displayName||"(名前なし)")+" さん";
+  stateEl.textContent=owned?"所有済み Lv."+owned.lv:(st&&st.loading?"確認中…":"未所有");
+  var parts=[];
+  parts.push(owned
+    ?name+"は専用技を所有しています（熟練Lv."+owned.lv+"・"+(equipped?"装備中":"未装備")+"）。"
+    :name+"は専用技を所有していません。");
+  parts.push("コレクション "+clean.customSkills.length+" / "+SKILL_MAX+"個。");
+  if(st&&st.loading)parts.push("付与記録を確認中…");
+  else if(st&&st.flag)parts.push("本人専用フラグ（admins.exclusiveSkill）あり：ログイン時に自動付与されます。");
+  else if(st&&st.grant===true)parts.push("付与記録（exclusiveGrants）あり。");
+  else if(st&&st.grant===false)parts.push("付与記録（exclusiveGrants）なし。");
+  else if(st)parts.push("付与記録を確認できませんでした（Firestoreルールの再公開が必要な可能性があります）。");
+  statusEl.textContent=parts.join(" ");
+  var busy=adminExclusiveBusy||!!(st&&st.loading);
+  if(owned&&st&&st.grant===true&&!st.flag){
+    grantBtn.disabled=true;grantBtn.textContent="所有済み（付与済み）";
+  }else if(owned&&st&&st.flag){
+    grantBtn.disabled=true;grantBtn.textContent="所有済み（本人専用フラグ）";
+  }else if(owned){
+    grantBtn.disabled=busy;grantBtn.textContent="付与記録を付けて確定する";
+  }else{
+    grantBtn.disabled=busy;grantBtn.textContent="専用技を付与する";
+  }
+  revokeBtn.hidden=!(owned||(st&&st.grant===true));
+  revokeBtn.disabled=busy||!!(st&&st.flag);
+  revokeBtn.textContent=st&&st.flag?"本人専用フラグのため取り消し不可":"付与を取り消す";
+}
+function exclusiveSwapCandidate(clean){
+  /* 満杯時の入れ替え候補: 未装備で熟練Lv・価格が一番低い技 */
+  var cands=clean.customSkills.filter(function(sk){
+    return sk.id!==EX_SKILL_ID&&clean.equippedSkills.indexOf(sk.id)<0;
+  });
+  cands.sort(function(a,b){return (a.lv-b.lv)||(a.price-b.price)||a.name.localeCompare(b.name,"ja")});
+  return cands[0]||null;
+}
+function closeAdminExclusiveConfirm(){
+  $("adminExclusiveConfirm").hidden=true;
+  $("adminExclusiveConfirmMsg").textContent="";
+  adminPendingExclusive=null;
+}
+function openAdminExclusiveConfirm(action){
+  if(adminExclusiveBusy)return;
+  if(!fb.isAdmin||!fb.ready||!adminTarget){
+    adminExclusiveMsg("付与できません。管理者でログインし、プレイヤーを選んでください。","error");
+    return;
+  }
+  var uid=adminTarget.uid;
+  adminExclusiveBusy=true;
+  renderAdminExclusive();
+  adminExclusiveMsg("対象プレイヤーの最新データを確認しています…","");
+  /* 自分自身は未保存の進行を先に保存してから確認する */
+  var flush=adminTargetIsSelf()?persistNow():Promise.resolve(true);
+  flush.then(function(){
+    return fb.db.collection("users").doc(uid).get();
+  }).then(function(doc){
+    if(!adminTarget||adminTarget.uid!==uid)throw new Error("対象プレイヤーが変わりました。もう一度選んでください。");
+    if(!doc.exists)throw new Error("対象プレイヤーが見つかりませんでした。");
+    if(!adminTargetIsSelf())adminTarget.data=doc.data()||{};
+    refreshAdminTargetInfo();renderAdminWeaponGrant();
+    var clean=adminTargetSaveClean();
+    var owned=adminTargetExclusiveSkill();
+    var equipped=owned&&clean.equippedSkills.indexOf(EX_SKILL_ID)>=0;
+    var st=adminExclusiveState&&adminExclusiveState.uid===uid?adminExclusiveState:null;
+    var swap=null;
+    if(action==="grant"&&!owned&&clean.customSkills.length>=SKILL_MAX)
+      swap=exclusiveSwapCandidate(clean);
+    adminPendingExclusive={uid:uid,action:action,swapRemoveId:swap?swap.id:null};
+    $("adminExclusiveConfirmTitle").textContent=action==="grant"?"専用技を付与しますか？":"専用技の付与を取り消しますか？";
+    $("adminExclusiveConfirmPlayer").textContent=(adminTarget.data.displayName||"(名前なし)")+" さん"
+      +(adminTarget.data.email?"（"+adminTarget.data.email+"）":"")
+      +(adminTargetIsSelf()?"（自分自身）":"");
+    $("adminExclusiveConfirmSkill").textContent=EX_SKILL_NAME+"（EX専用・CT3秒・全吸収ブラックホール）";
+    $("adminExclusiveConfirmCurrent").textContent=
+      (owned?"所有済み 熟練Lv."+owned.lv+"（"+(equipped?"装備中":"未装備")+"）":"未所有")
+      +" ／ "+(st&&st.flag?"本人専用フラグあり":st&&st.grant===true?"付与記録あり"
+        :st&&st.grant===false?"付与記録なし":"付与記録を確認できない");
+    var after,note;
+    if(action==="grant"){
+      if(owned)after="所有済みのまま、付与記録を付けて確定します（熟練Lv."+owned.lv+"はそのまま）";
+      else if(swap)after="コレクションが満杯のため、未装備の「"+swap.name+"」（熟練Lv."+swap.lv+"）を削除して入れ替え、一番上に付与します";
+      else after="コレクションの一番上に付与します"+(clean.equippedSkills.length<2?"（そのまま装備されます）":"（装備は2つ埋まっているため未装備で入ります）");
+      note="付与後は、対象プレイヤーが開き直すと技工房コレクションの一番上にEX専用として表示され、装備・発動できます。"
+        +(st&&st.grant===null?" 付与記録の読み取りができていないため、Firestoreルールが未再公開の場合は一般プレイヤーへの付与が失敗します（管理者アカウントへの付与はセーブ側で効きます）。":"");
+    }else{
+      after="付与記録とセーブ内の専用技を取り除きます（熟練度も消えます）";
+      note="取り消し後は、対象プレイヤーが開き直すと専用技は表示・装備・発動できなくなります。"
+        +(st&&st.flag?" 本人専用フラグがあるため、この操作では外れません。フラグはFirebaseコンソールで外してください。":"");
+    }
+    $("adminExclusiveConfirmAfter").textContent=after;
+    var afterCount=clean.customSkills.length+(action==="grant"&&!owned&&!swap?1:action==="revoke"&&owned?-1:0);
+    $("adminExclusiveConfirmCount").textContent=clean.customSkills.length+" / "+SKILL_MAX+"個 → "+afterCount+" / "+SKILL_MAX+"個";
+    $("adminExclusiveConfirmNote").textContent=note;
+    $("adminExclusiveConfirmMsg").textContent="";
+    var yes=$("adminExclusiveYes");
+    yes.textContent=action==="grant"?(swap?"入れ替えて付与する":"付与する"):"取り消す";
+    yes.className=action==="grant"?"miniBtn primary":"dangerBtn";
+    yes.disabled=action==="revoke"&&!!(st&&st.flag);
+    $("adminExclusiveCancel").disabled=false;
+    $("adminExclusiveConfirm").hidden=false;
+    adminExclusiveMsg("","");
+    $("adminExclusiveCancel").focus();
+  }).catch(function(e){
+    adminExclusiveMsg("確認に失敗しました："+adminGrantErrorText(e),"error");
+  }).then(function(){
+    adminExclusiveBusy=false;
+    renderAdminExclusive();
+  });
+}
+function writeExclusiveGrantRecord(uid){
+  return fb.db.collection("exclusiveGrants").doc(uid).set({
+    skillId:EX_SKILL_ID,
+    grantedBy:fb.user?fb.user.uid:"",
+    grantedAt:firebase.firestore.FieldValue.serverTimestamp()
+  });
+}
+function executeAdminExclusive(){
+  if(adminExclusiveBusy||!adminPendingExclusive)return;
+  if(!fb.isAdmin||!fb.ready||!adminTarget||adminTarget.uid!==adminPendingExclusive.uid){
+    $("adminExclusiveConfirmMsg").textContent="失敗しました：対象プレイヤーが変わったか、管理者権限がありません。";
+    return;
+  }
+  var pending=adminPendingExclusive;
+  var isSelf=adminTargetIsSelf();
+  var st=adminExclusiveState&&adminExclusiveState.uid===pending.uid?adminExclusiveState:null;
+  var targetAdmin=isSelf||!!(st&&st.targetAdmin);
+  adminExclusiveBusy=true;
+  $("adminExclusiveYes").disabled=true;
+  $("adminExclusiveCancel").disabled=true;
+  $("adminExclusiveYes").textContent=pending.action==="grant"?"付与中…":"取り消し中…";
+  $("adminExclusiveConfirmMsg").textContent="";
+  adminExclusiveMsg(pending.action==="grant"?"付与しています…":"取り消しています…","");
+  var recordWarning="";
+  var recordStep;
+  if(pending.action==="grant"){
+    recordStep=writeExclusiveGrantRecord(pending.uid).catch(function(e){
+      if(e&&e.code==="permission-denied"&&targetAdmin){
+        recordWarning="付与記録（exclusiveGrants）はFirestoreルール再公開待ちのため書けませんでしたが、管理者アカウントなのでセーブ側の付与で使えます。ルール再公開後に、もう一度「付与記録を付けて確定する」を押してください。";
+        return;
+      }
+      if(e&&e.code==="permission-denied")
+        throw new Error("付与記録を書けませんでした。Firestoreルール（exclusiveGrants対応）の再公開が必要です。セーブは変更していません。");
+      throw e;
+    });
+  }else{
+    recordStep=fb.db.collection("exclusiveGrants").doc(pending.uid).delete().catch(function(e){
+      if(e&&e.code==="permission-denied"&&targetAdmin){
+        recordWarning="付与記録（exclusiveGrants）はFirestoreルール再公開待ちのため消せませんでした。記録が残っていると開き直した時に再付与される可能性があります。";
+        return;
+      }
+      if(e&&e.code==="permission-denied")
+        throw new Error("付与記録を消せませんでした。Firestoreルール（exclusiveGrants対応）の再公開が必要です。セーブは変更していません。");
+      throw e;
+    });
+  }
+  recordStep.then(function(){
+    if(isSelf){
+      if(pending.action==="grant"){
+        if(pending.swapRemoveId&&!exclusiveSkillOwned()
+           &&META.customSkills.length>=SKILL_MAX){
+          META.customSkills=META.customSkills.filter(function(sk){return sk.id!==pending.swapRemoveId});
+          META.equippedSkills=META.equippedSkills.filter(function(id){return id!==pending.swapRemoveId});
+        }
+        var wasOwned=!!exclusiveSkillOwned();
+        fb.exclusiveEntitled=true;
+        if(fb.exclusiveSource!=="flag")fb.exclusiveSource="grant";
+        fb.exclusiveChecked=true;fb.exclusiveUnknown=false;
+        syncExclusiveSkill();
+        if(wasOwned)toast("✦ 専用技の付与を確定したよ","コレクションの一番上にあるよ（EX専用・CT3秒）",3200);
+        return persistNow().then(function(ok){
+          if(!ok)recordWarning+=(recordWarning?" ":"")+"クラウド保存に失敗しました。付与記録があるため、開き直せば再び入ります。";
+          adminTarget.data.save=serializeSave(META);
+          return {ownedLv:(exclusiveSkillOwned()||{}).lv||1};
+        });
+      }
+      fb.exclusiveEntitled=false;fb.exclusiveSource="";
+      fb.exclusiveChecked=true;fb.exclusiveUnknown=false;fb.exclusiveJustGranted=false;
+      syncExclusiveSkill();
+      return persistNow().then(function(){
+        adminTarget.data.save=serializeSave(META);
+        return {};
+      });
+    }
+    var ref=fb.db.collection("users").doc(pending.uid);
+    return fb.db.runTransaction(function(tx){
+      return tx.get(ref).then(function(doc){
+        if(!doc.exists)throw new Error("対象プレイヤーが見つかりませんでした。");
+        var data=doc.data()||{};
+        var rawSave=(data.save&&typeof data.save==="object"&&!Array.isArray(data.save))?data.save:null;
+        var clean=sanitizeSave(rawSave||{});
+        var owned=null;
+        clean.customSkills.forEach(function(sk){if(sk.id===EX_SKILL_ID)owned=sk});
+        if(pending.action==="grant"){
+          if(!owned){
+            if(clean.customSkills.length>=SKILL_MAX){
+              var swapId=pending.swapRemoveId;
+              var swapSkill=null;
+              clean.customSkills.forEach(function(sk){if(sk.id===swapId)swapSkill=sk});
+              if(!swapSkill||clean.equippedSkills.indexOf(swapId)>=0)
+                throw new Error("コレクションの状態が変わりました。もう一度確認してから付与してください。");
+              clean.customSkills=clean.customSkills.filter(function(sk){return sk.id!==swapId});
+            }
+            owned=makeExclusiveSkill();
+            clean.customSkills.unshift(owned);
+            if(clean.equippedSkills.length<2)clean.equippedSkills.push(EX_SKILL_ID);
+          }else{
+            clean.customSkills=clean.customSkills.filter(function(sk){return sk.id!==EX_SKILL_ID});
+            clean.customSkills.unshift(owned);
+          }
+        }else{
+          clean.customSkills=clean.customSkills.filter(function(sk){return sk.id!==EX_SKILL_ID});
+          clean.equippedSkills=clean.equippedSkills.filter(function(id){return id!==EX_SKILL_ID});
+        }
+        var newSave=serializeSave(clean);
+        var patch={updatedAt:firebase.firestore.FieldValue.serverTimestamp()};
+        Object.keys(newSave).forEach(function(k){patch["save."+k]=newSave[k]});
+        if(rawSave)Object.keys(rawSave).forEach(function(k){
+          if(!Object.prototype.hasOwnProperty.call(newSave,k))
+            patch["save."+k]=firebase.firestore.FieldValue.delete();
+        });
+        tx.update(ref,patch);
+        return {data:data,newSave:newSave,ownedLv:owned?owned.lv:0};
+      });
+    }).then(function(result){
+      adminTarget.data=result.data;
+      adminTarget.data.save=result.newSave;
+      return result;
+    });
+  }).then(function(result){
+    var name=(adminTarget.data.displayName||"(名前なし)")+" さん";
+    closeAdminExclusiveConfirm();
+    refreshAdminTargetInfo();
+    renderAdminWeaponGrant();
+    fetchAdminExclusiveState();
+    renderAdminOverview();
+    var msg=pending.action==="grant"
+      ?"付与完了："+name+"へ専用技「"+EX_SKILL_NAME+"」（EX専用・CT3秒）を付与しました。開き直すとコレクションの一番上に表示されます。"
+      :"取り消し完了："+name+"の専用技の付与を取り消しました。開き直すと表示されなくなります。";
+    if(recordWarning)msg+=" "+recordWarning;
+    adminExclusiveMsg(msg,"success");
+    adminMsg(msg);
+    sfx.heart();
+    if(isSelf)renderHome();
+  }).catch(function(e){
+    var msg=(pending.action==="grant"?"付与":"取り消し")+"に失敗しました："+adminGrantErrorText(e);
+    $("adminExclusiveConfirmMsg").textContent=msg;
+    adminExclusiveMsg(msg,"error");
+  }).then(function(){
+    adminExclusiveBusy=false;
+    $("adminExclusiveYes").disabled=false;
+    $("adminExclusiveCancel").disabled=false;
+    if(adminPendingExclusive)
+      $("adminExclusiveYes").textContent=pending.action==="grant"?"もう一度付与する":"もう一度取り消す";
+    renderAdminExclusive();
   });
 }
 function adminSearch(){
@@ -6133,6 +6780,7 @@ function adminSearch(){
           adminTarget.data=users[ui].data;
           refreshAdminTargetInfo();
           renderAdminWeaponGrant();
+          renderAdminExclusive();
           break;
         }
       }
@@ -6153,7 +6801,10 @@ function selectAdminTarget(u){
   adminWeaponLevel=1;
   adminWeaponVisible=ADMIN_WEAPON_PAGE_SIZE;
   closeAdminGrantConfirm();
+  closeAdminExclusiveConfirm();
+  adminExclusiveMsg("","");
   renderAdminWeaponGrant();
+  fetchAdminExclusiveState();
   adminSearchRefreshSel();
 }
 function adminSearchRefreshSel(){
@@ -6169,7 +6820,7 @@ function adminUpdate(patch,msg){
     /* 自分自身を操作したら画面にも反映 */
     if(fb.user&&adminTarget.uid===fb.user.uid){
       fb.db.collection("users").doc(fb.user.uid).get().then(function(doc){
-        if(doc.exists&&doc.data().save){META=sanitizeSave(doc.data().save);renderHome()}
+        if(doc.exists&&doc.data().save){META=sanitizeSave(doc.data().save);renderHome();syncExclusiveSkill()}
       });
     }
     adminSearch();
@@ -6192,12 +6843,12 @@ function showAdminTab(tab){
     $("apanel-"+t).hidden=t!==tab;
   });
   if(tab==="overview")renderAdminOverview();
-  if(tab==="users")renderAdminWeaponGrant();
+  if(tab==="users"){renderAdminWeaponGrant();renderAdminExclusive()}
   if(tab==="gacha")renderAdminRates();
 }
 function renderAdminOverview(){
   var stats=[
-    [STAGES.length,"ステージ"],[(META.customSkills||[]).length+"個","自分の自作技"],[CHARS.length+"人","店員"],
+    [STAGES.length,"ステージ"],[visibleCustomSkills().length+"個","自分の自作技"],[CHARS.length+"人","店員"],
     ["Lv."+META.playerLevel,"自分のレベル"],[fmt(META.coins),"自分のコイン"],[fmt(META.gems),"自分の宝石"],
     [Object.keys(META.stars).length+"/"+STAGES.length,"自分のクリア"],[fmt(META.totalKills),"累計撃破"],[fmt(META.best),"ベスト"]
   ];
@@ -6210,6 +6861,25 @@ function renderAdminOverview(){
   var ann=$("announce");
   $("adminCurrentAnnounce").textContent=(!ann.hidden&&ann.textContent)
     ?ann.textContent.replace(/^お知らせ：/,""):"現在お知らせはありません。";
+  var exEl=$("adminExclusiveOverview");
+  if(exEl){
+    var owned=exclusiveSkillOwned();
+    var equipped=owned&&(META.equippedSkills||[]).indexOf(EX_SKILL_ID)>=0;
+    var sourceLabel=fb.exclusiveSource==="flag"?"本人専用フラグ（admins.exclusiveSkill）"
+      :fb.exclusiveSource==="grant"?"管理画面からの付与記録（exclusiveGrants）"
+      :fb.exclusiveSource==="admin-grant"?"管理者付与（セーブ内。付与記録はルール再公開後に確定）":"";
+    exEl.textContent=fb.exclusiveChecking?"専用技の付与状態を確認中…"
+      :isExclusiveOwner()
+        ?"付与済み：「"+EX_SKILL_NAME+"」（EX専用・CT3秒）"
+          +(owned?" 熟練Lv."+owned.lv+"・"+(equipped?"装備中":"未装備"):"（コレクション満杯で未受取）")
+          +" ／ 付与経路："+sourceLabel
+      :fb.exclusiveUnknown
+        ?"付与状態を確認できませんでした。Firestoreルール（exclusiveGrants対応）の再公開と通信を確認してください。下のボタンから自分への付与も試せます。"
+        :"未付与：この管理者アカウントには専用技が付与されていません。下のボタンからユーザー管理で自分を選んで付与できます。";
+    var selfBtn=$("adminExclusiveSelfBtn");
+    if(selfBtn)selfBtn.textContent=isExclusiveOwner()
+      ?"ユーザー管理で付与状態を確認する":"ユーザー管理で自分を選んで付与する";
+  }
 }
 function bindAdmin(){
   try{applyAdminTheme(localStorage.getItem(ADMIN_THEME_KEY)||"pink")}catch(e){applyAdminTheme("pink")}
@@ -6225,7 +6895,19 @@ function bindAdmin(){
   for(var ti=0;ti<themeBtns.length;ti++){
     (function(btn){btn.onclick=function(){applyAdminTheme(btn.dataset.adminTheme);sfx.card()}})(themeBtns[ti]);
   }
-  $("adminRefreshBtn").onclick=function(){fetchAnnouncement();setTimeout(renderAdminOverview,600);sfx.card()};
+  $("adminRefreshBtn").onclick=function(){fetchAnnouncement();checkExclusiveEntitlement();setTimeout(renderAdminOverview,600);sfx.card()};
+  $("adminExclusiveGrantBtn").onclick=function(){audio();openAdminExclusiveConfirm("grant")};
+  $("adminExclusiveRevokeBtn").onclick=function(){audio();openAdminExclusiveConfirm("revoke")};
+  $("adminExclusiveCancel").onclick=function(){if(!adminExclusiveBusy)closeAdminExclusiveConfirm()};
+  $("adminExclusiveYes").onclick=executeAdminExclusive;
+  $("adminExclusiveConfirm").addEventListener("click",function(e){
+    if(e.target===this&&!adminExclusiveBusy)closeAdminExclusiveConfirm();
+  });
+  $("adminExclusiveSelfBtn").onclick=function(){
+    audio();showAdminTab("users");
+    if(fb.user&&fb.user.email)$("adminSearch").value=fb.user.email;
+    adminSearch();
+  };
   $("adminSearchBtn").onclick=adminSearch;
   $("adminSearch").addEventListener("keydown",function(e){if(e.key==="Enter")adminSearch()});
   $("adminWeaponSearch").addEventListener("input",function(){
@@ -6493,6 +7175,10 @@ function loop(now){
   draw();
 }
 buildDome();
+(function(){
+  var m=document.querySelector('meta[name="build"]');
+  if(m)$("buildVer").textContent="版 "+m.getAttribute("content");
+})();
 setGachaMode("weapon");
 initFirebase();
 showHome("home");
