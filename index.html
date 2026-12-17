@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
-<meta name="build" content="2026-12-18-ex-no1001-fix3" />
+<meta name="build" content="2026-12-18-ex-no1001-dur5-fix4" />
 <script>
 /* iPhoneのピンチ／ダブルタップ拡大を全画面で抑止する。
    縦スクロール・ドラッグ移動・ボタン・入力欄は通常どおり使えるよう、
@@ -1009,7 +1009,7 @@
                 <h4>専用技を付与（No.1001・EX）</h4>
                 <span id="adminExclusiveState">未確認</span>
               </div>
-              <p class="grantSteps">No.1001「万象喰らい ― 零界終焉ブラックホール」（EX専用・CT3秒・全吸収）をこのプレイヤーへ付与します。鑑定・購入・例生成では入手できません。付与後は対象が開き直すと、技工房コレクションの一番上にEX専用として表示され、装備・発動できます。自分自身への付与もここからできます。</p>
+              <p class="grantSteps">No.1001「万象喰らい ― 零界終焉ブラックホール」（EX専用・持続5秒・CT3秒・全吸収）をこのプレイヤーへ付与します。鑑定・購入・例生成では入手できません。付与後は対象が開き直すと、技工房コレクションの一番上にEX専用として表示され、装備・発動できます。自分自身への付与もここからできます。</p>
               <p class="grantResultText" id="adminExclusiveStatus"></p>
               <div class="adminRow">
                 <button type="button" class="miniBtn primary" id="adminExclusiveGrantBtn">専用技 No.1001を付与する</button>
@@ -1753,6 +1753,7 @@ var EX_SKILL_ID="ex-zero-realm-blackhole";
 var EX_SKILL_NAME="万象喰らい ― 零界終焉ブラックホール";
 var EX_SKILL_TEXT="ブラックホールで全てを吸い込む。敵も敵の攻撃も、HPを減らすものは全て吸い込まれて無効化される。吸収した力で回復し、最後に大爆発する。";
 var EX_SKILL_CD=3;
+var EX_SKILL_DUR=5; /* ブラックホール持続5秒（CT3秒固定と合わせてほぼ常時展開） */
 /* 表示ナンバー。武器カタログNo.1〜1000の次の番号で、表示と検索専用。
    weaponBits/weaponLevels・内部ID・セーブ形式には影響しない */
 var EX_SKILL_NO=1001;
@@ -1764,7 +1765,7 @@ function makeExclusiveSkill(progress){
   var lv=clamp(n(p.lv,SKILL_LV_MAX)||1,1,SKILL_LV_MAX);
   return {id:EX_SKILL_ID,no:EX_SKILL_NO,name:EX_SKILL_NAME,text:EX_SKILL_TEXT,
     rank:"EX",rankColor:"linear-gradient(90deg,#ffe45e,#ff2e9e,#a78bfa,#38bdf8)",
-    price:0,power:250,radius:820,cd:EX_SKILL_CD,dur:2.4,
+    price:0,power:250,radius:820,cd:EX_SKILL_CD,dur:EX_SKILL_DUR,
     elem:"dark",elemLabel:"零界",color:"#a78bfa",icon:"零",
     effects:["blackhole","vacuum","explosion","heal","shield","timestop"],
     effectLabels:["全吸収ブラックホール","攻撃無効化","吸収爆発","回復","シールド","時間停止"],
@@ -2014,7 +2015,8 @@ function skillNextMilestone(lv){
 function skillStats(sk){
   var lv=clamp(sk.lv||1,1,SKILL_LV_MAX);
   if(isExclusiveSkill(sk)){
-    /* 専用技: CTは熟練でも3秒固定。威力・範囲・吸収時間・回復は極めるほど伸びる */
+    /* 専用技: 持続5秒・CT3秒は熟練でも固定。威力・範囲・回復は極めるほど伸びる。
+       既存セーブも makeExclusiveSkill で正規化されるため持続5秒に更新される */
     var exPower=250*(1+.016*(lv-1));
     if(lv>=25)exPower*=1.15;
     if(lv>=50)exPower*=1.25;
@@ -2023,7 +2025,7 @@ function skillStats(sk){
     if(lv>=10)exRadius*=1.08;
     if(lv>=75)exRadius*=1.12;
     return {lv:lv,power:Math.round(exPower*10)/10,radius:Math.round(exRadius),
-      cd:EX_SKILL_CD,dur:Math.round(clamp(2.2+(lv-1)*.006+(lv>=75?.15:0),2.2,2.8)*10)/10,
+      cd:EX_SKILL_CD,dur:EX_SKILL_DUR,
       title:skillTitle(lv),milestone:skillNextMilestone(lv)};
   }
   var power=sk.power*(1+.012*(lv-1));
@@ -2451,7 +2453,7 @@ function equipExclusiveSkill(){
   fb.exclusiveJustGranted=false;
   persistNow().then(function(ok){fb.exclusiveSaveFailed=!ok&&!!fb.user&&fb.cloudLoaded;renderExclusiveBanners()});
   renderHome();
-  toast("✦ 専用技 "+EX_SKILL_NO_LABEL+"を装備したよ","プレイ中は左下のボタンで発動できるよ（CT3秒）",2600);
+  toast("✦ 専用技 "+EX_SKILL_NO_LABEL+"を装備したよ","プレイ中は左下のボタンで発動できるよ（持続5秒・CT3秒）",2600);
   if(typeof sfx!=="undefined"&&sfx.card)sfx.card();
 }
 /* 専用技（EX）の付与状態を技工房とコレクションに常に出す。
@@ -2465,7 +2467,7 @@ function exclusiveBannerHTML(where){
   }
   if(isExclusiveOwner()&&owned&&fb.exclusiveJustGranted){
     main="✦ 専用技 "+EX_SKILL_NO_LABEL+"「<b>"+esc(EX_SKILL_NAME)+"</b>」が付与されたよ！";
-    sub="EX専用・CT3秒。コレクションの一番上に置いてあるよ。"
+    sub="EX専用・持続5秒・CT3秒。コレクションの一番上に置いてあるよ。"
       +(equipped?"装備済みだから、プレイ中は左下のボタンで発動できるよ。":"まだ未装備だよ。下のボタンで装備してね。");
     if(!equipped)btns+=btn("equip","専用技 No.1001を装備する",true);
     btns+=btn("collection","コレクションで見る")+btn("dismiss","閉じる");
@@ -2474,14 +2476,14 @@ function exclusiveBannerHTML(where){
     sub="勝手に技は消さないよ。使わない技を1つ削除すると、自動で一番上に入るよ。";
     btns+=btn("collection","コレクションで技を整理する",true);
   }else if(isExclusiveOwner()&&owned&&!equipped){
-    main="✦ 専用技 "+EX_SKILL_NO_LABEL+"「<b>"+esc(EX_SKILL_NAME)+"</b>」は未装備だよ（EX専用・CT3秒）。";
+    main="✦ 専用技 "+EX_SKILL_NO_LABEL+"「<b>"+esc(EX_SKILL_NAME)+"</b>」は未装備だよ（EX専用・持続5秒・CT3秒）。";
     var out=(META.equippedSkills||[]).length>=2?exclusiveSwapOutSkill():null;
     sub=out?"装備は2つまでだから、装備すると「"+esc(out.name)+"」と入れ替わるよ。"
            :"装備するとプレイ中は左下のボタンで発動できるよ。";
     btns+=btn("equip","専用技 No.1001を装備する",true)+btn("collection","コレクションで見る");
   }else if(isExclusiveOwner()&&owned&&equipped){
     if(where!=="char")return "";
-    main="✦ 専用技 "+EX_SKILL_NO_LABEL+"「<b>"+esc(EX_SKILL_NAME)+"</b>」装備中（EX専用・CT3秒・熟練Lv."+owned.lv+"）。";
+    main="✦ 専用技 "+EX_SKILL_NO_LABEL+"「<b>"+esc(EX_SKILL_NAME)+"</b>」装備中（EX専用・持続5秒・CT3秒・熟練Lv."+owned.lv+"）。";
     sub="この一覧の一番上に固定表示しているよ。プレイ中は左下のボタンで発動できるよ。";
   }else if(!fb.user){
     main="EX専用技は、<b>付与されたアカウントでログインした時だけ</b>表示・装備できるよ。";
@@ -2585,8 +2587,8 @@ function syncExclusiveSkill(){
     fb.exclusiveJustGranted=true;
     renderHome();
     toast("✦ 専用技 "+EX_SKILL_NO_LABEL+"「"+EX_SKILL_NAME+"」を付与したよ",
-      autoEquipped?"EX専用・CT3秒。そのまま装備したから左下ボタンで発動できるよ"
-                  :"EX専用・CT3秒。コレクションの一番上にあるよ。装備してね",4200);
+      autoEquipped?"EX専用・持続5秒・CT3秒。そのまま装備したから左下ボタンで発動できるよ"
+                  :"EX専用・持続5秒・CT3秒。コレクションの一番上にあるよ。装備してね",4200);
     if(typeof sfx!=="undefined"&&sfx.ssr)sfx.ssr();
     persistNow().then(function(ok){
       fb.exclusiveSaveFailed=!ok&&!!fb.user&&fb.cloudLoaded;
@@ -3297,7 +3299,7 @@ function showSkillBanner(sk,stats){
   $("skillBannerName").textContent=sk.name;
   $("skillBannerName").style.color=stats.lv>=100?"#ffe45e":sk.color;
   $("skillBannerSub").textContent=isExclusiveSkill(sk)
-    ?"EX（専用）・ CT3秒 ・ 熟練Lv."+stats.lv+"「"+stats.title+"」"
+    ?"EX（専用）・ 持続5秒・CT3秒 ・ 熟練Lv."+stats.lv+"「"+stats.title+"」"
     :sk.rank+"ランク ・ 熟練Lv."+stats.lv+"「"+stats.title+"」";
   b.classList.add("on");
   clearTimeout(skillBannerTimer);
@@ -5508,7 +5510,7 @@ function renderSkills(){
       +'<h4>'+esc(sk.name)+'<span class="rar" style="background:'+sk.rankColor+'">'+sk.rank+'</span>'
       +(isEx?'<span class="exTag">'+EX_SKILL_NO_LABEL+'</span><span class="exTag">専用</span>':"")+'</h4>'
       +'<p class="skillText">'+esc(sk.text)+'</p>'
-      +'<div class="powLine">威力 ×'+stats.power+' ・ 範囲 '+stats.radius+' ・ CT '+stats.cd+'秒<br>'
+      +'<div class="powLine">威力 ×'+stats.power+' ・ 範囲 '+stats.radius+' ・ 持続 '+stats.dur+'秒 ・ CT '+stats.cd+'秒<br>'
       +esc(sk.elemLabel)+'属性'+(sk.effectLabels&&sk.effectLabels.length?" ・ "+esc(sk.effectLabels.join("・")):"")
       +' ・ '+(isEx?"専用技 "+EX_SKILL_NO_LABEL+"（購入不可）":fmt(sk.price)+"コイン")+'</div>'
       +'<div class="lv">熟練Lv.'+sk.lv+'「'+stats.title+'」'+(equipped?"・装備中":"")+'</div>'
@@ -6298,7 +6300,7 @@ function renderAdminWeaponGrant(){
     exCard.type="button";exCard.className="grantWeapon sel";
     exCard.innerHTML='<span class="gface" style="background:linear-gradient(135deg,#17102e,#7c3aed);color:#ffe45e">零</span>'
       +'<span class="gmain"><span class="gname">'+EX_SKILL_NO_LABEL+" "+esc(EX_SKILL_NAME)+'</span>'
-      +'<span class="gmeta">EX専用技 ・ CT3秒 ・ 全吸収ブラックホール（武器ではなく専用技です）</span></span>'
+      +'<span class="gmeta">EX専用技 ・ 持続5秒・CT3秒 ・ 全吸収ブラックホール（武器ではなく専用技です）</span></span>'
       +'<span class="gstatus'+(exOwned?" owned":"")+'">'+(exOwned?"所有 Lv."+exOwned.lv:"未所有")+'</span>';
     exCard.onclick=function(){
       var sec=$("adminExclusiveGrant");
@@ -6617,7 +6619,7 @@ function openAdminExclusiveConfirm(action){
     $("adminExclusiveConfirmPlayer").textContent=(adminTarget.data.displayName||"(名前なし)")+" さん"
       +(adminTarget.data.email?"（"+adminTarget.data.email+"）":"")
       +(adminTargetIsSelf()?"（自分自身）":"");
-    $("adminExclusiveConfirmSkill").textContent=EX_SKILL_NO_LABEL+" "+EX_SKILL_NAME+"（EX専用・CT3秒・全吸収ブラックホール）";
+    $("adminExclusiveConfirmSkill").textContent=EX_SKILL_NO_LABEL+" "+EX_SKILL_NAME+"（EX専用・持続5秒・CT3秒・全吸収ブラックホール）";
     $("adminExclusiveConfirmCurrent").textContent=
       (owned?"所有済み 熟練Lv."+owned.lv+"（"+(equipped?"装備中":"未装備")+"）":"未所有")
       +" ／ "+(st&&st.flag?"本人専用フラグあり":st&&st.grant===true?"付与記録あり"
@@ -6713,7 +6715,7 @@ function executeAdminExclusive(){
         if(fb.exclusiveSource!=="flag")fb.exclusiveSource="grant";
         fb.exclusiveChecked=true;fb.exclusiveUnknown=false;
         syncExclusiveSkill();
-        if(wasOwned)toast("✦ 専用技 "+EX_SKILL_NO_LABEL+"の付与を確定したよ","コレクションの一番上にあるよ（EX専用・CT3秒）",3200);
+        if(wasOwned)toast("✦ 専用技 "+EX_SKILL_NO_LABEL+"の付与を確定したよ","コレクションの一番上にあるよ（EX専用・持続5秒・CT3秒）",3200);
         return persistNow().then(function(ok){
           if(!ok)recordWarning+=(recordWarning?" ":"")+"クラウド保存に失敗しました。付与記録があるため、開き直せば再び入ります。";
           adminTarget.data.save=serializeSave(META);
@@ -6781,7 +6783,7 @@ function executeAdminExclusive(){
     fetchAdminExclusiveState();
     renderAdminOverview();
     var msg=pending.action==="grant"
-      ?"付与完了："+name+"へ専用技 "+EX_SKILL_NO_LABEL+"「"+EX_SKILL_NAME+"」（EX専用・CT3秒）を付与しました。開き直すとコレクションの一番上に表示されます。"
+      ?"付与完了："+name+"へ専用技 "+EX_SKILL_NO_LABEL+"「"+EX_SKILL_NAME+"」（EX専用・持続5秒・CT3秒）を付与しました。開き直すとコレクションの一番上に表示されます。"
       :"取り消し完了："+name+"の専用技の付与を取り消しました。開き直すと表示されなくなります。";
     if(recordWarning)msg+=" "+recordWarning;
     adminExclusiveMsg(msg,"success");
@@ -6938,7 +6940,7 @@ function renderAdminOverview(){
       :fb.exclusiveSource==="admin-grant"?"管理者付与（セーブ内。付与記録はルール再公開後に確定）":"";
     exEl.textContent=fb.exclusiveChecking?"専用技の付与状態を確認中…"
       :isExclusiveOwner()
-        ?"付与済み："+EX_SKILL_NO_LABEL+"「"+EX_SKILL_NAME+"」（EX専用・CT3秒）"
+        ?"付与済み："+EX_SKILL_NO_LABEL+"「"+EX_SKILL_NAME+"」（EX専用・持続5秒・CT3秒）"
           +(owned?" 熟練Lv."+owned.lv+"・"+(equipped?"装備中":"未装備"):"（コレクション満杯で未受取）")
           +" ／ 付与経路："+sourceLabel
       :fb.exclusiveUnknown
