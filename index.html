@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
-<meta name="build" content="2026-12-17-skill-example-gen1" />
+<meta name="build" content="2026-12-18-exclusive-blackhole1" />
 <script>
 /* iPhoneのピンチ／ダブルタップ拡大を全画面で抑止する。
    縦スクロール・ドラッグ移動・ボタン・入力欄は通常どおり使えるよう、
@@ -679,6 +679,14 @@
   .skillDel{flex:0 0 52px;border:1.5px solid rgba(255,120,150,.55);background:rgba(255,92,122,.12);color:#ffb3c2;
     border-radius:12px;font-weight:800;font-size:12.5px;min-height:44px}
   .skillDel.confirm{background:#ff5c7a;color:#fff;border-color:#ff5c7a}
+  /* 専用技（EX）: 黒×金×紫。購入不可・削除不可 */
+  .skillCard.exclusive{background:linear-gradient(180deg,rgba(38,16,72,.96),rgba(8,6,28,.97));
+    box-shadow:0 0 22px rgba(167,139,250,.45),inset 0 0 0 1px rgba(255,228,94,.35)}
+  .exTag{display:inline-block;margin-left:6px;padding:2px 9px;border-radius:99px;vertical-align:2px;
+    font-size:11px;font-weight:800;color:#ffe45e;background:#17102e;border:1.5px solid #ffe45e}
+  .skillDel.exLock{border-color:rgba(255,228,94,.6);background:rgba(255,228,94,.10);color:#ffe45e}
+  .skillBtn.exclusive{border-color:#ffe45e;background:rgba(18,8,42,.88);
+    box-shadow:0 0 20px rgba(167,139,250,.75),0 0 8px rgba(255,228,94,.5)}
   #overSkillResult{margin-top:12px;text-align:left}
   #overSkillResult:empty{display:none}
   .runSkill{background:rgba(255,255,255,.08);border:1.5px solid rgba(255,228,94,.45);border-radius:15px;padding:10px 12px;margin-top:8px}
@@ -1664,6 +1672,38 @@ function skillRankOf(score){
   for(var i=0;i<SKILL_RANKS.length;i++)if(score>=SKILL_RANKS[i].min)return SKILL_RANKS[i];
   return SKILL_RANKS[SKILL_RANKS.length-1];
 }
+/* ---------- 専用技（EX）: 管理者アカウント「り」だけの最強技 ----------
+   購入・例生成・通常鑑定では入手できない。識別は固定IDで行い、
+   名前・文章を真似て鑑定しても通常技（最大LR）にしかならない。
+   所持・表示・装備・発動は isExclusiveOwner() が真の時だけ許可し、
+   ゲスト／一般ユーザー／名前の違う管理者のセーブに紛れ込んでいても
+   同期処理（syncExclusiveSkill）で取り除く。性能は保存値によらず
+   常にこの定義へ正規化するので、セーブ書き換えでも強化できない。 */
+var EX_SKILL_ID="ex-zero-realm-blackhole";
+var EX_SKILL_NAME="万象喰らい ― 零界終焉ブラックホール";
+var EX_SKILL_TEXT="ブラックホールで全てを吸い込む。敵も敵の攻撃も、HPを減らすものは全て吸い込まれて無効化される。吸収した力で回復し、最後に大爆発する。";
+var EX_SKILL_CD=3;
+function isExclusiveSkill(sk){return !!sk&&(sk.id===EX_SKILL_ID||sk.exclusive===true)}
+function makeExclusiveSkill(progress){
+  var p=progress||{};
+  function n(v,max){return (typeof v==="number"&&isFinite(v))?clamp(Math.floor(v),0,max):0}
+  var lv=clamp(n(p.lv,SKILL_LV_MAX)||1,1,SKILL_LV_MAX);
+  return {id:EX_SKILL_ID,name:EX_SKILL_NAME,text:EX_SKILL_TEXT,
+    rank:"EX",rankColor:"linear-gradient(90deg,#ffe45e,#ff2e9e,#a78bfa,#38bdf8)",
+    price:0,power:250,radius:820,cd:EX_SKILL_CD,dur:2.4,
+    elem:"dark",elemLabel:"零界",color:"#a78bfa",icon:"零",
+    effects:["blackhole","vacuum","explosion","heal","shield","timestop"],
+    effectLabels:["全吸収ブラックホール","攻撃無効化","吸収爆発","回復","シールド","時間停止"],
+    pattern:"blackhole",hasDamage:true,exclusive:true,
+    lv:lv,exp:lv>=SKILL_LV_MAX?0:n(p.exp,1000000),
+    uses:n(p.uses,100000000),hits:n(p.hits,100000000),kills:n(p.kills,100000000)};
+}
+/* 専用技の持ち主か。fb は後方で定義されるため未定義でも落ちないよう守る。
+   管理者判定（admins/{uid} or カスタムクレーム）に加え表示名「り」が必須。 */
+function isExclusiveOwner(){
+  return typeof fb!=="undefined"&&!!fb&&!!fb.user&&!!fb.isAdmin&&
+    String(fb.user.displayName||"").trim()==="り";
+}
 function skillHash(str){
   var h=2166136261;
   for(var i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619)}
@@ -1893,6 +1933,19 @@ function skillNextMilestone(lv){
 }
 function skillStats(sk){
   var lv=clamp(sk.lv||1,1,SKILL_LV_MAX);
+  if(isExclusiveSkill(sk)){
+    /* 専用技: CTは熟練でも3秒固定。威力・範囲・吸収時間・回復は極めるほど伸びる */
+    var exPower=250*(1+.016*(lv-1));
+    if(lv>=25)exPower*=1.15;
+    if(lv>=50)exPower*=1.25;
+    if(lv>=100)exPower*=1.5;
+    var exRadius=820*(1+.004*(lv-1));
+    if(lv>=10)exRadius*=1.08;
+    if(lv>=75)exRadius*=1.12;
+    return {lv:lv,power:Math.round(exPower*10)/10,radius:Math.round(exRadius),
+      cd:EX_SKILL_CD,dur:Math.round(clamp(2.2+(lv-1)*.006+(lv>=75?.15:0),2.2,2.8)*10)/10,
+      title:skillTitle(lv),milestone:skillNextMilestone(lv)};
+  }
   var power=sk.power*(1+.012*(lv-1));
   var radius=sk.radius*(1+.004*(lv-1));
   var cd=sk.cd*(1-.003*(lv-1));
@@ -1911,14 +1964,31 @@ function skillById(id){
   for(var i=0;i<META.customSkills.length;i++)if(META.customSkills[i].id===id)return META.customSkills[i];
   return null;
 }
+function visibleCustomSkills(){
+  return (META.customSkills||[]).filter(function(sk){
+    return !isExclusiveSkill(sk)||isExclusiveOwner();
+  });
+}
 function equippedSkills(){
-  return (META.equippedSkills||[]).map(skillById).filter(Boolean).slice(0,2);
+  /* 専用技は持ち主でない限り装備扱いにしない（ボタン・発動・ホーム表示の共通門） */
+  return (META.equippedSkills||[]).map(skillById).filter(function(sk){
+    return !!sk&&(!isExclusiveSkill(sk)||isExclusiveOwner());
+  }).slice(0,2);
 }
 function sanitizeCustomSkills(d){
   var out=[],seen={};
   var list=(d&&Array.isArray(d.customSkills))?d.customSkills.slice(0,SKILL_MAX):[];
   list.forEach(function(raw){
     if(!raw||typeof raw!=="object")return;
+    /* 専用技は固定IDで見分け、名前・性能を正規の定義へ戻す（熟練だけ引き継ぐ）。
+       持ち主かどうかはここでは決めず、表示・装備の門と同期処理で判定する
+       （ログイン直後は管理者判定が終わる前にセーブを読むため）。 */
+    if(raw.id===EX_SKILL_ID){
+      if(seen[EX_SKILL_ID])return;
+      seen[EX_SKILL_ID]=true;
+      out.push(makeExclusiveSkill(raw));
+      return;
+    }
     var text=normalizeSkillText(raw.text);
     if(!text)return;
     var ap=appraiseSkill(raw.name,text);
@@ -2209,7 +2279,7 @@ function renderMissions(){
    - Firestore セキュリティルールでも、他ユーザーのデータ書き換えは
      管理者だけに許可すること（クライアント表示だけに頼らない）。
 */
-var fb={ready:false,auth:null,db:null,user:null,isAdmin:false,banned:false,cloudTimer:null,unsub:null};
+var fb={ready:false,auth:null,db:null,user:null,isAdmin:false,adminChecked:false,banned:false,cloudTimer:null,unsub:null};
 function setSaveState(text,warn){
   var el=$("saveState");el.textContent=text;el.classList.toggle("warn",!!warn);
 }
@@ -2250,6 +2320,49 @@ function updateAccountUI(){
   $("adminNavBtn").hidden=!fb.isAdmin;
   if(!fb.isAdmin&&currentTab==="admin")showTab("home");
 }
+/* 専用技（EX）の付与・剥奪を一手に担う。
+   - 持ち主（管理者かつ表示名「り」）: 無ければ付与し、空きがあれば装備する。
+     既に持っていれば重複付与しない（熟練もそのまま）。
+   - 持ち主でないことが確定した時（ゲスト、または管理者判定完了後）:
+     セーブに紛れ込んだ専用技を取り除いて保存し直す。
+   - 管理者判定の途中では何もしない（熟練を消さないため）。 */
+function syncExclusiveSkill(){
+  if(typeof META==="undefined"||!META)return false;
+  if(!Array.isArray(META.customSkills))META.customSkills=[];
+  if(!Array.isArray(META.equippedSkills))META.equippedSkills=[];
+  var idx=-1;
+  for(var i=0;i<META.customSkills.length;i++)
+    if(META.customSkills[i].id===EX_SKILL_ID){idx=i;break}
+  if(isExclusiveOwner()){
+    if(idx>=0)return false;
+    if(META.customSkills.length>=SKILL_MAX){
+      toast("専用技を受け取る空きがないよ","コレクションが満杯（"+SKILL_MAX+"個）。技を1つ削除して開き直してね");
+      return false;
+    }
+    META.customSkills.unshift(makeExclusiveSkill());
+    var autoEquipped=false;
+    if(META.equippedSkills.length<2&&META.equippedSkills.indexOf(EX_SKILL_ID)<0){
+      META.equippedSkills.push(EX_SKILL_ID);autoEquipped=true;
+    }
+    persist();renderHome();
+    toast("✦ 専用技「"+EX_SKILL_NAME+"」を付与したよ",
+      autoEquipped?"EXランク・CT3秒。そのまま装備したから左下ボタンで発動できるよ"
+                  :"EXランク・CT3秒。コレクションで装備してね（装備は2つまで）");
+    if(typeof sfx!=="undefined"&&sfx.ssr)sfx.ssr();
+    return true;
+  }
+  if(fb.user&&!fb.adminChecked)return false; /* 判定待ち: 消さない・出さない */
+  if(idx<0){
+    if(META.equippedSkills.indexOf(EX_SKILL_ID)>=0){
+      META.equippedSkills=META.equippedSkills.filter(function(id){return id!==EX_SKILL_ID});
+    }
+    return false;
+  }
+  META.customSkills.splice(idx,1);
+  META.equippedSkills=META.equippedSkills.filter(function(id){return id!==EX_SKILL_ID});
+  persist();renderHome();
+  return true;
+}
 function fetchAnnouncement(){
   if(!fb.ready)return;
   fb.db.collection("announcements").doc("current").get().then(function(doc){
@@ -2262,11 +2375,12 @@ function fetchAnnouncement(){
 }
 function onAuthUser(user){
   if(fb.unsub){fb.unsub();fb.unsub=null}
-  fb.user=user;fb.isAdmin=false;fb.banned=false;
+  fb.user=user;fb.isAdmin=false;fb.adminChecked=false;fb.banned=false;
   if(!user){
+    fb.adminChecked=true; /* ゲストは専用技の持ち主ではない（確定） */
     META=loadGuestSave();
     setSaveState("ゲスト保存中（この端末）");
-    updateAccountUI();renderHome();return;
+    updateAccountUI();renderHome();syncExclusiveSkill();return;
   }
   setSaveState("クラウドセーブを読み込み中…");
   var ref=fb.db.collection("users").doc(user.uid);
@@ -2308,13 +2422,17 @@ function onAuthUser(user){
         else fetchAnnouncement();
       }
     },function(){});
-    /* 管理者判定: カスタムクレーム or admins/{uid} */
+    /* 管理者判定: カスタムクレーム or admins/{uid}。
+       判定が確定したら専用技（EX）の付与／剥奪を同期する。
+       通信エラー時は確定扱いにしない（専用技の熟練を誤って消さない）。 */
     user.getIdTokenResult().then(function(res){
-      if(res.claims&&res.claims.admin===true){fb.isAdmin=true;updateAccountUI();return}
+      if(res.claims&&res.claims.admin===true){
+        fb.isAdmin=true;fb.adminChecked=true;updateAccountUI();syncExclusiveSkill();return;
+      }
       return fb.db.collection("admins").doc(user.uid).get().then(function(adoc){
-        fb.isAdmin=adoc.exists;updateAccountUI();
+        fb.isAdmin=adoc.exists;fb.adminChecked=true;updateAccountUI();syncExclusiveSkill();
       });
-    }).catch(function(){});
+    }).catch(function(){updateAccountUI()});
   }).catch(function(e){
     setSaveState(e&&e.code==="permission-denied"
       ?"クラウドセーブを読めません（Firestoreルール未反映の可能性）"
@@ -2381,7 +2499,7 @@ function submitAuth(){
   p.then(function(){
       $("auth").hidden=true;sfx.heart();
       /* 登録直後は表示名が付く前に初回保存が走ることがあるので同期し直す */
-      if(fb.user){updateAccountUI();saveToCloud()}
+      if(fb.user){updateAccountUI();syncExclusiveSkill();saveToCloud()}
     })
    .catch(function(e){$("authErr").textContent=authErrorText(e)})
    .then(function(){$("authSubmit").disabled=false});
@@ -2449,7 +2567,7 @@ function newGame(stageIdx){
     fever:0,feverReady:false,buffT:0,pvx:0,pvy:0,
     gimmickT:6,windT:0,windA:0,saleZone:null,slowT:0,
     enemies:[],shots:[],enemyShots:[],zones:[],gems:[],parts:[],floats:[],bolts:[],pickups:[],
-    skillCd:[0,0],skillZones:[],pendingStrikes:[],summons:[],beams:[],timeStopT:0,skillRun:{},
+    skillCd:[0,0],skillZones:[],pendingStrikes:[],summons:[],beams:[],timeStopT:0,skillRun:{},exHole:null,
     spawnTimer:.5,nextId:1,hintTimer:5,camX:0,camY:0
   };
 }
@@ -2723,7 +2841,11 @@ function zapStrike(s){
   if(did)sfx.zap();
 }
 function hurtPlayer(dmg){
-  if(G.invuln>0||state!=="playing")return;
+  if(state!=="playing")return;
+  /* 専用技のブラックホール発動中は、接触・弾・爆発ゾーンなど
+     HPを減らすものは全て吸い込まれて無効化される（シールドも消費しない） */
+  if(G.exHole&&G.exHole.t>0){absorbExclusiveHit(dmg);return}
+  if(G.invuln>0)return;
   if(G.shield>0){
     G.shield=0;G.invuln=.8;sfx.shield();
     floater(G.px,G.py-34*S,"バリア！","#a6c8ff",17);
@@ -2849,7 +2971,9 @@ function showSkillBanner(sk,stats){
   var b=$("skillBanner");if(!b)return;
   $("skillBannerName").textContent=sk.name;
   $("skillBannerName").style.color=stats.lv>=100?"#ffe45e":sk.color;
-  $("skillBannerSub").textContent=sk.rank+"ランク ・ 熟練Lv."+stats.lv+"「"+stats.title+"」";
+  $("skillBannerSub").textContent=isExclusiveSkill(sk)
+    ?"EX（専用）・ CT3秒 ・ 熟練Lv."+stats.lv+"「"+stats.title+"」"
+    :sk.rank+"ランク ・ 熟練Lv."+stats.lv+"「"+stats.title+"」";
   b.classList.add("on");
   clearTimeout(skillBannerTimer);
   skillBannerTimer=setTimeout(function(){b.classList.remove("on")},1100);
@@ -2879,6 +3003,12 @@ function gainSkillExp(sk,amt){
     sfx.levelup();
     if(milestone)
       toast("✦ 「"+sk.name+"」Lv."+milestone+" 到達！",
+        isExclusiveSkill(sk)?
+          (milestone===100?"神域に到達。三重ブラックホールが開くようになった！":
+           milestone===75?"吸収時間と範囲がさらに強化された！":
+           milestone===50?"威力が大きく上がり、シールドが2枚になった！（CTは3秒のまま）":
+           milestone===25?"威力アップ＋二重ブラックホールが開くようになった！":
+           "吸い込み範囲が広がった！"):
         milestone===100?"神域に到達。威力・演出が最大強化された！":
         milestone===75?"効果時間と範囲がさらに強化された！":
         milestone===50?"威力が大きく上がり、クールタイムが短くなった！":
@@ -2947,6 +3077,203 @@ function skillTarget(radius){
   });
   return best||nearest;
 }
+/* ---------- 専用技（EX）: 万象喰らい ― 零界終焉ブラックホール ----------
+   発動中は自分を中心に巨大ブラックホールが開き続ける。
+   敵・敵弾・爆発ゾーン・接触ダメージなどHPを減らすものは全て
+   吸い込んで無効化し、吸収数に応じて回復、終了時に大爆発する。
+   宝石・コイン等のアイテムも吸い寄せ、短い時間停止・状態異常解除・
+   シールドも付く。熟練Lv.25で二重、Lv.100で三重ブラックホール。 */
+function exclusiveHolePoints(hole){
+  var pts=[{x:G.px,y:G.py,r:hole.radius}];
+  if(hole.lv>=25){
+    var a=performance.now()/420;
+    pts.push({x:G.px+Math.cos(a)*270*S,y:G.py+Math.sin(a)*270*S,r:hole.radius*.62});
+    if(hole.lv>=100)
+      pts.push({x:G.px-Math.cos(a)*270*S,y:G.py-Math.sin(a)*270*S,r:hole.radius*.62});
+  }
+  return pts;
+}
+function exclusiveHeal(hole,amt){
+  var cap=G.maxhp*(.35+hole.lv*.002);
+  amt=Math.min(amt,Math.max(0,cap-hole.healed),Math.max(0,G.maxhp-G.hp));
+  if(amt<=0)return 0;
+  G.hp+=amt;hole.healed+=amt;
+  return amt;
+}
+function absorbExclusiveObject(hole,energy){
+  hole.absorbed++;hole.energy+=energy||10;
+  exclusiveHeal(hole,1.1+hole.lv*.035);
+  gainSkillExp(skillById(hole.skillId),1);
+}
+function absorbExclusiveHit(dmg){
+  var hole=G.exHole;if(!hole)return;
+  /* 接触ダメージは毎フレーム来るので、数える・回復するのは間隔を空ける。
+     無効化そのものは毎回行うのでHPは絶対に減らない。 */
+  if(G.t-hole.lastHitAbsorbT<.14)return;
+  hole.lastHitAbsorbT=G.t;
+  absorbExclusiveObject(hole,Math.max(8,dmg||10));
+  if(G.t-hole.lastAbsorbFloaterT>=.4){
+    hole.lastAbsorbFloaterT=G.t;
+    floater(G.px,G.py-58*S,"吸収！ ×"+hole.absorbed,"#c4b5fd",16,true);
+    burst(G.px,G.py,"#a78bfa",7,190,4);
+  }
+}
+function castExclusiveSkill(sk,stats,slot){
+  G.skillCd[slot]=EX_SKILL_CD; /* クールダウンは常に3秒 */
+  sk.uses++;skillRunTrack(sk).uses++;
+  gainSkillExp(sk,6);
+  showSkillBanner(sk,stats);
+  audio();sfx.boom();sfx.ssr();sfx.zap();
+  if(navigator.vibrate)navigator.vibrate([45,35,90]);
+  G.exHole={skillId:sk.id,lv:stats.lv,t:stats.dur,dur:stats.dur,
+    radius:stats.radius,power:stats.power,tick:0,particleT:0,
+    absorbed:0,energy:0,healed:0,lastHitAbsorbT:-9,lastAbsorbFloaterT:-9};
+  /* 時間停止＋状態異常解除＋シールド＋基礎回復 */
+  G.timeStopT=Math.max(G.timeStopT||0,clamp(1.1+stats.lv*.008,1.1,1.9));
+  G.slowT=0;
+  G.shield=Math.max(G.shield,stats.lv>=50?2:1);
+  var healAmt=Math.round(G.maxhp*clamp(.12+stats.lv*.001,.12,.22));
+  G.hp=Math.min(G.maxhp,G.hp+healAmt);
+  G.exHole.healed=healAmt;
+  G.flash=Math.max(G.flash,.2);G.shake=Math.max(G.shake,9);
+  floater(G.px,G.py-64*S,"全吸収！ HP +"+healAmt,"#ffe45e",20,true);
+  burst(G.px,G.py,"#a78bfa",42,360,6);
+  burst(G.px,G.py,"#ffe45e",24,280,5);
+  /* 範囲内の敵の突進・弾幕予告も吸い込んで止める */
+  G.enemies.forEach(function(e){
+    if(!e.dead&&dist2(G.px,G.py,e.x,e.y)<Math.pow(stats.radius*S+e.r,2)){
+      e.dashT=0;e.teleT=0;e.bossMode="";
+    }
+  });
+  updateSkillButtons();
+}
+function finishExclusiveHole(hole){
+  var sk=skillById(hole.skillId);
+  G.exHole=null;
+  if(!sk)return;
+  var stats=skillStats(sk);
+  var energyMul=1+Math.min(hole.absorbed,40)*.03;
+  var flat=st().dmg*hole.power*.55*energyMul;
+  var radius=hole.radius*.95;
+  G.flash=Math.max(G.flash,.24);G.shake=Math.max(G.shake,12);
+  sfx.boom();sfx.ssr();
+  if(navigator.vibrate)navigator.vibrate([60,40,110]);
+  burst(G.px,G.py,"#ffe45e",54,460,7);
+  burst(G.px,G.py,"#a78bfa",42,380,6);
+  burst(G.px,G.py,"#ffffff",20,260,4);
+  floater(G.px,G.py-72*S,"吸収 ×"+hole.absorbed+" → 終焉爆発！","#ffe45e",21,true);
+  G.enemies.slice().forEach(function(e){
+    if(e.dead)return;
+    var d=Math.hypot(e.x-G.px,e.y-G.py);
+    if(d>radius*S+e.r)return;
+    var pct=e.type==="boss"?e.maxhp*(.10+hole.lv*.0005)
+      :e.elite?e.maxhp*.18:e.maxhp*.6;
+    var ux=d>1?(e.x-G.px)/d:0,uy=d>1?(e.y-G.py)/d:0;
+    skillDamage(sk,e,flat+pct,ux*420,uy*420,{crit:true});
+  });
+  /* 終了時もシールドを張り直し、吸収ぶん少し回復する */
+  G.shield=Math.max(G.shield,hole.lv>=50?2:1);
+  var bonusHeal=Math.round(exclusiveHeal(
+    {lv:hole.lv,healed:hole.healed},Math.min(hole.absorbed,30)*.8));
+  if(bonusHeal>0)floater(G.px,G.py-48*S,"HP +"+bonusHeal,"#7CFC9B",17,true);
+  gainSkillExp(sk,Math.min(20,hole.absorbed));
+  updateHUD();
+}
+function updateExclusiveHole(dt){
+  var hole=G.exHole;
+  if(!hole||hole.t<=0)return;
+  var sk=skillById(hole.skillId);
+  if(!sk){G.exHole=null;return}
+  hole.t-=dt;
+  var pts=exclusiveHolePoints(hole);
+  function nearestPoint(x,y){
+    var best=pts[0],bd=1e18;
+    pts.forEach(function(p){
+      var d=dist2(x,y,p.x,p.y);
+      if(d<bd){bd=d;best=p}
+    });
+    return {p:best,d:Math.sqrt(bd)};
+  }
+  /* 敵を吸い寄せて重力で潰す（通常敵はほぼ消滅、ボスは割合ダメージ） */
+  hole.tick-=dt;
+  var doTick=hole.tick<=0;
+  if(doTick)hole.tick=.18;
+  G.enemies.slice().forEach(function(e){
+    if(e.dead)return;
+    var np=nearestPoint(e.x,e.y);
+    if(np.d>np.p.r*S+e.r)return;
+    var dx=np.p.x-e.x,dy=np.p.y-e.y,d=np.d||1;
+    var pull=(e.type==="boss"?95:e.elite?175:560)*S;
+    var move=Math.min(Math.max(0,d-30*S),pull*dt);
+    e.x+=dx/d*move;e.y+=dy/d*move;
+    e.slowT=Math.max(e.slowT||0,.5);
+    if(e.dashT>0||e.teleT>0){e.dashT=0;e.teleT=0;e.bossMode=""}
+    if(doTick){
+      var flat=st().dmg*hole.power*.16;
+      var pct=e.type==="boss"?e.maxhp*(.022+hole.lv*.00025)
+        :e.elite?e.maxhp*.07:e.maxhp*.4;
+      skillDamage(sk,e,flat+pct,0,0,{crit:hole.lv>=50});
+    }
+  });
+  /* 敵弾は全て吸い込んで無効化する */
+  for(var i=G.enemyShots.length-1;i>=0;i--){
+    var shot=G.enemyShots[i];
+    var sp=nearestPoint(shot.x,shot.y);
+    if(sp.d<72*S){
+      G.enemyShots.splice(i,1);
+      absorbExclusiveObject(hole,12);
+      burst(shot.x,shot.y,"#c4b5fd",4,130,3.6);
+      continue;
+    }
+    var sdx=sp.p.x-shot.x,sdy=sp.p.y-shot.y,sd=sp.d||1;
+    shot.vx+=sdx/sd*3200*S*dt;
+    shot.vy+=sdy/sd*3200*S*dt;
+    var spd=Math.hypot(shot.vx,shot.vy),maxSpd=720*S;
+    if(spd>maxSpd){shot.vx*=maxSpd/spd;shot.vy*=maxSpd/spd}
+  }
+  /* 爆発ゾーン・電車帯など、HPを減らす予告は全て吸い込む */
+  if(G.zones.length){
+    G.zones.forEach(function(z){
+      absorbExclusiveObject(hole,30);
+      burst(z.kind==="band"?G.px:z.x,z.y,"#a78bfa",12,220,5);
+    });
+    G.zones=[];
+    floater(G.px,G.py-58*S,"攻撃を吸収！ ×"+hole.absorbed,"#c4b5fd",16,true);
+  }
+  /* 宝石・コイン・アイテムも吸い寄せて回収する */
+  G.gems.forEach(function(g){
+    var dx=G.px-g.x,dy=G.py-g.y,d=Math.hypot(dx,dy)||1;
+    if(d<hole.radius*1.25*S){g.vx=dx/d*920*S;g.vy=dy/d*920*S}
+  });
+  G.pickups.forEach(function(pk){
+    var dx=G.px-pk.x,dy=G.py-pk.y,d=Math.hypot(dx,dy)||1;
+    if(d<hole.radius*S&&d>8){
+      /* 宝箱は近くまで運んで止める（イベント選択で技を止めない） */
+      var stopAt=pk.kind==="chest"?74*S:0;
+      if(d<=stopAt)return;
+      var pull=(pk.kind==="chest"?400:640)*S;
+      var move=Math.min(d-stopAt,pull*dt);
+      pk.x+=dx/d*move;pk.y+=dy/d*move;
+    }
+  });
+  /* 渦のパーティクル（上限を守ってスマホでも重くしない） */
+  hole.particleT-=dt;
+  if(hole.particleT<=0){
+    hole.particleT=.035;
+    pts.forEach(function(p){
+      if(G.parts.length>=175)return;
+      var a=rand(0,Math.PI*2),rr=rand(70,190)*S;
+      var px=p.x+Math.cos(a)*rr,py=p.y+Math.sin(a)*rr;
+      G.parts.push({x:px,y:py,
+        vx:(-Math.sin(a)*260-Math.cos(a)*300)*S,
+        vy:(Math.cos(a)*260-Math.sin(a)*300)*S,
+        life:.42,max:.42,
+        color:Math.random()<.3?"#ffe45e":Math.random()<.5?"#ffffff":"#a78bfa",
+        size:rand(2.4,4.4)*S});
+    });
+  }
+  if(hole.t<=0)finishExclusiveHole(hole);
+}
 function castSkill(slot){
   if(!G||state!=="playing")return;
   var skills=equippedSkills(),sk=skills[slot];
@@ -2954,6 +3281,7 @@ function castSkill(slot){
   if(!G.skillCd)G.skillCd=[0,0];
   if(G.skillCd[slot]>0)return;
   var stats=skillStats(sk);
+  if(isExclusiveSkill(sk)){castExclusiveSkill(sk,stats,slot);return}
   var fx=sk.effects||[];
   var target=sk.hasDamage?skillTarget(stats.radius):null;
   if(sk.hasDamage&&!target){
@@ -3079,6 +3407,7 @@ function updateSkills(dt){
   if(!G)return;
   if(!G.skillCd)G.skillCd=[0,0];
   for(var i=0;i<2;i++)if(G.skillCd[i]>0)G.skillCd[i]=Math.max(0,G.skillCd[i]-dt);
+  updateExclusiveHole(dt);
   if(G.timeStopT>0)G.timeStopT=Math.max(0,G.timeStopT-dt);
   /* 状態異常（燃焼・毒）の継続ダメージ。倒せばその技の熟練EXPになる */
   G.enemies.slice().forEach(function(e){
@@ -3150,7 +3479,65 @@ function updateSkills(dt){
     if(G.beams[b].life<=0)G.beams.splice(b,1);
   }
 }
+function drawExclusiveHoleCore(){
+  var hole=G.exHole;
+  if(!hole||hole.t<=0)return;
+  var now=performance.now();
+  var grow=clamp(1-hole.t/hole.dur,0,1);
+  var open=clamp(grow*4,0,1); /* 開く瞬間に膨らむ */
+  exclusiveHolePoints(hole).forEach(function(p,idx){
+    var coreR=(idx===0?58:40)*S*open;
+    ctx.save();
+    /* 吸い込み範囲のうっすらした歪みリング */
+    ctx.globalAlpha=.10+.05*Math.sin(now/150);
+    ctx.fillStyle="#7c3aed";
+    ctx.beginPath();ctx.arc(p.x,p.y,p.r*S*.55,0,6.29);ctx.fill();
+    ctx.globalAlpha=.5;ctx.strokeStyle="#a78bfa";ctx.lineWidth=2.5;
+    ctx.setLineDash([14,11]);ctx.lineDashOffset=now/14;
+    ctx.beginPath();ctx.arc(p.x,p.y,p.r*S*.55,0,6.29);ctx.stroke();ctx.setLineDash([]);
+    /* 降着円盤（金の渦） */
+    for(var i=0;i<3;i++){
+      var rr=coreR*(1.25+i*.42);
+      ctx.globalAlpha=.85-i*.18;
+      ctx.strokeStyle=i===1?"#ffe45e":"#c4b5fd";
+      ctx.lineWidth=(7-i*1.6)*S;ctx.lineCap="round";
+      ctx.shadowColor=ctx.strokeStyle;ctx.shadowBlur=16;
+      var a0=now/(210+i*70)+i*2.1;
+      ctx.beginPath();ctx.arc(p.x,p.y,rr,a0,a0+4.4);ctx.stroke();
+      ctx.beginPath();ctx.arc(p.x,p.y,rr,a0+3.4,a0+5.6);ctx.stroke();
+    }
+    ctx.shadowBlur=0;
+    /* 黒い核＋光の輪 */
+    var grad=ctx.createRadialGradient(p.x,p.y,coreR*.1,p.x,p.y,coreR);
+    grad.addColorStop(0,"#000000");grad.addColorStop(.78,"#070313");
+    grad.addColorStop(.94,"rgba(88,28,135,.92)");grad.addColorStop(1,"rgba(255,228,94,.95)");
+    ctx.globalAlpha=.96;ctx.fillStyle=grad;
+    ctx.beginPath();ctx.arc(p.x,p.y,coreR,0,6.29);ctx.fill();
+    ctx.globalAlpha=1;ctx.strokeStyle="#ffe45e";ctx.lineWidth=3*S;
+    ctx.shadowColor="#ffe45e";ctx.shadowBlur=20;
+    ctx.beginPath();ctx.arc(p.x,p.y,coreR,0,6.29);ctx.stroke();
+    ctx.restore();
+  });
+}
+function drawExclusiveOverlay(){
+  var hole=G.exHole;
+  if(!hole||hole.t<=0)return;
+  var now=performance.now();
+  ctx.save();
+  /* プレイヤーの周りの守りの輪（本体は見えるまま） */
+  ctx.strokeStyle="rgba(255,228,94,.9)";ctx.lineWidth=3;ctx.lineCap="round";
+  ctx.shadowColor="#a78bfa";ctx.shadowBlur=14;
+  for(var i=0;i<3;i++){
+    var a=now/260+i*2.09;
+    ctx.beginPath();ctx.arc(G.px,G.py,44*S,a,a+1.5);ctx.stroke();
+  }
+  ctx.shadowBlur=0;
+  ctx.fillStyle="#e9d5ff";ctx.font="800 14px 'M PLUS Rounded 1c',sans-serif";ctx.textAlign="center";
+  ctx.fillText("全吸収中 ×"+hole.absorbed,G.px,G.py-86*S);
+  ctx.restore();
+}
 function drawSkillFx(){
+  drawExclusiveHoleCore();
   if(!G.skillZones)return;
   G.skillZones.forEach(function(z){
     ctx.save();
@@ -3216,8 +3603,8 @@ function renderSkillButtons(){
   equippedSkills().forEach(function(sk,slot){
     var stats=skillStats(sk);
     var btn=document.createElement("button");
-    btn.className="skillBtn ready";
-    btn.style.borderColor=stats.lv>=100?"#ffe45e":sk.color;
+    btn.className="skillBtn ready"+(isExclusiveSkill(sk)?" exclusive":"");
+    btn.style.borderColor=isExclusiveSkill(sk)||stats.lv>=100?"#ffe45e":sk.color;
     btn.setAttribute("aria-label","自作技「"+sk.name+"」を発動");
     btn.innerHTML='<span class="cdFill"></span><span class="sIcon" style="color:'+sk.color+'">'+esc(sk.icon)+'</span>'
       +'<span class="sName">'+esc(sk.name.slice(0,5))+'</span>'
@@ -3924,6 +4311,7 @@ function draw(){
     ctx.restore();
   }
   drawPlayer(wb);
+  drawExclusiveOverlay();
   G.parts.forEach(function(p){
     ctx.globalAlpha=clamp(p.life/p.max,0,1);ctx.fillStyle=p.color;
     ctx.beginPath();ctx.arc(p.x,p.y,p.size,0,6.29);ctx.fill();
@@ -4541,9 +4929,9 @@ function renderHome(){
   }else{
     $("heroWeaponFace").textContent="✎";
     $("heroWeaponFace").style.background="#ffe45e";
-    $("heroWeaponName").textContent=(META.customSkills||[]).length?"技を装備しよう":"まだ技がない";
+    $("heroWeaponName").textContent=visibleCustomSkills().length?"技を装備しよう":"まだ技がない";
     var wrar2=$("heroWeaponRar");wrar2.textContent="-";wrar2.className="rar N";wrar2.style.background="";
-    $("heroWeaponLv").textContent=(META.customSkills||[]).length?"装備タブで2つまで選べる":"技工房で作ろう";
+    $("heroWeaponLv").textContent=visibleCustomSkills().length?"装備タブで2つまで選べる":"技工房で作ろう";
     $("heroWeaponPow").textContent="文章→AI鑑定→購入";
   }
   $("plvBadge").textContent="Lv."+META.playerLevel;
@@ -4554,7 +4942,7 @@ function renderHome(){
   $("plvNext").textContent=nextUnlockText(META.playerLevel);
   var cleared=Object.keys(META.stars).length;
   $("hsStage").textContent=cleared+"/"+STAGES.length;
-  $("hsChar").textContent=(META.customSkills||[]).length+"個";
+  $("hsChar").textContent=visibleCustomSkills().length+"個";
   $("hsStaff").textContent=Object.keys(META.owned).length+"/"+CHARS.length;
   $("hsBest").textContent=fmt(META.best);
   var nextIdx=Math.min(META.unlocked-1,STAGES.length-1);
@@ -4634,6 +5022,12 @@ function updateSkillCharCount(){
   var el=$("skillCharCount");
   if(el)el.textContent=$("skillText").value.length+" / "+SKILL_TEXT_MAX+"文字";
 }
+/* 専用技の名前・文章を真似ても、鑑定・購入では入手できない */
+function isExclusiveCopy(name,text){
+  var all=String(name||"")+" "+String(text||"");
+  return all.indexOf("万象喰らい")>=0||all.indexOf("零界終焉")>=0||
+    normalizeSkillText(text)===normalizeSkillText(EX_SKILL_TEXT);
+}
 function findOwnedSkill(name,text){
   return (META.customSkills||[]).filter(function(sk){
     return sk.name===name&&normalizeSkillText(sk.text)===normalizeSkillText(text);
@@ -4641,6 +5035,7 @@ function findOwnedSkill(name,text){
 }
 function renderAppraisal(ap){
   var box=$("appraisalBox");
+  var exCopy=isExclusiveCopy(ap.name,ap.text);
   var owned=findOwnedSkill(ap.name,ap.text);
   var full=(META.customSkills||[]).length>=SKILL_MAX;
   var afford=META.coins>=ap.price;
@@ -4663,11 +5058,13 @@ function renderAppraisal(ap){
         +'</ul></div>':"")
     +'<p class="apComment">'+esc(ap.comment)+'</p>'
     +(owned?'<p class="apComment" style="color:#7CFC9B">この技はもう持ってるよ。購入した時の価格・性能のまま使えるよ。</p>':"")
-    +'<p class="apComment" style="color:#9fd8ff">買ったあとは使って倒すほど熟練度がたまり、Lv.100「神域」まで極められるよ。</p>'
-    +'<div class="apPrice"><div class="price">'+fmt(ap.price)+' コイン<small>所持 '+fmt(META.coins)+' コイン'
-    +(afford?"":" ・ あと"+fmt(ap.price-META.coins)+"コイン足りない")+'</small></div>'
-    +'<button class="bigbtn" id="buySkillBtn"'+((owned||full||!afford)?" disabled":"")+'>'
-    +(owned?"もう持ってるよ":full?"コレクションが満杯":afford?"この技を買う":"コインが足りない")
+    +(exCopy?'<p class="apComment" style="color:#ffe45e">これは専用技の名前・文章だよ。鑑定・購入では入手できないよ。名前や文章を変えてね。</p>'
+      :'<p class="apComment" style="color:#9fd8ff">買ったあとは使って倒すほど熟練度がたまり、Lv.100「神域」まで極められるよ。</p>')
+    +'<div class="apPrice"><div class="price">'+(exCopy?"専用":fmt(ap.price)+' コイン')
+    +'<small>所持 '+fmt(META.coins)+' コイン'
+    +(!exCopy&&!afford?" ・ あと"+fmt(ap.price-META.coins)+"コイン足りない":"")+'</small></div>'
+    +'<button class="bigbtn" id="buySkillBtn"'+((exCopy||owned||full||!afford)?" disabled":"")+'>'
+    +(exCopy?"専用技は買えないよ":owned?"もう持ってるよ":full?"コレクションが満杯":afford?"この技を買う":"コインが足りない")
     +'</button></div></div>';
   var btn=$("buySkillBtn");
   if(btn)btn.onclick=buyCurrentSkill;
@@ -4702,6 +5099,7 @@ function buyCurrentSkill(){
     clearAppraisal();skillMsg("文章が変わったから、もう一度AI鑑定してね。");return;
   }
   var ap=currentAppraisal.result;
+  if(isExclusiveCopy(ap.name,ap.text)){skillMsg("専用技は鑑定・購入では入手できないよ。名前や文章を変えてね。");renderAppraisal(ap);return}
   if(findOwnedSkill(ap.name,ap.text)){skillMsg("その技はもう持ってるよ。コレクションで装備してね。");renderAppraisal(ap);return}
   if((META.customSkills||[]).length>=SKILL_MAX){skillMsg("コレクションが満杯だよ（最大"+SKILL_MAX+"個）。使わない技を削除してね。");return}
   if(META.coins<ap.price){skillMsg("コインがあと"+fmt(ap.price-META.coins)+"足りないよ。ステージで稼いでこよう。");renderAppraisal(ap);return}
@@ -4727,14 +5125,15 @@ var skillFilter="all",skillSearchText="",skillSortMode="power";
 function renderSkills(){
   var box=$("weaponGrid");if(!box)return;
   box.innerHTML="";
-  var skills=META.customSkills||[];
+  /* 専用技は持ち主にだけ見せる（ゲスト・一般ユーザー・判定待ちでは出さない） */
+  var skills=visibleCustomSkills();
   var eqIds=META.equippedSkills||[];
   $("weaponCount").textContent="所持 "+skills.length+" / "+SKILL_MAX+"個 ・ 装備 "+eqIds.length+"/2";
   var terms=skillSearchText.trim().toLowerCase().split(/\s+/).filter(Boolean);
   var list=skills.filter(function(sk){
     if(skillFilter==="equipped"&&eqIds.indexOf(sk.id)<0)return false;
-    if(skillFilter==="low"&&["LR","UR","SSS","SS","S","A"].indexOf(sk.rank)>=0)return false;
-    if(["LR","UR","SSS","SS","S","A"].indexOf(skillFilter)>=0&&sk.rank!==skillFilter)return false;
+    if(skillFilter==="low"&&["EX","LR","UR","SSS","SS","S","A"].indexOf(sk.rank)>=0)return false;
+    if(["EX","LR","UR","SSS","SS","S","A"].indexOf(skillFilter)>=0&&sk.rank!==skillFilter)return false;
     var hay=(sk.name+" "+sk.text+" "+sk.elemLabel+" "+sk.rank+" "+(sk.effectLabels||[]).join(" ")).toLowerCase();
     for(var i=0;i<terms.length;i++)if(hay.indexOf(terms[i])<0)return false;
     return true;
@@ -4759,14 +5158,17 @@ function renderSkills(){
     var next=skillExpNext(sk.lv);
     var pct=sk.lv>=SKILL_LV_MAX?100:clamp(sk.exp/next*100,0,100);
     var card=document.createElement("div");
-    card.className="charCard skillCard"+(equipped?" equipped":"");
-    card.style.borderColor=equipped?"#ffe45e":sk.color;
-    card.innerHTML='<div class="face" style="background:'+sk.color+'">'+esc(sk.icon)+'</div>'
-      +'<h4>'+esc(sk.name)+'<span class="rar" style="background:'+sk.rankColor+'">'+sk.rank+'</span></h4>'
+    var isEx=isExclusiveSkill(sk);
+    card.className="charCard skillCard"+(equipped?" equipped":"")+(isEx?" exclusive":"");
+    card.style.borderColor=equipped||isEx?"#ffe45e":sk.color;
+    card.innerHTML='<div class="face" style="background:'+(isEx?"linear-gradient(135deg,#17102e,#7c3aed)":sk.color)
+      +';color:'+(isEx?"#ffe45e":"inherit")+'">'+esc(sk.icon)+'</div>'
+      +'<h4>'+esc(sk.name)+'<span class="rar" style="background:'+sk.rankColor+'">'+sk.rank+'</span>'
+      +(isEx?'<span class="exTag">専用</span>':"")+'</h4>'
       +'<p class="skillText">'+esc(sk.text)+'</p>'
       +'<div class="powLine">威力 ×'+stats.power+' ・ 範囲 '+stats.radius+' ・ CT '+stats.cd+'秒<br>'
       +esc(sk.elemLabel)+'属性'+(sk.effectLabels&&sk.effectLabels.length?" ・ "+esc(sk.effectLabels.join("・")):"")
-      +' ・ '+fmt(sk.price)+'コイン</div>'
+      +' ・ '+(isEx?"専用技（購入不可）":fmt(sk.price)+"コイン")+'</div>'
       +'<div class="lv">熟練Lv.'+sk.lv+'「'+stats.title+'」'+(equipped?"・装備中":"")+'</div>'
       +'<div class="skillExp"><i style="width:'+pct+'%"></i></div>'
       +'<div class="skillMeta">'
@@ -4786,6 +5188,11 @@ function renderSkills(){
       persist();renderHome();sfx.card();
     };
     var del=document.createElement("button");
+    if(isEx){
+      /* 専用技は削除できない */
+      del.className="skillDel exLock";del.textContent="専用";del.disabled=true;
+      del.setAttribute("aria-label","専用技「"+sk.name+"」は削除できません");
+    }else{
     del.className="skillDel";del.textContent="削除";
     del.setAttribute("aria-label","技「"+sk.name+"」を削除");
     del.onclick=function(){
@@ -4798,6 +5205,7 @@ function renderSkills(){
       META.equippedSkills=(META.equippedSkills||[]).filter(function(id){return id!==sk.id});
       persist();renderHome();sfx.card();
     };
+    }
     row.appendChild(btn);row.appendChild(del);
     card.appendChild(row);
     box.appendChild(card);
@@ -5045,6 +5453,7 @@ function genExampleExcluded(){
   var chips=document.querySelectorAll("[data-ex-text]");
   for(var i=0;i<chips.length;i++)excluded[genExampleHash(chips[i].dataset.exText||"")]=true;
   (META.customSkills||[]).forEach(function(sk){excluded[genExampleHash(sk.text)]=true});
+  excluded[genExampleHash(EX_SKILL_TEXT)]=true; /* 専用技は例生成でも出さない */
   var cur=$("skillText");
   if(cur&&normalizeSkillText(cur.value))excluded[genExampleHash(cur.value)]=true;
   return excluded;
@@ -6087,6 +6496,7 @@ buildDome();
 setGachaMode("weapon");
 initFirebase();
 showHome("home");
+syncExclusiveSkill(); /* ゲストセーブに専用技が紛れ込んでいたら取り除く */
 requestAnimationFrame(loop);
 </script>
 </body>
