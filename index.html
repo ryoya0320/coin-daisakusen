@@ -153,7 +153,7 @@
   .avatar .lvtag{position:absolute;bottom:3px;right:3px;background:#ff5c7a;color:#fff;font-size:11px;padding:2px 8px;border-radius:99px;border:2px solid #0a1030}
   .heroCard h3{margin:0;font-size:19px;line-height:1.3}
   .heroCard p{margin:3px 0 0;color:#cdd8ff;font-weight:700;font-size:13px;line-height:1.55}
-  .rar{font-size:11px;font-weight:800;padding:2px 9px;border-radius:99px;vertical-align:2px;margin-left:6px}
+  .rar{font-size:11px;font-weight:800;padding:2px 9px;border-radius:99px;vertical-align:2px;margin-left:6px;color:#141033}
   .rar.N{background:#5b6b9e;color:#fff}.rar.R{background:#2f9e6e;color:#fff}
   .rar.SR{background:linear-gradient(90deg,#8b5cf6,#ec4899);color:#fff}
   .rar.SSR{background:linear-gradient(90deg,#ffcf3f,#ff8a3d);color:#3a1c00;box-shadow:0 0 12px rgba(255,180,40,.7)}
@@ -622,16 +622,16 @@
   .exampleHint{margin:4px 12px 11px;color:#c3cfff;font-size:11.5px;font-weight:700;line-height:1.55}
   @media(max-width:340px){.exampleGrid{grid-template-columns:1fr}}
   @media(prefers-reduced-motion:reduce){.exampleBox summary::after{transition:none}}
-  /* ランク別・例AI生成: F〜SSSを選んで生成、履歴で絶対にかぶらない */
+  /* ランク別・例AI生成: F〜LRを選んで生成、履歴で絶対にかぶらない */
   .genRankBox{margin-top:10px}
   .genRankHead{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:0 2px 6px}
   .genRankHead b{font-size:13.5px}
   .genRankHead span{color:#9fd8ff;font-size:11.5px;font-weight:800}
-  .genRankGrid{display:grid;grid-template-columns:repeat(9,1fr);gap:5px}
+  .genRankGrid{display:grid;grid-template-columns:repeat(11,1fr);gap:4px}
   .genRankGrid button{min-height:42px;border-radius:12px;border:1.5px solid rgba(255,255,255,.3);
     background:rgba(10,16,52,.88);font-weight:800;font-size:13.5px;padding:2px 0;line-height:1}
   .genRankGrid button:active{transform:scale(.94)}
-  @media(max-width:360px){.genRankGrid{gap:4px}.genRankGrid button{font-size:12px;border-radius:10px;min-height:40px}}
+  @media(max-width:430px){.genRankGrid{gap:3px}.genRankGrid button{font-size:11.5px;border-radius:10px;min-height:40px;padding:2px 0}}
   #genStrongBtn{width:100%;margin-top:9px;padding:14px 16px;font-size:17px;color:#fff;
     background:linear-gradient(180deg,#8b5cf6,#6d28d9);box-shadow:0 6px 0 #4c1d95,0 14px 30px rgba(139,92,246,.4)}
   #genStrongBtn:active{transform:translateY(5px);box-shadow:0 1px 0 #4c1d95}
@@ -812,7 +812,7 @@
             <div class="rule"><div class="ic">◆</div><p>宝石を集めて<br><span>レベルアップ</span></p></div>
             <div class="rule"><div class="ic">✎</div><p>文章で技を作り<br><span>AI鑑定で買う</span></p></div>
           </div>
-          <p class="fine">PCは WASD / 矢印キーでも移動OK。エリアは画面よりずっと広いよ。右下のミニマップで自分の位置を確認してね。敵を倒すと右下の「必殺」ゲージがたまって、満タンでタップすると画面の敵を吹き飛ばせるよ。宝箱を拾うとイベント選択が出ることもあるよ。強化の一覧は一時停止画面で見られるよ。技は「技工房」で文章を書いて作るよ。AIが文章の強さを鑑定してランク（F〜SSS）とコイン価格を決めるから、強い言葉ほど強くて高い技になる。買った技は2つまで装備できて、プレイ中は左下のボタンで発動。使って倒すほど熟練度がたまってLv.100まで「極めて」いけるよ（節目で追加強化あり）。店員は「店員ガチャ」で手に入るよ。</p>
+          <p class="fine">PCは WASD / 矢印キーでも移動OK。エリアは画面よりずっと広いよ。右下のミニマップで自分の位置を確認してね。敵を倒すと右下の「必殺」ゲージがたまって、満タンでタップすると画面の敵を吹き飛ばせるよ。宝箱を拾うとイベント選択が出ることもあるよ。強化の一覧は一時停止画面で見られるよ。技は「技工房」で文章を書いて作るよ。AIが文章の強さを鑑定してランク（F〜LR）とコイン価格を決めるから、強い言葉ほど強くて高い技になる。買った技は2つまで装備できて、プレイ中は左下のボタンで発動。使って倒すほど熟練度がたまってLv.100まで「極めて」いけるよ（節目で追加強化あり）。店員は「店員ガチャ」で手に入るよ。</p>
         </details>
       </div>
 
@@ -850,8 +850,8 @@
             <p class="exampleHint">タップすると技名と内容が入力欄に入るよ。そのまま鑑定しても、言葉を書き換えて強く・安くしてもOK。右上の数字は鑑定ランクと価格の目安だよ。</p>
           </details>
           <div class="genRankBox">
-            <div class="genRankHead"><b>生成するランク</b><span>F（弱い）〜 SSS（最強）</span></div>
-            <div class="genRankGrid" id="genRankGrid" role="group" aria-label="生成するランクを選ぶ"><button type="button" data-rank="F" aria-pressed="false">F</button><button type="button" data-rank="E" aria-pressed="false">E</button><button type="button" data-rank="D" aria-pressed="false">D</button><button type="button" data-rank="C" aria-pressed="false">C</button><button type="button" data-rank="B" aria-pressed="false">B</button><button type="button" data-rank="A" aria-pressed="false">A</button><button type="button" data-rank="S" aria-pressed="false">S</button><button type="button" data-rank="SS" aria-pressed="false">SS</button><button type="button" data-rank="SSS" aria-pressed="false">SSS</button></div>
+            <div class="genRankHead"><b>生成するランク</b><span>F（弱い）〜 LR（規格外）</span></div>
+            <div class="genRankGrid" id="genRankGrid" role="group" aria-label="生成するランクを選ぶ"><button type="button" data-rank="F" aria-pressed="false">F</button><button type="button" data-rank="E" aria-pressed="false">E</button><button type="button" data-rank="D" aria-pressed="false">D</button><button type="button" data-rank="C" aria-pressed="false">C</button><button type="button" data-rank="B" aria-pressed="false">B</button><button type="button" data-rank="A" aria-pressed="false">A</button><button type="button" data-rank="S" aria-pressed="false">S</button><button type="button" data-rank="SS" aria-pressed="false">SS</button><button type="button" data-rank="SSS" aria-pressed="false">SSS</button><button type="button" data-rank="UR" aria-pressed="false">UR</button><button type="button" data-rank="LR" aria-pressed="false">LR</button></div>
           </div>
           <button type="button" class="bigbtn" id="genStrongBtn">✦ Sランクの例をAI生成<small>選んだランクちょうどで生成・毎回かぶらない</small></button>
           <p id="genStrongInfo" role="status" aria-live="polite"></p>
@@ -900,6 +900,8 @@
         <div class="filterRow" id="weaponFilter">
           <button data-filter="all" class="on">すべて</button>
           <button data-filter="equipped">装備中</button>
+          <button data-filter="LR">LR</button>
+          <button data-filter="UR">UR</button>
           <button data-filter="SSS">SSS</button>
           <button data-filter="SS">SS</button>
           <button data-filter="S">S</button>
@@ -1033,7 +1035,7 @@
               <div class="rateCard"><b style="color:#5b6b9e">N</b><span>54.5%</span></div>
             </div>
             <p id="adminRates" style="margin-top:10px"></p>
-            <p style="margin-top:6px">技は武器ガチャではなく「技工房」で文章を書いて作る方式になりました。AI鑑定（端末内の決定的な鑑定エンジン）が現象規模・対象範囲・殺傷力・頻度の意味の組み合わせからランクF〜SSSとコイン価格を決め、鑑定理由も表示します。同じ文章は同じ価格で、購入済みの技は購入時の価格・性能のまま守られます。買った技は2つまで装備でき、熟練度でLv.100まで育ちます。上は旧武器のレアリティ内訳（通常攻撃と管理者付与用）。店員ガチャはSSR3%／SR12%／R30%／N55%、10連はR以上1つ確定（プレイヤーLv.3解放）、Lv.5ダブりは60コイン返還です。</p>
+            <p style="margin-top:6px">技は武器ガチャではなく「技工房」で文章を書いて作る方式になりました。AI鑑定（端末内の決定的な鑑定エンジン）が現象規模・対象範囲・殺傷力・頻度の意味の組み合わせからランクF〜LRとコイン価格を決め、鑑定理由も表示します。同じ文章は同じ価格で、購入済みの技は購入時の価格・性能のまま守られます。買った技は2つまで装備でき、熟練度でLv.100まで育ちます。上は旧武器のレアリティ内訳（通常攻撃と管理者付与用）。店員ガチャはSSR3%／SR12%／R30%／N55%、10連はR以上1つ確定（プレイヤーLv.3解放）、Lv.5ダブりは60コイン返還です。</p>
           </div>
         </div>
 
@@ -1650,6 +1652,8 @@ var SKILL_EFFECT_DEFS=[
  {id:"homing",label:"追尾",score:5,words:["追尾","追いかける","ホーミング","自動で狙"]}
 ];
 var SKILL_RANKS=[
+ {rank:"LR",min:128,color:"linear-gradient(90deg,#ff5c7a,#ffb03a,#ffe45e,#7CFC9B,#38bdf8,#c084fc)"},
+ {rank:"UR",min:112,color:"linear-gradient(90deg,#ffe45e,#ffb03a,#ff8fb3,#c084fc,#5cc8ff)"},
  {rank:"SSS",min:96,color:"#ff2e63"},{rank:"SS",min:82,color:"#ff8a3d"},
  {rank:"S",min:68,color:"#ffe45e"},{rank:"A",min:55,color:"#c084fc"},
  {rank:"B",min:42,color:"#5cc8ff"},{rank:"C",min:30,color:"#7CFC9B"},
@@ -1673,6 +1677,8 @@ function normalizeSkillText(t){
    強化語は倍率、弱化語は割引、強い軸が重なると相乗で跳ね上がる。
    連射・無限など頻度が高い技はCTが短くなる代わりに価格へ上乗せする。 */
 var SKILL_PHENOMENA=[
+ {pts:40,label:"因果・概念・宇宙消滅級",words:["因果","概念ごと","存在ごと","歴史から消","運命を書き換","多元宇宙","全宇宙","宇宙ごと","宇宙消滅","世界消滅","全次元","あらゆる次元","創造神","神を滅ぼ","神々を滅ぼ"]},
+ {pts:34,label:"宇宙・神級",words:["宇宙を壊","宇宙を滅","宇宙を創造","銀河ごと","星系ごと","惑星ごと","太陽ごと","月ごと","神の力","神の審判","天地を創造","世界を創造"]},
  {pts:28,label:"ブラックホール級",words:["ブラックホール","特異点","事象の地平線","重力崩壊"]},
  {pts:28,label:"時間停止級",words:["時間停止","時間を止","時を止","時止め","タイムストップ","時間を操","時を操"]},
  {pts:28,label:"次元・宇宙級",words:["次元を裂","次元崩壊","時空","宇宙を","銀河を","星系を"]},
@@ -1705,11 +1711,13 @@ var SKILL_PHENOMENA=[
  {pts:5,label:"攻撃",words:["投げる","投げ","打つ","攻撃","当てる","ぶつける","火"]}
 ];
 var SKILL_SCOPE=[
+ {pts:20,label:"全宇宙・全次元規模",words:["全宇宙","多元宇宙","あらゆる次元","全次元","全ての次元","宇宙全体","世界全体"]},
  {pts:16,label:"全て・世界規模",words:["全て","すべて","全敵","敵全部","全員","世界","地球","惑星","宇宙","銀河","星ごと","あらゆる敵","全人類"]},
  {pts:12,label:"画面全体・広範囲",words:["画面全体","全体","全方向","広範囲","一帯","周囲全部","全滅"]},
  {pts:8,label:"周り・一面",words:["周り","周囲","近く","地面","一面","広げ","範囲内","まとめて","複数"]}
 ];
 var SKILL_LETHALITY=[
+ {pts:22,label:"存在・概念消去級",words:["存在ごと消","概念ごと消","歴史から消","魂ごと消","因果ごと","世界消滅","宇宙消滅"]},
  {pts:16,label:"ワンパン・即死級",words:["ワンパン","一撃","即死","瞬殺","秒殺","消滅","消し飛ば","粉砕","全滅","殲滅","一掃","跡形もなく","蒸発","星ごと爆発","星ごと","世界ごと","星を壊","世界を滅","一瞬で倒","抹殺"]},
  {pts:11,label:"倒す・破壊級",words:["倒す","倒せる","倒して","倒れ","殺す","殺せる","殺して","滅ぼす","破壊","壊す","焼き尽く","大爆発","爆発させる"]},
  {pts:5,label:"攻撃・妨害",words:["攻撃","ダメージ","痛い","弱ら","止める","止めて","吹き飛ば","燃やす","感電","凍らせる","凍結","滑らせ","吸い込","落とす","降らせる","投げる","当てる","ぶつける"]}
@@ -1719,7 +1727,7 @@ var SKILL_FREQUENCY=[
  {pts:8,label:"大量・何個も",words:["何個も","大量","たくさん","無数","何度も","連続","何百","何千","百個","千個","次々","どんどん","いっぱい"]},
  {pts:5,label:"複数",words:["複数","何個か","いくつか","何回か"]}
 ];
-var SKILL_INTENSIFIERS=["最強","究極","災害","壊滅","絶対","無敵","終焉","伝説","圧倒的","巨大","特大","破滅","滅亡","天罰","神罰","神の","神々","超巨大","超"];
+var SKILL_INTENSIFIERS=["規格外","最強","究極","災害","壊滅","絶対","無敵","終焉","伝説","圧倒的","巨大","特大","破滅","滅亡","天罰","神罰","神の","神々","超巨大","超"];
 var SKILL_WEAKENERS=["小さな","小さい","少しだけ","少し","ちょっと","1つ","1回","たまに","弱い","弱め","おもちゃ","ぽんっと","ぺち","かわいい","そっと","ミニ"];
 function skillAxisHit(table,all){
   for(var i=0;i<table.length;i++){
@@ -1798,27 +1806,30 @@ function appraiseSkill(name,text){
   var uniq={};for(var i=0;i<text.length;i++)uniq[text[i]]=true;
   var uniqBonus=clamp(Object.keys(uniq).length/12,0,4);
   var effectBonus=clamp((effects.length-1)*2,0,6);
-  var topPhenBonus=topPhenCount>1?Math.min(18,(topPhenCount-1)*9):0;
+  var topPhenBonus=topPhenCount>1?Math.min(36,(topPhenCount-1)*9):0;
   var score=4+phen.pts+scope.pts+impact.pts+freq.pts+effectBonus+topPhenBonus+numBonus+uniqBonus;
   var highAxes=(phen.pts>=19?1:0)+(scope.pts>=12?1:0)+(impact.pts>=11?1:0)+(freq.pts>=8?1:0);
   var synergy=highAxes>=4?1.10:highAxes===3?1.06:1;
   score*=synergy;
   score*=1+Math.min(.20,intensifiers.length*.05);
   score*=Math.pow(.90,Math.min(weakeners.length,3));
-  score=Math.round(clamp(score,1,120));
+  score=Math.round(clamp(score,1,170));
   var rankInfo=skillRankOf(score);
-  var power=Math.min(60,1.7*Math.exp(score*.038));
-  var radius=Math.round(clamp(95+score*3.2+scope.pts*2.2,90,520));
-  var cdBase=clamp(2.8+score*.2,3,30);
+  var power=score<=96?1.7*Math.exp(score*.038):65*Math.exp((score-96)*.02);
+  power=Math.min(200,power);
+  var radius=Math.round(clamp(95+score*3.2+scope.pts*2.2,90,760));
+  var cdBase=clamp(2.8+score*.2,3,40);
   var cdMult=freq.pts>=14?.45:freq.pts>=8?.75:freq.pts>=5?.9:1;
-  var cd=Math.round(clamp(cdBase*cdMult,2.5,30)*10)/10;
-  var dur=Math.round(clamp(2+score*.06+(freq.pts>=14?1.5:0),2,9)*10)/10;
+  var cd=Math.round(clamp(cdBase*cdMult,2.5,40)*10)/10;
+  var dur=Math.round(clamp(2+score*.06+(freq.pts>=14?1.5:0),2,14)*10)/10;
   var priceMult=freq.pts>=14?1.35:freq.pts>=8?1.15:freq.pts>=5?1.05:1;
-  var rawPrice=25*Math.exp(score*.078)*priceMult;
+  var rawPrice=(score<=100?25*Math.exp(score*.078)
+    :25*Math.exp(100*.078)*Math.exp((score-100)*.035))*priceMult;
   var price=rawPrice<1000?Math.round(rawPrice/10)*10
     :rawPrice<10000?Math.round(rawPrice/100)*100
-    :Math.round(rawPrice/500)*500;
-  price=clamp(price,30,99999);
+    :rawPrice<100000?Math.round(rawPrice/500)*500
+    :Math.round(rawPrice/1000)*1000;
+  price=clamp(price,30,999999);
   /* --- 鑑定理由（画面に短く表示する） --- */
   var reasons=[];
   reasons.push("現象：「"+(phen.word||phen.label)+"」"+(phen.label&&phen.word?"（"+phen.label+"）":""));
@@ -1846,7 +1857,9 @@ function appraiseSkill(name,text){
   var color=elem?elem.color:palette[parseInt(skillHash(all),36)%palette.length];
   var icon=elem?elem.icon:name.charAt(0)||"技";
   var comment;
-  if(rankInfo.rank==="SSS")comment="AI鑑定：これはもう災害級。強い要素が重なりすぎて、価格も相応に跳ね上がった。";
+  if(rankInfo.rank==="LR")comment="AI鑑定：規格外。宇宙・因果・存在そのものに触れる文章で、価格も威力も別次元になった。";
+  else if(rankInfo.rank==="UR")comment="AI鑑定：SSSを超えた。神や宇宙級の言葉が重なって、災害のさらに上を行っている。";
+  else if(rankInfo.rank==="SSS")comment="AI鑑定：これはもう災害級。強い要素が重なりすぎて、価格も相応に跳ね上がった。";
   else if(rankInfo.rank==="SS"||rankInfo.rank==="S")comment="AI鑑定：かなり強い部類。使いこなせばボス戦の切り札になる。";
   else if(rankInfo.rank==="A"||rankInfo.rank==="B")comment="AI鑑定：実戦で頼れる強さ。熟練度を上げればさらに化ける。";
   else if(rankInfo.rank==="C"||rankInfo.rank==="D")comment="AI鑑定：手頃で使いやすい技。クールタイムが短めなので、回して熟練度を稼ぐのに向いている。";
@@ -1924,11 +1937,11 @@ function sanitizeCustomSkills(d){
     out.push({id:id,name:ap.name,text:ap.text,
       rank:savedRank?savedRank.rank:ap.rank,
       rankColor:savedRank?savedRank.color:ap.rankColor,
-      price:Math.round(savedNum(raw.price,30,99999,ap.price)),
-      power:savedNum(raw.power,.5,80,ap.power),
-      radius:Math.round(savedNum(raw.radius,60,600,ap.radius)),
-      cd:savedNum(raw.cd,1,40,ap.cd),
-      dur:savedNum(raw.dur,1,12,ap.dur),
+      price:Math.round(savedNum(raw.price,30,999999,ap.price)),
+      power:savedNum(raw.power,.5,200,ap.power),
+      radius:Math.round(savedNum(raw.radius,60,900,ap.radius)),
+      cd:savedNum(raw.cd,1,60,ap.cd),
+      dur:savedNum(raw.dur,1,16,ap.dur),
       elem:ap.elem,elemLabel:ap.elemLabel,color:ap.color,icon:ap.icon,
       effects:ap.effects,effectLabels:ap.effectLabels,pattern:ap.pattern,hasDamage:ap.hasDamage,
       lv:lv,exp:lv>=SKILL_LV_MAX?0:num(raw.exp,1000000),
@@ -4486,7 +4499,7 @@ function setGachaMode(mode){
     ?"武器ガチャは卒業。自分で文章を書いて技を作り、AI鑑定の価格で買う方式だよ。買った技は2つまで装備できて、熟練Lv.100まで極められる。"
     :"店員はここでGET！ 全"+CHARS.length+"人。ダブるとレベルアップ（最大Lv.5）、Lv.5のダブりは60コイン返還。引いた店員は「装備」タブで出勤させてね。";
   $("gachaRates").innerHTML=mode==="weapon"
-    ?"鑑定ランク F〜SSS ・ 弱い技は数十コイン、災害級は数万コイン。同じ文章は同じ価格になるよ。"
+    ?"鑑定ランク F〜LR ・ 弱い技は数十コイン、SSSは数万コイン、URは十数万コイン、LRは数十万コイン級。同じ文章は同じ価格になるよ。"
     :"SSR 3% ／ SR 12% ／ R 30% ／ N 55%（10回はR以上1つ確定）";
   updateCoinUI();
 }
@@ -4720,8 +4733,8 @@ function renderSkills(){
   var terms=skillSearchText.trim().toLowerCase().split(/\s+/).filter(Boolean);
   var list=skills.filter(function(sk){
     if(skillFilter==="equipped"&&eqIds.indexOf(sk.id)<0)return false;
-    if(skillFilter==="low"&&["SSS","SS","S","A"].indexOf(sk.rank)>=0)return false;
-    if(["SSS","SS","S","A"].indexOf(skillFilter)>=0&&sk.rank!==skillFilter)return false;
+    if(skillFilter==="low"&&["LR","UR","SSS","SS","S","A"].indexOf(sk.rank)>=0)return false;
+    if(["LR","UR","SSS","SS","S","A"].indexOf(skillFilter)>=0&&sk.rank!==skillFilter)return false;
     var hay=(sk.name+" "+sk.text+" "+sk.elemLabel+" "+sk.rank+" "+(sk.effectLabels||[]).join(" ")).toLowerCase();
     for(var i=0;i<terms.length;i++)if(hay.indexOf(terms[i])<0)return false;
     return true;
@@ -4791,7 +4804,7 @@ function renderSkills(){
   });
 }
 /* ---------- ランク別・例AI生成（毎回かぶらない） ----------
-   F〜SSSのランクを選んで生成できる。ランク帯ごとに部品
+   F〜LRのランクを選んで生成できる。ランク帯ごとに部品
    （現象・範囲・殺傷力・頻度・場面・締め・技名）を用意し、
    内部鑑定で選んだランクちょうどになる候補だけ採用するので、
    ズレたランクは出ない。弱いランクは小さく少しだけの文章、
@@ -4800,7 +4813,7 @@ function renderSkills(){
    過去の生成・例文チップ・購入済み技・現在の入力とは絶対に
    重複させない（リロード後も有効）。選択ランクも保存する。 */
 var GEN_EXAMPLE_KEY="konbini-strong-example-history-v1";
-var GEN_RANK_ORDER=["F","E","D","C","B","A","S","SS","SSS"];
+var GEN_RANK_ORDER=["F","E","D","C","B","A","S","SS","SSS","UR","LR"];
 var selectedGenRank="S";
 var GEN_SCENES_CALM=["深夜のレジ前で","店先のベンチで","静かな店内で","駐車場の片隅で","蛍光灯の下で","品出しの合間に","誰もいない通路で","深夜の店先で","レジ袋を片手に","休憩室の前で","自動ドアの前で","深夜バスを待つ間に"];
 var GEN_SCENES_MID=["深夜2時の店内で","真夜中の駐車場で","満月の夜空の下で","閉店アナウンスが響く中、","レジ前が混雑する中、","自動ドアが開く入口で","深夜の交差点で","店内BGMが流れる中、","蛍光灯が明滅する店内で","朝焼け前の店内で"];
@@ -4876,17 +4889,35 @@ var GEN_CORE28=[
  genCore("看板時空","看板の裏で時空を裂いて","atk","dim"),genCore("おでん特異点","おでん鍋に特異点を生み出して","atk","sing"),
  genCore("コーヒーブラックホール","コーヒーマシンにブラックホールを開いて","atk","bh"),
  genCore("アイス時間停止","アイスケースの前で時間を止めて","atk","time")];
+var GEN_CORE34=[
+ genCore("宇宙崩壊","宇宙を壊して","atk","universe"),genCore("銀河消滅","銀河ごと消滅させて","atk","universe"),
+ genCore("星系崩壊","星系ごと崩壊させて","atk","universe"),genCore("神の力","神の力を解き放って","atk","god"),
+ genCore("神の審判","神の審判を下して","atk","god"),genCore("天地創造","天地を創造して","atk","god"),
+ genCore("世界創造","世界を創造し直して","atk","god"),genCore("宇宙創造","宇宙を創造し直して","atk","universe"),
+ genCore("惑星消滅","惑星ごと消滅させて","atk","universe"),genCore("太陽消滅","太陽ごと消滅させて","atk","universe"),
+ genCore("月落とし","月ごと落として","atk","universe"),genCore("銀河創造","銀河ごと創造し直して","atk","universe")];
+var GEN_CORE40=[
+ genCore("因果崩壊","因果を崩壊させて","atk","causal"),genCore("概念消去","概念ごと消し去って","atk","concept"),
+ genCore("存在消去","存在ごと消し去って","atk","concept"),genCore("多元宇宙崩壊","多元宇宙を崩壊させて","atk","universe"),
+ genCore("全宇宙消滅","全宇宙を消滅させて","atk","universe"),genCore("世界消滅","世界消滅を引き起こして","atk","universe"),
+ genCore("歴史改変","歴史から敵の存在を消して","atk","causal"),genCore("運命改変","運命を書き換えて","atk","causal"),
+ genCore("創造神討伐","創造神を滅ぼして","atk","god"),genCore("神々討伐","神々を滅ぼして","atk","god"),
+ genCore("宇宙消滅","宇宙消滅を引き起こして","atk","universe"),genCore("因果律破壊","因果律を破壊して","atk","causal"),
+ genCore("概念破壊","概念ごと壊して","atk","concept"),genCore("全次元崩壊","全次元を崩壊させて","atk","dim"),
+ genCore("次元消滅","あらゆる次元を消滅させて","atk","dim"),genCore("魂消去","魂ごと消し去って","atk","concept")];
 var GEN_CORE_SUP=[
  genCore("光の雨","光の雨を降らせて","sup"),genCore("まかない","温かいまかないを出して","sup"),
  genCore("聖なる光","聖なる光を灯して","sup"),genCore("結界","結界を張って","sup"),
  genCore("バリア","バリアを張って","sup"),genCore("回復の泉","回復の泉を湧かせて","sup"),
  genCore("天使の羽","天使の羽を羽ばたかせて","sup"),genCore("治癒の風","治癒の風を吹かせて","sup"),
  genCore("おにぎり回復","温かいおにぎりを配って","sup"),genCore("味噌汁の湯気","味噌汁の湯気を漂わせて","sup")];
-/* SSS級の相乗用: 2つ目の災害級現象を重ねる */
+/* SSS級以上の相乗用: 2つ目の災害〜因果級現象を重ねる */
 var GEN_SECOND=[
  {type:"time",clause:"時間を止めて"},{type:"bh",clause:"ブラックホールも開いて"},
  {type:"dim",clause:"次元も裂いて"},{type:"sing",clause:"特異点も生み出して"},
- {type:"grav",clause:"重力崩壊も起こして"}];
+ {type:"grav",clause:"重力崩壊も起こして"},{type:"causal",clause:"因果も崩壊させて"},
+ {type:"universe",clause:"多元宇宙も崩壊させて"},{type:"concept",clause:"存在ごと消し去って"},
+ {type:"god",clause:"神々も滅ぼして"}];
 var GEN_SCOPE={
  0:[{e:"目の前の敵を",a:"目の前の味方を"},{e:"手前の敵を",a:"手前の味方を"},{e:"敵1体を",a:"味方1人を"},
     {e:"いちばん近い敵を",a:"いちばん近い味方を"},{e:"目の前の敵1体を",a:"目の前の味方1人を"}],
@@ -4895,7 +4926,10 @@ var GEN_SCOPE={
  12:[{e:"一帯の敵を",a:"一帯の味方を"},{e:"画面全体の敵を",a:"画面全体の味方を"},{e:"広範囲の敵を",a:"広範囲の味方を"},
      {e:"周囲全部の敵を",a:"周囲全部の味方を"},{e:"全体の敵を",a:"全体の味方を"}],
  16:[{e:"全ての敵を",a:"全ての味方を"},{e:"敵全部を",a:"味方全員を"},{e:"あらゆる敵を",a:"あらゆる味方を"},
-     {e:"全敵を",a:"全ての味方を"},{e:"世界中の敵を",a:"世界中の味方を"}]};
+     {e:"全敵を",a:"全ての味方を"},{e:"世界中の敵を",a:"世界中の味方を"}],
+ 20:[{e:"全宇宙の敵を",a:"全宇宙の味方を"},{e:"多元宇宙の敵を",a:"多元宇宙の味方を"},
+     {e:"あらゆる次元の敵を",a:"あらゆる次元の味方を"},{e:"全次元の敵を",a:"全次元の味方を"},
+     {e:"宇宙全体の敵を",a:"宇宙全体の味方を"},{e:"世界全体の敵を",a:"世界全体の味方を"}]};
 var GEN_IMP={
  "0":["びっくりさせる","くすぐる","よろけさせる","目を回させる","少し驚かせる","きょとんとさせる","くしゃみさせる","足を止めさせる"],
  "5n":["吹き飛ばす","弱らせる","押し流す","当てる","ぶつける","滑らせる","止める"],
@@ -4903,7 +4937,8 @@ var GEN_IMP={
  "11":["倒してしまう","破壊する","壊してしまう","焼き尽くす","一気に倒す","倒す","なぎ倒してしまう"],
  "16":["ワンパンで消滅させる","一撃で粉砕する","瞬殺して跡形もなく消し飛ばす","即死させて蒸発させる",
        "一掃して殲滅する","秒殺して消滅させる","一瞬で倒して消滅させる","抹殺して跡形もなくする",
-       "ワンパンで粉砕する","一撃で消滅させる","瞬殺して蒸発させる","全滅させて一掃する"]};
+       "ワンパンで粉砕する","一撃で消滅させる","瞬殺して蒸発させる","全滅させて一掃する"],
+ "22":["存在ごと消し去る","概念ごと消し去る","歴史から消し去る","魂ごと消し去る","因果ごと消し去る"]};
 var GEN_SUP={
  "3":["少し回復する","少し守る","ちょっと回復する"],
  "7":["回復する","シールドで守る","元気にする"],
@@ -4923,7 +4958,11 @@ var GEN_NAME={
  mid:{pre:["烈","疾","蒼","紅","深夜の","レジ前の","真夜中の","静かな"],suf:["バースト","ノヴァ","インパクト","クラッシュ","ストーム","ショット","ウェーブ"]},
  big:{pre:["深夜の","真夜中の","深夜の","真夜中の","圧倒的","伝説の","災害級","終焉の"],suf:["ノヴァ","インパクト","カタストロフ","ジャッジメント","ストーム","崩壊","エンド","ゼロ"]},
  disaster:{pre:["終焉の","災害級","神罰","絶対","究極","滅亡の","天罰","伝説の","圧倒的","破滅の","無限","最強","終末の","冥府の","星喰い","災厄の","神域の","極限","超災害","真夜中の"],
-           suf:["バースト","カタストロフ","エンド","ジャッジメント","ストーム","ノヴァ","レクイエム","インパクト","崩壊","終焉","大災害","アポカリプス","ラグナロク","クラッシュ","ゼロ","オーバードライブ","フィナーレ"]}};
+           suf:["バースト","カタストロフ","エンド","ジャッジメント","ストーム","ノヴァ","レクイエム","インパクト","崩壊","終焉","大災害","アポカリプス","ラグナロク","クラッシュ","ゼロ","オーバードライブ","フィナーレ"]},
+ ultra:{pre:["規格外","神滅ぼしの","宇宙終焉の","絶対神","創造神級","世界消滅級","終焉の","究極","災害級","伝説の"],
+        suf:["アポカリプス","ラグナロク","終焉","ゼロ","エンド","カタストロフ","オーバードライブ","フィナーレ","消滅","崩壊"]},
+ legend:{pre:["規格外","因果律の","全宇宙の","多元宇宙の","存在消去の","神を超えた","宇宙終焉の","絶対神"],
+         suf:["アポカリプス","ラグナロク","終焉","ゼロ","エンド","カタストロフ","オーバードライブ","フィナーレ","消滅","崩壊"]}};
 function genRecipe(cores,scope,imp,freq,scene,fin,name,second){
   return{cores:cores,scope:scope,imp:imp,freq:freq,scene:scene,fin:fin,name:name,second:second||0};
 }
@@ -4960,7 +4999,14 @@ var GEN_RECIPES={
      genRecipe(GEN_CORE28,16,"16","8","strong","strong","big",0.35),
      genRecipe(GEN_CORE_SUP,16,"18","14","strong","strong","disaster")],
  SSS:[genRecipe(GEN_CORE28,16,"16","14","strong","strong","disaster",1),
-      genRecipe(GEN_CORE28,16,"16","14","strong","strong","disaster",0.6)]};
+      genRecipe(GEN_CORE28,16,"16","14","strong","strong","disaster",0.6)],
+ UR:[genRecipe(GEN_CORE40,16,"16","8","strong","strong","ultra",0.3),
+     genRecipe(GEN_CORE34,20,"16","14","strong","strong","ultra",0.5),
+     genRecipe(GEN_CORE40,12,"11","14","strong","strong","ultra"),
+     genRecipe(GEN_CORE28,20,"22","14","strong","strong","ultra",1)],
+ LR:[genRecipe(GEN_CORE40,20,"22","14","strong","strong","legend",1),
+     genRecipe(GEN_CORE40,20,"16","14","strong","strong","legend",1),
+     genRecipe(GEN_CORE34,20,"22","14","strong","strong","legend",1)]};
 function genPick(list){return list[Math.floor(Math.random()*list.length)]}
 function genExampleHash(text){
   var s=normalizeSkillText(text),h1=2166136261,h2=2654435769;
@@ -5018,7 +5064,7 @@ function buildGenCandidate(rank){
   var scope=genPick(GEN_SCOPE[rec.scope]);
   var imp=core.kind==="sup"?genPick(GEN_SUP[rec.imp]):genPick(GEN_IMP[rec.imp]);
   /* 強いランクに「たまにしか出ない」等の弱い頻度文は付けない */
-  var freq=(rec.freq==="0"&&(rec.name==="big"||rec.name==="disaster"))
+  var freq=(rec.freq==="0"&&["big","disaster","ultra","legend"].indexOf(rec.name)>=0)
     ?"":genPick(GEN_FREQ[rec.freq][core.kind]);
   var second="";
   if(rec.second&&Math.random()<rec.second){
@@ -5057,17 +5103,25 @@ function genRankPriceBand(rank){
   var idx=0,i;
   for(i=0;i<SKILL_RANKS.length;i++)if(SKILL_RANKS[i].rank===rank)idx=i;
   var loScore=SKILL_RANKS[idx].min;
-  var hiScore=idx===0?120:SKILL_RANKS[idx-1].min-1;
+  var hiScore=idx===0?170:SKILL_RANKS[idx-1].min-1;
   function priceOf(score){
-    var raw=25*Math.exp(score*.078);
-    var p=raw<1000?Math.round(raw/10)*10:raw<10000?Math.round(raw/100)*100:Math.round(raw/500)*500;
-    return clamp(p,30,99999);
+    var raw=score<=100?25*Math.exp(score*.078)
+      :25*Math.exp(100*.078)*Math.exp((score-100)*.035);
+    var p=raw<1000?Math.round(raw/10)*10:raw<10000?Math.round(raw/100)*100
+      :raw<100000?Math.round(raw/500)*500:Math.round(raw/1000)*1000;
+    return clamp(p,30,999999);
   }
   return [priceOf(loScore),priceOf(hiScore)];
 }
 function genRankColor(rank){
   for(var i=0;i<SKILL_RANKS.length;i++)if(SKILL_RANKS[i].rank===rank)return SKILL_RANKS[i].color;
   return "#ffe45e";
+}
+/* UR/LRのランク色はグラデーションなので、チップの枠・文字用に単色も用意する */
+function genRankSolidColor(rank){
+  if(rank==="UR")return "#ffd700";
+  if(rank==="LR")return "#ff2e9e";
+  return genRankColor(rank);
 }
 function updateGenStrongInfo(html){
   var el=$("genStrongInfo");
@@ -5077,13 +5131,13 @@ function updateGenRankUI(infoHtml){
   loadGenExampleHistory();
   var chips=document.querySelectorAll("#genRankGrid button");
   for(var i=0;i<chips.length;i++){
-    var r=chips[i].dataset.rank,on=r===selectedGenRank,color=genRankColor(r);
+    var r=chips[i].dataset.rank,on=r===selectedGenRank,color=genRankColor(r),solid=genRankSolidColor(r);
     chips[i].classList.toggle("on",on);
     chips[i].setAttribute("aria-pressed",on?"true":"false");
-    chips[i].style.borderColor=color;
-    chips[i].style.color=on?"#141033":color;
+    chips[i].style.borderColor=solid;
+    chips[i].style.color=on?"#141033":solid;
     chips[i].style.background=on?color:"rgba(10,16,52,.88)";
-    chips[i].style.boxShadow=on?"0 0 14px "+color:"none";
+    chips[i].style.boxShadow=on?"0 0 14px "+solid:"none";
   }
   var btn=$("genStrongBtn");
   if(btn)btn.innerHTML="✦ "+selectedGenRank+"ランクの例をAI生成"
