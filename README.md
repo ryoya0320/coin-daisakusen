@@ -4,7 +4,12 @@
 単一HTML（`index.html`）だけで動きます。GitHub Pages: https://ryoya0320.github.io/coin-daisakusen/
 
 ## 遊び方
-- ホームからステージ（全6つ）を選んで出勤。制限時間まで生き残ればクリア
+- ホームからステージ（全18個）を選んで出勤。制限時間まで生き残ればクリア。
+  ステージごとにギミック（タイムセール／強風／雷雨／氷の床／停電・暗闇／熱々ゾーン／
+  電車通過／磁気嵐／閉店アナウンス）、敵構成（魔女の遠距離攻撃・ロボ・ゾンビ等）、
+  ボス技（突進・弾幕・召喚・爆発ゾーンの予告付き）が変わります。
+  敵を倒すと必殺フィーバーがたまり、宝箱ではリスクと報酬のイベント選択、
+  シナジーが揃うと進化カード、ホームにはミッション報酬があります
 - エリアは画面よりずっと広く、カメラが追いかけます。右下にミニマップあり
 - 宝石を集めてレベルアップし、強化カードを1枚選ぶ（成長はゆっくりめ）
 - コイン／宝石で武器ガチャ（全37種・1回100コイン）と店員ガチャ（全12人・1回150コイン）。
@@ -26,18 +31,26 @@
 - 管理者はこのゲーム専用の管理者アカウントのみ。一般ユーザーの登録では管理者になれません
 - 管理者判定は Firestore の `admins/{uid}` ドキュメントの存在、または
   Firebase Auth のカスタムクレーム `admin: true` で行います
-- 管理者でログインした時だけホームに「管理」タブが出て、ユーザー検索・コイン／宝石付与・
-  ステージ解放・セーブリセット・BAN／解除・お知らせ投稿・ガチャ確率確認ができます
+- 管理者でログインした時だけホームに「管理」タブが出ます。管理画面は film の Admin と
+  同じ雰囲気（ピンク基調・白カード・角丸24px・コンパクト・角丸四角ボタン）で、
+  概要／ユーザー／お知らせ／ガチャ／設定タブに整理されています。
+  ユーザー検索・コイン／宝石付与・ステージ解放・セーブリセット・BAN／解除・
+  お知らせ投稿・ガチャ確率確認ができ、テーマ（ピンク／ライト／ブルー／ダーク）は
+  この端末に保存されます
 - クライアントからは `admins` コレクションへ一切書き込めないため、
   アプリ内操作で自分を管理者にすることはできません
 
 ## セットアップ手順（Firebase 側で必要な作業）
 
 ### 現在の状態（2026-12-17 時点）
-- 武器が全37種になったため、`validSave` の武器所持上限を12→40に変更済み（`firestore.rules`）。
+- ステージが全18個になり、ミッション受取状態（`missions`）がセーブに追加されたため、
+  `validSave` の解放ステージ上限を6→18、星の上限を6→18に変更し、
+  `missions`（マップ・40件まで）を許可済み（`firestore.rules`）。
   **この変更はFirebaseコンソールでルールを再公開するまで本番に反映されません。**
-  未反映のままだと、13種目の武器を入手した時点でクラウド保存が権限エラーになります。
+  未反映のままだと、STAGE 7以降の解放・クリアやミッション受取を含むクラウド保存が
+  権限エラーになります（ゲストのローカルセーブは影響なし）。
   下の手順1で最新ルールを貼り直して「公開」してください。
+- 武器が全37種になったため、`validSave` の武器所持上限を12→40に変更済み（同上）。
 - Firebase プロジェクト `konbini-survival` 作成済み、Web アプリ登録済み
 - Authentication: メール／パスワードと Google を有効化済み
 - 承認済みドメインに `ryoya0320.github.io` を追加済み
@@ -115,14 +128,14 @@ service cloud.firestore {
         s.keys().hasOnly(['coins', 'gems', 'owned', 'equipped', 'unlocked',
                           'stars', 'best', 'totalKills', 'totalClears',
                           'gachaPulls', 'playerLevel', 'playerXp',
-                          'weapons', 'equippedWeapon']) &&
+                          'weapons', 'equippedWeapon', 'missions']) &&
         s.keys().hasAll(['coins', 'gems', 'owned', 'equipped', 'unlocked',
                          'stars', 'best', 'totalKills', 'totalClears',
                          'gachaPulls', 'playerLevel', 'playerXp',
-                         'weapons', 'equippedWeapon']) &&
+                         'weapons', 'equippedWeapon', 'missions']) &&
         s.coins is int && s.coins >= 0 && s.coins <= 99999999 &&
         s.gems is int && s.gems >= 0 && s.gems <= 9999999 &&
-        s.unlocked is int && s.unlocked >= 1 && s.unlocked <= 6 &&
+        s.unlocked is int && s.unlocked >= 1 && s.unlocked <= 18 &&
         s.best is int && s.best >= 0 && s.best <= 999999999 &&
         s.totalKills is int && s.totalKills >= 0 && s.totalKills <= 999999999 &&
         s.totalClears is int && s.totalClears >= 0 && s.totalClears <= 999999999 &&
@@ -131,7 +144,8 @@ service cloud.firestore {
         s.playerXp is int && s.playerXp >= 0 && s.playerXp <= 1000000 &&
         s.owned is map && s.owned.size() <= 12 &&
         s.weapons is map && s.weapons.size() <= 40 &&
-        s.stars is map && s.stars.size() <= 6 &&
+        s.stars is map && s.stars.size() <= 18 &&
+        s.missions is map && s.missions.size() <= 40 &&
         s.equipped is string && s.equipped.size() <= 32 &&
         s.equippedWeapon is string && s.equippedWeapon.size() <= 32;
     }

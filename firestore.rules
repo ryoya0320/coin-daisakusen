@@ -30,14 +30,14 @@ service cloud.firestore {
         s.keys().hasOnly(['coins', 'gems', 'owned', 'equipped', 'unlocked',
                           'stars', 'best', 'totalKills', 'totalClears',
                           'gachaPulls', 'playerLevel', 'playerXp',
-                          'weapons', 'equippedWeapon']) &&
+                          'weapons', 'equippedWeapon', 'missions']) &&
         s.keys().hasAll(['coins', 'gems', 'owned', 'equipped', 'unlocked',
                          'stars', 'best', 'totalKills', 'totalClears',
                          'gachaPulls', 'playerLevel', 'playerXp',
-                         'weapons', 'equippedWeapon']) &&
+                         'weapons', 'equippedWeapon', 'missions']) &&
         s.coins is int && s.coins >= 0 && s.coins <= 99999999 &&
         s.gems is int && s.gems >= 0 && s.gems <= 9999999 &&
-        s.unlocked is int && s.unlocked >= 1 && s.unlocked <= 6 &&
+        s.unlocked is int && s.unlocked >= 1 && s.unlocked <= 18 &&
         s.best is int && s.best >= 0 && s.best <= 999999999 &&
         s.totalKills is int && s.totalKills >= 0 && s.totalKills <= 999999999 &&
         s.totalClears is int && s.totalClears >= 0 && s.totalClears <= 999999999 &&
@@ -46,7 +46,8 @@ service cloud.firestore {
         s.playerXp is int && s.playerXp >= 0 && s.playerXp <= 1000000 &&
         s.owned is map && s.owned.size() <= 12 &&
         s.weapons is map && s.weapons.size() <= 40 &&
-        s.stars is map && s.stars.size() <= 6 &&
+        s.stars is map && s.stars.size() <= 18 &&
+        s.missions is map && s.missions.size() <= 40 &&
         s.equipped is string && s.equipped.size() <= 32 &&
         s.equippedWeapon is string && s.equippedWeapon.size() <= 32;
     }
