@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
-<meta name="build" content="2026-12-17-skill-examples1" />
+<meta name="build" content="2026-12-17-skill-appraisal2" />
 <script>
 /* iPhoneのピンチ／ダブルタップ拡大を全画面で抑止する。
    縦スクロール・ドラッグ移動・ボタン・入力欄は通常どおり使えるよう、
@@ -642,6 +642,10 @@
   .tagRow{display:flex;flex-wrap:wrap;gap:6px;margin-top:11px}
   .skillTag{border:1.5px solid rgba(255,255,255,.3);border-radius:999px;padding:4px 10px;font-size:11.5px;font-weight:800;background:rgba(255,255,255,.07)}
   .apComment{margin:11px 0 0;color:#e6ebff;font-size:13px;font-weight:700;line-height:1.55}
+  .apReasons{margin-top:11px;background:rgba(255,255,255,.06);border:1.5px solid rgba(255,255,255,.16);
+    border-radius:14px;padding:9px 12px;text-align:left}
+  .apReasons b{font-size:11.5px;color:#ffe45e;letter-spacing:.06em}
+  .apReasons ul{margin:4px 0 0;padding-left:17px;color:#dbe4ff;font-size:12.5px;font-weight:700;line-height:1.6}
   .apPrice{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:13px;flex-wrap:wrap}
   .apPrice .price{font-size:22px;font-weight:800;color:#ffe45e}
   .apPrice .price small{display:block;font-size:11px;color:#9fd8ff}
@@ -821,7 +825,7 @@
               <button type="button" data-ex-name="毒霧モヤモヤ" data-ex-text="毒の霧を広げて敵を少しずつ弱らせる"><span class="exCat">毒</span><span class="exMeta"></span><span class="exName">毒霧モヤモヤ</span></button>
               <button type="button" data-ex-name="レジ袋トルネード" data-ex-text="レジ袋の竜巻で敵を吹き飛ばす"><span class="exCat">コンビニ風</span><span class="exMeta"></span><span class="exName">レジ袋トルネード</span></button>
               <button type="button" data-ex-name="賞味期限切れおにぎり爆弾" data-ex-text="賞味期限切れおにぎりを100個投げて大爆発させる"><span class="exCat">コンビニ風</span><span class="exMeta"></span><span class="exName">賞味期限切れおにぎり爆弾</span></button>
-              <button type="button" data-ex-name="深夜バイト軍団" data-ex-text="分身の軍団を召喚して、敵を攻撃させる"><span class="exCat">召喚</span><span class="exMeta"></span><span class="exName">深夜バイト軍団</span></button>
+              <button type="button" data-ex-name="深夜バイト軍団" data-ex-text="分身の軍団を召喚して、周りの敵を攻撃させる"><span class="exCat">召喚</span><span class="exMeta"></span><span class="exName">深夜バイト軍団</span></button>
               <button type="button" data-ex-name="巨大プリン落下" data-ex-text="巨大なプリンが空から落ちて大爆発し、敵を吹き飛ばす"><span class="exCat">変な技</span><span class="exMeta"></span><span class="exName">巨大プリン落下</span></button>
               <button type="button" data-ex-name="光のまかない雨" data-ex-text="光の雨で体力を回復してシールドを張る"><span class="exCat">回復</span><span class="exMeta"></span><span class="exName">光のまかない雨</span></button>
               <button type="button" data-ex-name="燃える隕石シャワー" data-ex-text="空から燃える隕石を何個も落として、周りの敵を大爆発で吹き飛ばす"><span class="exCat">強い</span><span class="exMeta"></span><span class="exName">燃える隕石シャワー</span></button>
@@ -1007,7 +1011,7 @@
               <div class="rateCard"><b style="color:#5b6b9e">N</b><span>54.5%</span></div>
             </div>
             <p id="adminRates" style="margin-top:10px"></p>
-            <p style="margin-top:6px">技は武器ガチャではなく「技工房」で文章を書いて作る方式になりました。AI鑑定（端末内の決定的な鑑定エンジン）が文章の意味語・規模語・効果語からランクF〜SSSとコイン価格を決め、同じ文章は同じ価格になります。買った技は2つまで装備でき、熟練度でLv.100まで育ちます。上は旧武器のレアリティ内訳（通常攻撃と管理者付与用）。店員ガチャはSSR3%／SR12%／R30%／N55%、10連はR以上1つ確定（プレイヤーLv.3解放）、Lv.5ダブりは60コイン返還です。</p>
+            <p style="margin-top:6px">技は武器ガチャではなく「技工房」で文章を書いて作る方式になりました。AI鑑定（端末内の決定的な鑑定エンジン）が現象規模・対象範囲・殺傷力・頻度の意味の組み合わせからランクF〜SSSとコイン価格を決め、鑑定理由も表示します。同じ文章は同じ価格で、購入済みの技は購入時の価格・性能のまま守られます。買った技は2つまで装備でき、熟練度でLv.100まで育ちます。上は旧武器のレアリティ内訳（通常攻撃と管理者付与用）。店員ガチャはSSR3%／SR12%／R30%／N55%、10連はR以上1つ確定（プレイヤーLv.3解放）、Lv.5ダブりは60コイン返還です。</p>
           </div>
         </div>
 
@@ -1588,9 +1592,10 @@ function combatPower(w,lv){
 
 /* ---------- 自作技（技工房）: 文章をAI鑑定して価格を決める ----------
    外部AI APIキーを単一HTMLに埋め込まないため、鑑定は端末内で行う。
-   文章の意味語（属性・効果）・規模語・数字を読み取る決定的なエンジンで、
-   同じ文章は必ず同じランク・同じ価格になる（再鑑定で安くできない）。
-   強い言葉ほど威力・範囲が上がるが、価格は指数的に、CTも長くなる。 */
+   現象規模・対象範囲・殺傷力・頻度の意味の組み合わせで評価する
+   決定的なエンジンで、同じ文章は必ず同じランク・同じ価格になる
+   （再鑑定で安くできない）。強い要素が重なるほど価格は指数的に上がり、
+   連射・無限などCTが短い技は性能を下げず価格へ上乗せする。 */
 var SKILL_MAX=40,SKILL_TEXT_MAX=120,SKILL_NAME_MAX=16,SKILL_LV_MAX=100;
 var SKILL_ELEMS=[
  {id:"fire",label:"炎",icon:"炎",color:"#ff8a3d",effect:"burn",words:["炎","火","燃","マグマ","溶岩","太陽","灼熱","火山","フレイム","バーニング"]},
@@ -1622,21 +1627,6 @@ var SKILL_EFFECT_DEFS=[
  {id:"pierce",label:"貫通",score:5,words:["貫通","貫く","突き抜け","ピアース"]},
  {id:"homing",label:"追尾",score:5,words:["追尾","追いかける","ホーミング","自動で狙"]}
 ];
-var SKILL_SCALE_WORDS=[
- {score:-7,words:["小さな","小さい","ちょっと","少しだけ","そっと","弱い","ぽんっと","ぺち","水鉄砲","豆鉄砲","かわいい"]},
- {score:6,words:["大きい","大きな","でかい","強力","激しい","猛烈"]},
- {score:12,words:["巨大","超巨大","特大","圧倒的","壊滅的"]},
- {score:18,words:["画面全体","全体攻撃","全方向","周囲全部","敵全部","全員"]},
- {score:16,words:["全滅","一掃","殲滅","消し飛ば","消滅"]},
- {score:10,words:["破壊","滅ぼす","粉砕","崩壊","終焉"]},
- {score:14,words:["伝説","究極","最強","無敵","絶対"]},
- {score:16,words:["神","天罰","神罰","聖なる裁き"]},
- {score:22,words:["即死","一撃必殺","瞬殺","一瞬で倒"]},
- {score:24,words:["世界","地球","惑星"]},
- {score:30,words:["宇宙","銀河","星系","次元"]},
- {score:26,words:["無限","永遠","無数","無限大"]},
- {score:8,words:["百","千","万","億"]}
-];
 var SKILL_RANKS=[
  {rank:"SSS",min:96,color:"#ff2e63"},{rank:"SS",min:82,color:"#ff8a3d"},
  {rank:"S",min:68,color:"#ffe45e"},{rank:"A",min:55,color:"#c084fc"},
@@ -1656,19 +1646,79 @@ function skillHash(str){
 function normalizeSkillText(t){
   return String(t==null?"":t).replace(/\s+/g," ").trim().slice(0,SKILL_TEXT_MAX);
 }
+/* 鑑定は単語の足し算ではなく意味の組み合わせで評価する。
+   軸: 現象規模 / 対象範囲 / 殺傷力(または回復・守り) / 頻度。
+   強化語は倍率、弱化語は割引、強い軸が重なると相乗で跳ね上がる。
+   連射・無限など頻度が高い技はCTが短くなる代わりに価格へ上乗せする。 */
+var SKILL_PHENOMENA=[
+ {pts:28,label:"ブラックホール級",words:["ブラックホール","特異点","事象の地平線","重力崩壊"]},
+ {pts:28,label:"時間停止級",words:["時間停止","時間を止","時を止","時止め","タイムストップ","時間を操","時を操"]},
+ {pts:28,label:"次元・宇宙級",words:["次元を裂","次元崩壊","時空","宇宙を","銀河を","星系を"]},
+ {pts:28,label:"星・世界を壊す級",words:["星ごと","星を壊","惑星を壊","世界を滅","世界ごと","地球を壊","世界を壊"]},
+ {pts:23,label:"隕石級",words:["隕石","流星","メテオ"]},
+ {pts:23,label:"津波・地震級",words:["津波","地震","地割れ","洪水"]},
+ {pts:23,label:"竜巻級",words:["竜巻","ハリケーン","トルネード"]},
+ {pts:23,label:"火山・溶岩級",words:["噴火","溶岩","マグマ","火山"]},
+ {pts:23,label:"絶対零度級",words:["絶対零度","ブリザード","吹雪"]},
+ {pts:19,label:"大爆発級",words:["大爆発","爆裂"]},
+ {pts:19,label:"ビーム級",words:["ビーム","光線","レーザー","波動砲","砲撃","キャノン"]},
+ {pts:19,label:"軍団級",words:["軍団"]},
+ {pts:15,label:"爆発級",words:["爆発","爆弾","ボム","起爆","バースト"]},
+ {pts:15,label:"雷級",words:["雷","落雷","稲妻","電撃","感電","サンダー"]},
+ {pts:15,label:"炎級",words:["炎","火炎","燃","灼熱","フレイム","バーニング","火柱"]},
+ {pts:15,label:"氷級",words:["氷","凍","霜","フリーズ"]},
+ {pts:15,label:"毒級",words:["毒","瘴気","ポイズン","ベノム"]},
+ {pts:15,label:"嵐・風級",words:["嵐","突風","風"]},
+ {pts:15,label:"水・波級",words:["津波","波","水流","アクア"]},
+ {pts:15,label:"闇・呪い級",words:["闇","影","呪","冥","悪魔","シャドウ"]},
+ {pts:15,label:"吸い込み級",words:["吸い込","吸い寄せ","引き寄せ","吸収"]},
+ {pts:15,label:"連鎖級",words:["連鎖","跳ね回","チェーン"]},
+ {pts:15,label:"召喚級",words:["召喚","分身","使い魔","サモン"]},
+ {pts:14,label:"シールド級",words:["シールド","バリア","結界"]},
+ {pts:12,label:"光級",words:["光","聖","天使","ホーリー"]},
+ {pts:12,label:"回復級",words:["回復","治癒","ヒール","まかない"]},
+ {pts:12,label:"降り注ぐ雨級",words:["雨","降り注","シャワー","レイン"]},
+ {pts:8,label:"武器級",words:["銃","剣","刀","弓","斧","槍","パンチ","キック","打撃"]},
+ {pts:6,label:"小さな火の玉級",words:["火の玉","水鉄砲","豆鉄砲"]},
+ {pts:5,label:"攻撃",words:["投げる","投げ","打つ","攻撃","当てる","ぶつける","火"]}
+];
+var SKILL_SCOPE=[
+ {pts:16,label:"全て・世界規模",words:["全て","すべて","全敵","敵全部","全員","世界","地球","惑星","宇宙","銀河","星ごと","あらゆる敵","全人類"]},
+ {pts:12,label:"画面全体・広範囲",words:["画面全体","全体","全方向","広範囲","一帯","周囲全部","全滅"]},
+ {pts:8,label:"周り・一面",words:["周り","周囲","近く","地面","一面","広げ","範囲内","まとめて","複数"]}
+];
+var SKILL_LETHALITY=[
+ {pts:16,label:"ワンパン・即死級",words:["ワンパン","一撃","即死","瞬殺","秒殺","消滅","消し飛ば","粉砕","全滅","殲滅","一掃","跡形もなく","蒸発","星ごと爆発","星ごと","世界ごと","星を壊","世界を滅","一瞬で倒","抹殺"]},
+ {pts:11,label:"倒す・破壊級",words:["倒す","倒せる","倒して","倒れ","殺す","殺せる","殺して","滅ぼす","破壊","壊す","焼き尽く","大爆発","爆発させる"]},
+ {pts:5,label:"攻撃・妨害",words:["攻撃","ダメージ","痛い","弱ら","止める","止めて","吹き飛ば","燃やす","感電","凍らせる","凍結","滑らせ","吸い込","落とす","降らせる","投げる","当てる","ぶつける"]}
+];
+var SKILL_FREQUENCY=[
+ {pts:14,label:"連射・無限級",words:["連射","連発","無限","永遠","常時","ずっと","永久","マシンガン","機関銃","ノンストップ","絶え間なく","止まらない","何万個","万個","億個"]},
+ {pts:8,label:"大量・何個も",words:["何個も","大量","たくさん","無数","何度も","連続","何百","何千","百個","千個","次々","どんどん","いっぱい"]},
+ {pts:5,label:"複数",words:["複数","何個か","いくつか","何回か"]}
+];
+var SKILL_INTENSIFIERS=["最強","究極","災害","壊滅","絶対","無敵","終焉","伝説","圧倒的","巨大","特大","破滅","滅亡","天罰","神罰","神の","神々","超巨大","超"];
+var SKILL_WEAKENERS=["小さな","小さい","少しだけ","少し","ちょっと","1つ","1回","たまに","弱い","弱め","おもちゃ","ぽんっと","ぺち","かわいい","そっと","ミニ"];
+function skillAxisHit(table,all){
+  for(var i=0;i<table.length;i++){
+    for(var j=0;j<table[i].words.length;j++){
+      if(all.indexOf(table[i].words[j])>=0)return {pts:table[i].pts,label:table[i].label,word:table[i].words[j]};
+    }
+  }
+  return {pts:0,label:"",word:""};
+}
 function appraiseSkill(name,text){
   name=String(name==null?"":name).replace(/\s+/g," ").trim().slice(0,SKILL_NAME_MAX);
   text=normalizeSkillText(text);
   var all=(name+" "+text);
-  var score=6,found=[],elems=[],effects=[],effectIds={};
+  var found=[],elems=[],effects=[],effectIds={};
   SKILL_ELEMS.forEach(function(el){
     var hit=el.words.some(function(w){return all.indexOf(w)>=0});
     if(hit){elems.push(el);found.push(el.label+"属性")}
   });
-  if(elems.length)score+=8+Math.min(elems.length-1,2)*4;
   SKILL_EFFECT_DEFS.forEach(function(def){
     var hit=def.words.some(function(w){return all.indexOf(w)>=0});
-    if(hit&&!effectIds[def.id]){effectIds[def.id]=true;effects.push(def);score+=def.score;found.push(def.label)}
+    if(hit&&!effectIds[def.id]){effectIds[def.id]=true;effects.push(def);found.push(def.label)}
   });
   elems.forEach(function(el){
     if(el.effect&&!effectIds[el.effect]){
@@ -1677,29 +1727,86 @@ function appraiseSkill(name,text){
       if(def){effectIds[def.id]=true;effects.push(def)}
     }
   });
-  var scaleHits=[];
-  SKILL_SCALE_WORDS.forEach(function(g){
-    var hit=g.words.filter(function(w){return all.indexOf(w)>=0});
-    if(hit.length){score+=g.score;scaleHits.push(hit[0])}
+  /* --- 意味の軸 --- */
+  var phen=skillAxisHit(SKILL_PHENOMENA,all);
+  if(!phen.pts)phen={pts:3,label:"衝撃",word:""};
+  /* 「火の玉」は炎級ではなく小さい現象として扱う */
+  if(all.indexOf("火の玉")>=0&&all.indexOf("炎")<0&&all.indexOf("燃")<0&&phen.pts>6)
+    phen={pts:6,label:"小さな火の玉級",word:"火の玉"};
+  var topPhenCount=0;
+  SKILL_PHENOMENA.forEach(function(p){
+    if(p.pts>=28&&p.words.some(function(w){return all.indexOf(w)>=0}))topPhenCount++;
   });
-  /* 数字が大きいほど強い（対数で頭打ち。再鑑定でも同じ） */
+  var scopeAll=all.replace(/世界一/g,"").replace(/宇宙一/g,"");
+  var scope=skillAxisHit(SKILL_SCOPE,scopeAll);
+  var leth=skillAxisHit(SKILL_LETHALITY,all);
+  var damageIds=["explosion","meteor","blackhole","beam","rain","chain","freeze","burn","poison","vacuum","knockback","pierce","homing"];
+  var hasDamageEffect=damageIds.some(function(id){return effectIds[id]});
+  var damageElem=elems.some(function(el){return el.id!=="light"});
+  if(!leth.pts&&phen.pts>=15&&(hasDamageEffect||damageElem))leth={pts:5,label:"攻撃・妨害",word:phen.word};
+  /* 回復・守りは殺傷力の代わりに評価する（強さで価格が上がる） */
+  var hasHeal=!!effectIds.heal,hasShield=!!effectIds.shield,support={pts:0,label:"",word:""};
+  if(hasHeal||hasShield){
+    var strongSupport=["全回復","完全回復","蘇生","復活","無敵","不死","永遠に守","絶対防御","全快"]
+      .filter(function(w){return all.indexOf(w)>=0})[0];
+    if(strongSupport)support={pts:18,label:"全回復・無敵級の守り",word:strongSupport};
+    else if(hasHeal&&hasShield)support={pts:12,label:"回復＋シールド",word:"回復・シールド"};
+    else if(all.indexOf("少し")>=0||all.indexOf("ちょっと")>=0)support={pts:3,label:"少しの回復・守り",word:hasHeal?"少し回復":"少し守る"};
+    else support={pts:7,label:hasHeal?"回復":"シールド",word:hasHeal?"回復":"シールド"};
+  }
+  var impact=support.pts>leth.pts?support:leth;
+  var freq=skillAxisHit(SKILL_FREQUENCY,all);
+  var counterMatch=all.match(/([0-9]+)\s*(個|回|発|体|本|つ|匹)/g),maxCounter=0;
+  if(counterMatch)counterMatch.forEach(function(m){
+    var n=parseInt(m,10)||0;if(n>maxCounter)maxCounter=n;
+  });
+  var freqFromNumber=false;
+  var numFreq=maxCounter>=1000?14:maxCounter>=50?8:maxCounter>=3?5:0;
+  if(numFreq>freq.pts){freq={pts:numFreq,label:maxCounter+"個級の量",word:maxCounter+"個"};freqFromNumber=true}
+  var intensifiers=SKILL_INTENSIFIERS.filter(function(w){
+    if(w==="超")return /超(?!える)/.test(all)&&all.indexOf("超巨大")<0;
+    return all.indexOf(w)>=0;
+  });
+  var weakeners=SKILL_WEAKENERS.filter(function(w){return all.indexOf(w)>=0});
+  /* 少しだけ/少し の二重数えを避ける */
+  if(weakeners.indexOf("少しだけ")>=0)weakeners=weakeners.filter(function(w){return w!=="少し"});
   var nums=all.match(/[0-9]+(?:\.[0-9]+)?/g),maxNum=0;
   if(nums)nums.forEach(function(n){maxNum=Math.max(maxNum,parseFloat(n)||0)});
-  if(maxNum>=3)score+=clamp(Math.log(maxNum+1)/Math.log(10)*7,0,26);
-  /* 具体的に書くほど少し強くなる（文字数だけの水増しは頭打ち） */
+  var numBonus=(!freqFromNumber&&maxNum>=100)?clamp(Math.log(maxNum)/Math.log(10)*2,0,5):0;
   var uniq={};for(var i=0;i<text.length;i++)uniq[text[i]]=true;
-  score+=clamp(Object.keys(uniq).length/9,0,8);
+  var uniqBonus=clamp(Object.keys(uniq).length/12,0,4);
+  var effectBonus=clamp((effects.length-1)*2,0,6);
+  var topPhenBonus=topPhenCount>1?Math.min(18,(topPhenCount-1)*9):0;
+  var score=4+phen.pts+scope.pts+impact.pts+freq.pts+effectBonus+topPhenBonus+numBonus+uniqBonus;
+  var highAxes=(phen.pts>=19?1:0)+(scope.pts>=12?1:0)+(impact.pts>=11?1:0)+(freq.pts>=8?1:0);
+  var synergy=highAxes>=4?1.10:highAxes===3?1.06:1;
+  score*=synergy;
+  score*=1+Math.min(.20,intensifiers.length*.05);
+  score*=Math.pow(.90,Math.min(weakeners.length,3));
   score=Math.round(clamp(score,1,120));
   var rankInfo=skillRankOf(score);
   var power=Math.min(60,1.7*Math.exp(score*.038));
-  var radius=Math.round(clamp(95+score*3.2,90,520));
-  var cd=Math.round(clamp(2.8+score*.2,3,30)*10)/10;
-  var dur=Math.round(clamp(2+score*.06,2,9)*10)/10;
-  var rawPrice=25*Math.exp(score*.078);
+  var radius=Math.round(clamp(95+score*3.2+scope.pts*2.2,90,520));
+  var cdBase=clamp(2.8+score*.2,3,30);
+  var cdMult=freq.pts>=14?.45:freq.pts>=8?.75:freq.pts>=5?.9:1;
+  var cd=Math.round(clamp(cdBase*cdMult,2.5,30)*10)/10;
+  var dur=Math.round(clamp(2+score*.06+(freq.pts>=14?1.5:0),2,9)*10)/10;
+  var priceMult=freq.pts>=14?1.35:freq.pts>=8?1.15:freq.pts>=5?1.05:1;
+  var rawPrice=25*Math.exp(score*.078)*priceMult;
   var price=rawPrice<1000?Math.round(rawPrice/10)*10
     :rawPrice<10000?Math.round(rawPrice/100)*100
     :Math.round(rawPrice/500)*500;
   price=clamp(price,30,99999);
+  /* --- 鑑定理由（画面に短く表示する） --- */
+  var reasons=[];
+  reasons.push("現象：「"+(phen.word||phen.label)+"」"+(phen.label&&phen.word?"（"+phen.label+"）":""));
+  if(scope.pts>=7)reasons.push("対象範囲：「"+scope.word+"」（"+scope.label+"）");
+  if(impact.pts>=7)reasons.push((impact===support?"回復・守り":"殺傷力")+"：「"+impact.word+"」（"+impact.label+"）");
+  if(freq.pts>=5)reasons.push("頻度：「"+freq.word+"」でCT短縮ぶん価格に上乗せ");
+  if(intensifiers.length)reasons.push("強化語「"+intensifiers.slice(0,3).join("・")+"」が倍率で効いている");
+  if(highAxes>=3)reasons.push("強い要素が"+highAxes+"つ重なる相乗効果");
+  if(weakeners.length)reasons.push("弱化語「"+weakeners.slice(0,3).join("・")+"」で控えめに評価");
+  reasons=reasons.slice(0,6);
   var elem=elems[0]||null;
   var pattern="blast";
   if(effectIds.beam)pattern="beam";
@@ -1708,8 +1815,7 @@ function appraiseSkill(name,text){
   else if(effectIds.rain)pattern="rain";
   else if(effectIds.summon)pattern="summon";
   else if(effectIds.heal||effectIds.shield||effectIds.timestop)pattern="support";
-  var damageIds=["explosion","meteor","blackhole","beam","rain","chain","freeze","burn","poison","vacuum","knockback","pierce","homing"];
-  var hasDamage=!!elem||damageIds.some(function(id){return effectIds[id]});
+  var hasDamage=!!elem||hasDamageEffect;
   if(!name){
     var patLabel={beam:"光線",meteor:"隕石",blackhole:"重力渦",rain:"雨",summon:"召喚",support:"守護",blast:"衝撃"}[pattern];
     name=((elem?elem.label:"無")+(patLabel||"衝撃")+"の技").slice(0,SKILL_NAME_MAX);
@@ -1718,9 +1824,9 @@ function appraiseSkill(name,text){
   var color=elem?elem.color:palette[parseInt(skillHash(all),36)%palette.length];
   var icon=elem?elem.icon:name.charAt(0)||"技";
   var comment;
-  if(rankInfo.rank==="SSS")comment="AI鑑定：これはもう災害級。「"+(scaleHits[0]||found[0]||"その言葉")+"」の格が桁違いで、価格も相応に跳ね上がった。";
-  else if(rankInfo.rank==="SS"||rankInfo.rank==="S")comment="AI鑑定：かなり強い部類。"+(found.length?"「"+found.slice(0,3).join("・")+"」がきれいに噛み合っている。":"言葉の圧がすごい。")+"使いこなせばボス戦の切り札になる。";
-  else if(rankInfo.rank==="A"||rankInfo.rank==="B")comment="AI鑑定：実戦で頼れる強さ。"+(found.length?"「"+found.slice(0,3).join("・")+"」の組み合わせが効いている。":"")+"熟練度を上げればさらに化ける。";
+  if(rankInfo.rank==="SSS")comment="AI鑑定：これはもう災害級。強い要素が重なりすぎて、価格も相応に跳ね上がった。";
+  else if(rankInfo.rank==="SS"||rankInfo.rank==="S")comment="AI鑑定：かなり強い部類。使いこなせばボス戦の切り札になる。";
+  else if(rankInfo.rank==="A"||rankInfo.rank==="B")comment="AI鑑定：実戦で頼れる強さ。熟練度を上げればさらに化ける。";
   else if(rankInfo.rank==="C"||rankInfo.rank==="D")comment="AI鑑定：手頃で使いやすい技。クールタイムが短めなので、回して熟練度を稼ぐのに向いている。";
   else comment="AI鑑定：かわいい強さ。でも安くて連打できるから、極めれば侮れない一手になる。";
   return {name:name,text:text,score:score,rank:rankInfo.rank,rankColor:rankInfo.color,
@@ -1728,7 +1834,7 @@ function appraiseSkill(name,text){
     elem:elem?elem.id:"none",elemLabel:elem?elem.label:"無",color:color,icon:icon,
     effects:effects.map(function(d){return d.id}),
     effectLabels:effects.map(function(d){return d.label}),
-    pattern:pattern,hasDamage:hasDamage,comment:comment,found:found};
+    pattern:pattern,hasDamage:hasDamage,comment:comment,found:found,reasons:reasons};
 }
 /* 熟練度: 使う・当てる・倒すでEXP。Lv.100まで、称号と節目強化あり */
 function skillExpNext(lv){
@@ -1780,15 +1886,27 @@ function sanitizeCustomSkills(d){
     if(!raw||typeof raw!=="object")return;
     var text=normalizeSkillText(raw.text);
     if(!text)return;
-    /* 性能は保存値ではなく文章から再鑑定して決める（改ざん・旧形式対策） */
     var ap=appraiseSkill(raw.name,text);
     var id=String(raw.id||"").replace(/[^a-zA-Z0-9_-]/g,"").slice(0,40);
     if(!id||seen[id])id="sk-"+skillHash(ap.name+"|"+ap.text)+"-"+out.length;
     seen[id]=true;
     function num(v,max){return (typeof v==="number"&&isFinite(v))?clamp(Math.floor(v),0,max):0}
+    function savedNum(v,min,max,fallback){
+      return (typeof v==="number"&&isFinite(v)&&v>=min&&v<=max)?v:fallback;
+    }
     var lv=clamp(num(raw.lv,SKILL_LV_MAX)||1,1,SKILL_LV_MAX);
-    out.push({id:id,name:ap.name,text:ap.text,rank:ap.rank,rankColor:ap.rankColor,
-      price:ap.price,power:ap.power,radius:ap.radius,cd:ap.cd,dur:ap.dur,
+    /* 購入済みの技は購入時点の価格・性能をそのまま守る。
+       鑑定エンジンを直しても、所持技が勝手に強く／弱く／高くならない。
+       保存値が無い・壊れている項目だけ再鑑定の値で補う。 */
+    var savedRank=SKILL_RANKS.filter(function(r){return r.rank===raw.rank})[0];
+    out.push({id:id,name:ap.name,text:ap.text,
+      rank:savedRank?savedRank.rank:ap.rank,
+      rankColor:savedRank?savedRank.color:ap.rankColor,
+      price:Math.round(savedNum(raw.price,30,99999,ap.price)),
+      power:savedNum(raw.power,.5,80,ap.power),
+      radius:Math.round(savedNum(raw.radius,60,600,ap.radius)),
+      cd:savedNum(raw.cd,1,40,ap.cd),
+      dur:savedNum(raw.dur,1,12,ap.dur),
       elem:ap.elem,elemLabel:ap.elemLabel,color:ap.color,icon:ap.icon,
       effects:ap.effects,effectLabels:ap.effectLabels,pattern:ap.pattern,hasDamage:ap.hasDamage,
       lv:lv,exp:lv>=SKILL_LV_MAX?0:num(raw.exp,1000000),
@@ -4504,7 +4622,12 @@ function renderAppraisal(ap){
     +'<div><b>'+ap.dur+'秒</b><span>効果時間</span></div>'
     +'</div>'
     +'<div class="tagRow">'+tags.map(function(t){return '<span class="skillTag">'+esc(t)+'</span>'}).join("")+'</div>'
+    +((ap.reasons&&ap.reasons.length)
+      ?'<div class="apReasons"><b>鑑定理由</b><ul>'
+        +ap.reasons.map(function(r){return '<li>'+esc(r)+'</li>'}).join("")
+        +'</ul></div>':"")
     +'<p class="apComment">'+esc(ap.comment)+'</p>'
+    +(owned?'<p class="apComment" style="color:#7CFC9B">この技はもう持ってるよ。購入した時の価格・性能のまま使えるよ。</p>':"")
     +'<p class="apComment" style="color:#9fd8ff">買ったあとは使って倒すほど熟練度がたまり、Lv.100「神域」まで極められるよ。</p>'
     +'<div class="apPrice"><div class="price">'+fmt(ap.price)+' コイン<small>所持 '+fmt(META.coins)+' コイン'
     +(afford?"":" ・ あと"+fmt(ap.price-META.coins)+"コイン足りない")+'</small></div>'
