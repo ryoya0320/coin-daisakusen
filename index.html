@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
-<meta name="build" content="2026-12-17-skill-appraisal2" />
+<meta name="build" content="2026-12-17-skill-example-gen1" />
 <script>
 /* iPhoneのピンチ／ダブルタップ拡大を全画面で抑止する。
    縦スクロール・ドラッグ移動・ボタン・入力欄は通常どおり使えるよう、
@@ -622,6 +622,13 @@
   .exampleHint{margin:4px 12px 11px;color:#c3cfff;font-size:11.5px;font-weight:700;line-height:1.55}
   @media(max-width:340px){.exampleGrid{grid-template-columns:1fr}}
   @media(prefers-reduced-motion:reduce){.exampleBox summary::after{transition:none}}
+  /* 強い例AI生成: 押すたびS〜SSS級を生成、履歴で絶対にかぶらない */
+  #genStrongBtn{width:100%;margin-top:10px;padding:14px 16px;font-size:17px;color:#fff;
+    background:linear-gradient(180deg,#8b5cf6,#6d28d9);box-shadow:0 6px 0 #4c1d95,0 14px 30px rgba(139,92,246,.4)}
+  #genStrongBtn:active{transform:translateY(5px);box-shadow:0 1px 0 #4c1d95}
+  #genStrongBtn small{display:block;font-size:11.5px;font-weight:800;opacity:.85;margin-top:2px}
+  #genStrongInfo{margin:7px 2px 0;color:#c3cfff;font-size:12px;font-weight:700;line-height:1.55;text-align:center;min-height:18px}
+  #genStrongInfo b{color:#ffe45e}
   #appraiseBtn{width:100%;margin-top:12px;padding:15px;font-size:18px}
   #appraiseBtn:disabled{opacity:.55}
   .appraisal{margin-top:14px;border:2px solid rgba(255,228,94,.65);border-radius:20px;padding:14px;
@@ -833,6 +840,8 @@
             </div>
             <p class="exampleHint">タップすると技名と内容が入力欄に入るよ。そのまま鑑定しても、言葉を書き換えて強く・安くしてもOK。右上の数字は鑑定ランクと価格の目安だよ。</p>
           </details>
+          <button type="button" class="bigbtn" id="genStrongBtn">✦ 強い例をAI生成<small>S〜SSS級の強い技を自動生成・毎回かぶらない</small></button>
+          <p id="genStrongInfo" role="status" aria-live="polite"></p>
           <input class="field" id="skillName" type="text" maxlength="16" placeholder="技名（任意）例：炎獄バースト" autocomplete="off" aria-label="技名">
           <textarea class="field" id="skillText" maxlength="120" rows="3" placeholder="技の内容を書いてね。例：巨大な炎の竜巻で敵を吹き飛ばしながら燃やす" aria-label="技の内容"></textarea>
           <div class="wsMeta"><span id="skillCharCount">0 / 120文字</span><span>炎・雷・隕石・回復・時間停止…言葉で効果が変わる</span></div>
@@ -4768,6 +4777,175 @@ function renderSkills(){
     box.appendChild(card);
   });
 }
+/* ---------- 強い例AI生成（毎回かぶらない） ----------
+   舞台・現象・範囲・殺傷力・頻度・締め・技名の部品を組み合わせて
+   数百万通り以上の候補を作り、内部鑑定でSランク以上だけ採用する。
+   生成した本文のハッシュを端末に保存し、過去の生成・例文チップ・
+   購入済み技・現在の入力とは絶対に重複させない（リロード後も有効）。
+   ハッシュだけ保存するので履歴が増えても軽い。リセットはしない。 */
+var STRONG_EXAMPLE_KEY="konbini-strong-example-history-v1";
+var STRONG_CORES=[
+ {name:"ブラックホール",clause:"巨大なブラックホールを開いて"},
+ {name:"時間停止",clause:"時間を止めて世界を凍らせて"},
+ {name:"隕石シャワー",clause:"燃える隕石を空から降らせて"},
+ {name:"次元崩壊",clause:"次元を裂いて時空を崩壊させて"},
+ {name:"星喰い爆発",clause:"星ごと大爆発を起こして"},
+ {name:"銀河重力",clause:"銀河を巻き込む重力の渦を作って"},
+ {name:"大津波",clause:"巨大な津波を呼び起こして"},
+ {name:"大地震",clause:"大地震で大地に地割れを作って"},
+ {name:"巨大竜巻",clause:"巨大な竜巻を巻き起こして"},
+ {name:"火山噴火",clause:"火山を噴火させて溶岩を流して"},
+ {name:"絶対零度",clause:"絶対零度の吹雪を解き放って"},
+ {name:"神罰ビーム",clause:"神罰のビームを空から放って"},
+ {name:"亡霊軍団",clause:"亡霊の軍団を召喚して"},
+ {name:"毒瘴気",clause:"毒の瘴気を一帯に広げて"},
+ {name:"闇の呪い",clause:"闇の呪いを解き放って"},
+ {name:"炎の火柱",clause:"灼熱の炎の火柱を立てて"},
+ {name:"連鎖落雷",clause:"落雷を連鎖させて"},
+ {name:"氷結嵐",clause:"氷結の嵐を巻き起こして"},
+ {name:"聖光線",clause:"神聖な光線を放って"},
+ {name:"影分身軍団",clause:"影の分身の軍団を召喚して"},
+ {name:"重力崩壊",clause:"重力崩壊を起こして"},
+ {name:"特異点",clause:"特異点を生み出して"},
+ {name:"流星群",clause:"流星を雨のように降らせて"},
+ {name:"ハリケーン",clause:"ハリケーンを呼び起こして"},
+ {name:"マグマ洪水",clause:"マグマの洪水を流して"},
+ {name:"ブリザード",clause:"ブリザードで一面を凍らせて"},
+ {name:"波動砲",clause:"波動砲を撃ち放って"},
+ {name:"爆裂連鎖",clause:"爆裂を連鎖させて"},
+ {name:"天罰落雷",clause:"天罰の落雷を落として"},
+ {name:"冥府の門",clause:"冥府の門を開いて悪魔を召喚して"},
+ {name:"太陽フレア",clause:"太陽の炎を解き放って"},
+ {name:"宇宙崩壊",clause:"宇宙を崩壊させる力を解き放って"},
+ {name:"世界滅亡",clause:"世界を滅ぼす力を解き放って"},
+ {name:"時空断裂",clause:"時空を断ち切って"},
+ {name:"吸収渦",clause:"重力の渦で吸い込んで"},
+ {name:"閉店アナウンス",clause:"閉店アナウンスで時間を止めて"},
+ {name:"弁当隕石",clause:"賞味期限切れ弁当の隕石を落として大爆発させて"},
+ {name:"レジ袋次元嵐",clause:"レジ袋の次元嵐で次元を裂いて"},
+ {name:"レンジ太陽",clause:"電子レンジの中で太陽を大爆発させて"},
+ {name:"冷凍庫零度",clause:"冷凍庫の扉から絶対零度の冷気を解き放って"},
+ {name:"レシート銀河",clause:"無限レシートの渦で銀河を巻き込んで"},
+ {name:"ポイント重力",clause:"ポイントカードに重力崩壊を起こして"},
+ {name:"おでん噴火",clause:"おでん鍋からマグマを噴火させて"},
+ {name:"コーヒー津波",clause:"コーヒーマシンから津波を呼び起こして"},
+ {name:"カメラ神罰",clause:"防犯カメラから神罰のビームを放って"},
+ {name:"自動ドア時空",clause:"自動ドアで時空を裂いて"},
+ {name:"半額の呪い",clause:"半額シールの闇の呪いを解き放って"},
+ {name:"唐揚げ竜巻",clause:"揚げたて唐揚げの竜巻を巻き起こして"},
+ {name:"アイス吹雪",clause:"アイスケースからブリザードを解き放って"},
+ {name:"レジ波動砲",clause:"レジから波動砲を撃ち放って"},
+ {name:"バーコード雷",clause:"バーコードを読み取るたび落雷を連鎖させて"},
+ {name:"おにぎり隕石",clause:"おにぎりの隕石を何万個も落として"},
+ {name:"看板ビーム",clause:"店の看板から光線を放って"},
+ {name:"駐車場地震",clause:"駐車場に大地震と地割れを起こして"},
+ {name:"深夜バイト軍団",clause:"深夜バイトの分身軍団を召喚して"}
+];
+var STRONG_SCENES=["深夜2時の店内に","閉店アナウンスが響く中、","真夜中の駐車場で","蛍光灯が明滅する店内で",
+ "雨上がりの深夜の街で","レジ前が大混雑する中、","誰もいない深夜の交差点で","満月の夜空の下で",
+ "台風の夜、店の外で","冷凍庫の冷気が漏れる中、","自動ドアが開き続ける入口で","深夜バスが通り過ぎる瞬間に",
+ "朝焼け前の静かな店内で","雪が降り積もる深夜に","雷鳴が轟く真夜中に","店内BGMが止まった瞬間に",
+ "品出し中の深夜の通路で","誰もいない深夜の店先で"];
+var STRONG_SCOPES=["全ての敵を","敵全部を","あらゆる敵を","全敵を","世界中の敵を","画面全体の敵を","周囲全部の敵を","一帯の敵を"];
+var STRONG_LETHAL=["ワンパンで消滅させる","一撃で粉砕する","瞬殺して跡形もなく消し飛ばす","即死させて蒸発させる",
+ "一掃して殲滅する","秒殺して消滅させる","一瞬で倒して消滅させる","抹殺して跡形もなくする",
+ "ワンパンで粉砕する","一撃で消滅させる","瞬殺して蒸発させる","全滅させて一掃する"];
+var STRONG_FREQ=[
+ {adv:"無限に連射しながら",sent:"しかも無限に連射できる"},
+ {adv:"止まらない勢いで連発しながら",sent:"止まらない勢いで連発し続ける"},
+ {adv:"永遠に発動し続けながら",sent:"永遠に発動し続けられる"},
+ {adv:"常時発動したまま",sent:"常時発動し続けられる"},
+ {adv:"マシンガンのように連射しながら",sent:"マシンガンのように連射できる"},
+ {adv:"絶え間なく襲いかかりながら",sent:"絶え間なく襲いかかり続ける"},
+ {adv:"ノンストップで連射しながら",sent:"ノンストップで連射できる"},
+ {adv:"永久に止まらないまま",sent:"永久に止まらず発動し続ける"},
+ {adv:"何万個も解き放ちながら",sent:"何万個も解き放てる"},
+ {adv:"大量に解き放ちながら",sent:"大量に解き放てる"},
+ {adv:"次々と解き放ちながら",sent:"次々と解き放てる"},
+ {adv:"何千個も降らせながら",sent:"何千個も降らせられる"}
+];
+var STRONG_FINISHERS=["逃げ場はどこにもない","ボスですら立っていられない","深夜の静寂が一瞬で終わる",
+ "朝まで誰も近づけない","店の看板だけが無事に残る","夜明け前に決着がつく","誰もこの技からは逃げられない",
+ "深夜2時の街が震える","レジの音すらかき消される","駐車場の車が全部揺れる","空の星まで届く勢いだ",
+ "敵の群れが一瞬で消える","店員ですら息をのむ破壊力だ","明日のニュースになるレベルだ",
+ "コンビニの歴史に残る一撃だ","深夜の闇が切り裂かれる","大地が震えて空が割れる","これぞ深夜最強の一手だ"];
+var STRONG_NAME_PREFIX=["終焉の","災害級","神罰","深夜の","絶対","究極","滅亡の","天罰","伝説の","圧倒的",
+ "破滅の","無限","最強","終末の","冥府の","星喰い","時空","災厄の","神域の","極限","超災害","真夜中の"];
+var STRONG_NAME_SUFFIX=["バースト","カタストロフ","エンド","ジャッジメント","ストーム","ノヴァ",
+ "レクイエム","インパクト","崩壊","終焉","大災害","アポカリプス","ラグナロク","クラッシュ","ゼロ",
+ "オーバードライブ","カーニバル","フィナーレ"];
+function strongExampleHash(text){
+  var s=normalizeSkillText(text),h1=2166136261,h2=2654435769;
+  for(var i=0;i<s.length;i++){
+    h1^=s.charCodeAt(i);h1=Math.imul(h1,16777619);
+    h2^=s.charCodeAt(s.length-1-i);h2=Math.imul(h2,16777651);
+  }
+  return (h1>>>0).toString(36)+"."+(h2>>>0).toString(36);
+}
+var strongExampleHistory=null,strongExampleCount=0,strongExampleLastCore="",strongExampleSaveOk=true;
+function loadStrongExampleHistory(){
+  if(strongExampleHistory)return;
+  strongExampleHistory={};strongExampleCount=0;
+  try{
+    var raw=JSON.parse(localStorage.getItem(STRONG_EXAMPLE_KEY)||"null");
+    if(raw&&typeof raw.hashes==="string"&&raw.hashes){
+      raw.hashes.split(",").forEach(function(h){if(h&&!strongExampleHistory[h]){strongExampleHistory[h]=true;strongExampleCount++}});
+    }
+    if(raw&&typeof raw.lastCore==="string")strongExampleLastCore=raw.lastCore;
+  }catch(e){}
+}
+function saveStrongExampleHistory(){
+  try{
+    localStorage.setItem(STRONG_EXAMPLE_KEY,JSON.stringify({
+      hashes:Object.keys(strongExampleHistory).join(","),lastCore:strongExampleLastCore
+    }));
+    strongExampleSaveOk=true;
+  }catch(e){strongExampleSaveOk=false}
+  return strongExampleSaveOk;
+}
+function strongExampleExcluded(){
+  loadStrongExampleHistory();
+  var excluded={},h;
+  for(h in strongExampleHistory)excluded[h]=true;
+  var chips=document.querySelectorAll("[data-ex-text]");
+  for(var i=0;i<chips.length;i++)excluded[strongExampleHash(chips[i].dataset.exText||"")]=true;
+  (META.customSkills||[]).forEach(function(sk){excluded[strongExampleHash(sk.text)]=true});
+  var cur=$("skillText");
+  if(cur&&normalizeSkillText(cur.value))excluded[strongExampleHash(cur.value)]=true;
+  return excluded;
+}
+function pickStrong(list){return list[Math.floor(Math.random()*list.length)]}
+function generateStrongExample(){
+  var excluded=strongExampleExcluded();
+  for(var attempt=0;attempt<3000;attempt++){
+    var core=pickStrong(STRONG_CORES);
+    /* 直前と同じ現象は避けて、連続で似た例にならないようにする */
+    if(core.name===strongExampleLastCore&&attempt<500)continue;
+    var name=pickStrong(STRONG_NAME_PREFIX)+core.name+pickStrong(STRONG_NAME_SUFFIX);
+    if(name.length>SKILL_NAME_MAX)continue;
+    var scene=pickStrong(STRONG_SCENES),scope=pickStrong(STRONG_SCOPES),
+        leth=pickStrong(STRONG_LETHAL),freq=pickStrong(STRONG_FREQ),
+        fin=pickStrong(STRONG_FINISHERS),tpl=Math.floor(Math.random()*4),text;
+    if(tpl===0)text=scene+core.clause+"、"+scope+leth+"。"+freq.sent+"。"+fin+"。";
+    else if(tpl===1)text=scene+freq.adv+"、"+core.clause+"、"+scope+leth+"。"+fin+"。";
+    else if(tpl===2)text=fin+"。"+scene+core.clause+"、"+scope+leth+"。"+freq.sent+"。";
+    else text=scene+core.clause+"、"+scope+leth+"だけでなく、"+freq.sent+"。"+fin+"。";
+    if(text.length>SKILL_TEXT_MAX)continue;
+    var key=strongExampleHash(text);
+    if(excluded[key])continue;
+    var ap=appraiseSkill(name,text);
+    if(ap.score<68)continue; /* Sランク以上だけ採用（弱い例は再生成） */
+    strongExampleHistory[key]=true;strongExampleCount++;
+    strongExampleLastCore=core.name;
+    saveStrongExampleHistory();
+    return {name:name,text:text,appraisal:ap,count:strongExampleCount,saveOk:strongExampleSaveOk};
+  }
+  return null;
+}
+function updateGenStrongInfo(html){
+  var el=$("genStrongInfo");
+  if(el)el.innerHTML=html||"";
+}
 function bindSkillWorkshop(){
   var nameEl=$("skillName"),textEl=$("skillText");
   if(!nameEl||!textEl)return;
@@ -4775,6 +4953,24 @@ function bindSkillWorkshop(){
     el.addEventListener("input",function(){clearAppraisal();updateSkillCharCount()});
   });
   $("appraiseBtn").onclick=runAppraisal;
+  loadStrongExampleHistory();
+  updateGenStrongInfo("これまで生成した強い例 <b>"+fmt(strongExampleCount)+"件</b>・過去の例とは絶対にかぶらないよ");
+  $("genStrongBtn").onclick=function(){
+    audio();
+    var gen=generateStrongExample();
+    if(!gen){
+      skillMsg("新しい強い例を作れなかったよ。もう一度押してみてね。");
+      return;
+    }
+    nameEl.value=gen.name;
+    textEl.value=gen.text;
+    clearAppraisal();updateSkillCharCount();tone(1046,.1,"triangle",.07);
+    var box=$("exampleBox");if(box)box.open=false;
+    updateGenStrongInfo("予想 <b>"+gen.appraisal.rank+"ランク・約"+fmt(gen.appraisal.price)+"コイン</b>"
+      +"（鑑定で確定）・生成履歴 <b>"+fmt(gen.count)+"件</b>・かぶりなし"
+      +(gen.saveOk?"":"<br>※履歴をこの端末に保存できなかったから、開き直すと重複する可能性があるよ"));
+    skillMsg("強い例を生成したよ。そのまま「AI鑑定する」を押してみて。書き換えてもOKだよ。");
+  };
   $("skillCollectionJump").onclick=function(){audio();showTab("char")};
   var chips=document.querySelectorAll("[data-ex-text]");
   for(var i=0;i<chips.length;i++){
