@@ -9537,8 +9537,8 @@ requestAnimationFrame(loop);
 .shopTopBtns .sbtn small{display:block;font-size:9px;font-weight:800}
 .sbtn{border:2px solid rgba(255,255,255,.5);background:rgba(10,16,48,.62);color:#fff;font-weight:800;backdrop-filter:blur(4px)}
 .sbtn:active{transform:scale(.93)}
-#shopObjective{position:absolute;left:10px;top:10px;z-index:4;background:rgba(5,8,28,.72);border:1.5px solid rgba(255,255,255,.32);border-radius:99px;padding:7px 13px;font-weight:800;font-size:13px;white-space:nowrap;max-width:52vw;overflow:hidden;text-overflow:ellipsis}
-#shopHint{position:absolute;left:50%;top:66px;transform:translateX(-50%);z-index:5;background:rgba(5,8,28,.88);border:1.5px solid rgba(255,228,94,.65);border-radius:99px;padding:8px 16px;font-weight:800;font-size:13.5px;white-space:nowrap;max-width:92%;overflow:hidden;text-overflow:ellipsis}
+#shopObjective{position:absolute;left:10px;top:10px;z-index:4;background:rgba(5,8,28,.78);border:1.5px solid rgba(255,255,255,.32);border-radius:16px;padding:7px 13px;font-weight:800;font-size:13px;line-height:1.3;max-width:min(640px,64vw)}
+#shopHint{position:absolute;left:50%;top:66px;transform:translateX(-50%);z-index:5;background:rgba(5,8,28,.9);border:1.5px solid rgba(255,228,94,.65);border-radius:16px;padding:8px 16px;font-weight:800;font-size:13.5px;line-height:1.35;text-align:center;max-width:min(680px,92%)}
 #shopHint[hidden]{display:none}
 #shopJumpBtn{position:absolute;right:16px;bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:4;width:84px;height:84px;border-radius:50%;border:2.5px solid rgba(255,255,255,.75);background:rgba(255,255,255,.28);color:#fff;font-size:36px;font-weight:800;backdrop-filter:blur(3px);box-shadow:0 6px 18px rgba(0,0,0,.35)}
 #shopJumpBtn:active{transform:scale(.92);background:rgba(255,255,255,.45)}
@@ -9564,6 +9564,7 @@ requestAnimationFrame(loop);
 .bitem small{display:block;color:#ffe45e;font-size:10.5px}
 .bitem.on{border-color:#ffe45e;background:rgba(255,228,94,.18)}
 .bitem:disabled{opacity:.4}
+.bitem.lack{opacity:.62}.bitem.lack small{color:#ff9db0}
 .shopSheet{position:absolute;inset:0;z-index:6;display:flex;align-items:flex-end;justify-content:center;background:rgba(4,6,24,.55);pointer-events:auto}
 .shopSheet[hidden]{display:none}
 .sheetIn{width:min(560px,100%);max-height:84%;overflow-y:auto;-webkit-overflow-scrolling:touch;background:linear-gradient(180deg,#1e2a6e,#0d1438);border:2px solid rgba(255,255,255,.28);border-bottom:0;border-radius:22px 22px 0 0;padding:16px 16px calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
@@ -9577,6 +9578,7 @@ requestAnimationFrame(loop);
 .sbuy{border:0;border-radius:12px;padding:12px 14px;min-height:48px;font-weight:800;background:linear-gradient(180deg,#ffe45e,#ffb03d);color:#4a2a00;box-shadow:0 3px 0 #b96f00;white-space:nowrap;font-size:13.5px}
 .sbuy:active{transform:translateY(2px);box-shadow:0 1px 0 #b96f00}
 .sbuy:disabled{opacity:.45}
+.srow p.reason{color:#ffd7de}.srow p.reason.ok{color:#7CFC9B}
 .priceCtl{display:flex;align-items:center;gap:6px}
 .priceCtl button{width:44px;height:44px;border-radius:12px;border:1.5px solid rgba(255,255,255,.35);background:rgba(255,255,255,.1);color:#fff;font-weight:800;font-size:17px}
 .priceCtl b{min-width:52px;text-align:center;font-variant-numeric:tabular-nums}
@@ -9652,7 +9654,7 @@ requestAnimationFrame(loop);
   .gcard{min-height:96px;padding:9px 11px 8px}
   .gcard.wide{grid-column:span 2;min-height:96px}
   .gcard .gic{font-size:26px}.gcard.wide .gic{font-size:30px}
-  #shopObjective{top:6px;font-size:12px;padding:6px 11px;max-width:44vw}
+  #shopObjective{top:6px;font-size:12px;padding:6px 11px;max-width:58vw}
   .shopTopBtns{top:6px;gap:6px}
   .shopTopBtns .sbtn{width:46px;height:46px;font-size:18px}
   #shopHint{top:56px;font-size:12.5px;padding:6px 13px}
@@ -9691,8 +9693,8 @@ requestAnimationFrame(loop);
         <span class="new">目玉！3D</span>
         <span class="gic">🏪</span>
         <h3>ぼくの店づくり 3D</h3>
-        <p>空き地から全部いちから。建てて、運んで、作って、売って、店を大きくしよう。（スマホを横にしてね）</p>
-        <span class="gbest"><span class="tag" id="best-shop">まだ開店してない</span><span class="play">▶ あそぶ</span></span>
+        <p>お店は建ててあるよ。開店してすぐ経営！運んで、作って、売って、店を大きくしよう。（スマホを横にしてね）</p>
+        <span class="gbest"><span class="tag" id="best-shop">開店準備OK</span><span class="play">▶ あそぶ</span></span>
       </button>
       <button class="gcard wide gc-surv" data-game="survival">
         <span class="gic">🌙</span>
@@ -9833,11 +9835,11 @@ requestAnimationFrame(loop);
 
 <div class="gscreen" id="gs-shop" hidden>
   <div class="gtop"><button class="gback" data-back>‹ ハブ</button>
-    <div class="gname">ぼくの店づくり 3D<small>建てて・運んで・作って・売る</small></div>
+    <div class="gname">ぼくの店づくり 3D<small>運んで・作って・売って・広げる</small></div>
     <div class="gstat"><span id="shopTopMoney">¥0</span><small id="shopTopPop">人気 ☆0</small></div></div>
   <div class="gwrap" id="shopWrap">
     <div id="shopUI">
-      <div id="shopObjective">🟩 パッドに立って建てよう</div>
+      <div id="shopObjective">🏪 開店中！お客さんが来るよ</div>
       <div id="shopHint" hidden></div>
       <div class="shopTopBtns">
         <button class="sbtn" id="shopBuildBtn" aria-label="自由に建築">🔨<small>建築</small></button>
@@ -9935,8 +9937,8 @@ function refreshHub(){
     }
   }catch(e){}
   if(hub.shop&&hub.shop.started){
-    $("best-shop").textContent="店のお金 ¥"+fmtN(hub.shop.money||0)+"・人気 ☆"+(hub.shop.pop||0);
-  }else $("best-shop").textContent="まだ開店してない";
+    $("best-shop").textContent="店のお金 ¥"+fmtN(hub.shop.money||0)+"・人気 ☆"+Math.floor((hub.shop.pop||0)/20);
+  }else $("best-shop").textContent="開店準備OK";
 }
 
 /* ---------- 画面きりかえ ---------- */
@@ -11551,8 +11553,9 @@ var BOWL=(function(){
 games.bowl=BOWL;
 
 /* ============================================================
-   ぼくの店づくり 3D（Roblox風・全部いちから）
-   空き地に建てて、倉庫から運んで、作業台で作って、棚に並べて売る。
+   ぼくの店づくり 3D（Roblox風）
+   店舗・棚・レジ・作業台・冷蔵庫・看板は最初から建っていて商品も並んでいる。
+   倉庫から運んで、作業台で作って、棚に並べて売り、パッド／建築で広げる。
    セーブはハブ専用キー（ローカル）。コイン両替で共通コインにもなる。
    ============================================================ */
 var SHOP=(function(){
@@ -11577,7 +11580,7 @@ var SHOP=(function(){
   var RECIPES=[
     {id:"onigiri",need:{rice:1,nori:1},unlock:0},
     {id:"drink",need:{milk:1,fruit:1},unlock:0},
-    {id:"bread",need:{flour:1,egg:1},unlock:400},
+    {id:"bread",need:{flour:1,egg:1},unlock:0},
     {id:"bento",need:{rice:1,meat:1,veg:1},unlock:800},
     {id:"ramen",need:{flour:1,meat:1,egg:1},unlock:1200},
     {id:"cake",need:{flour:1,egg:1,milk:1,fruit:1},unlock:1800},
@@ -11597,17 +11600,149 @@ var SHOP=(function(){
   };
   /* ---------- 状態 ---------- */
   var S=null;
+  var itemSeq=0;
+  function makeItem(type,gx,gz,prod,stock){
+    return {id:"i"+Date.now()+"_"+(++itemSeq)+"_"+Math.floor(Math.random()*99999),
+      type:type,gx:gx,gz:gz,rot:0,stock:stock||0,prod:prod||null};
+  }
+  /* 最初から建っているお店の配置（棚・パン棚・冷蔵庫・作業台・レジ・看板） */
+  function initialSpecs(size){
+    var mid=Math.floor(size/2),right=size-2,front=size-2,midRow=mid;
+    return [
+      {type:"shelf",gx:1,gz:1,prod:"onigiri",stock:6},
+      {type:"shelf",gx:mid,gz:1,prod:"bread",stock:6},
+      {type:"fridge",gx:right,gz:1,prod:"drink",stock:8},
+      {type:"bench",gx:1,gz:midRow},
+      {type:"shelf",gx:right,gz:midRow},
+      {type:"table",gx:1,gz:front},
+      {type:"register",gx:Math.min(size-2,mid+1),gz:front},
+      {type:"sign",gx:0,gz:size-1},
+      {type:"plant",gx:size-1,gz:size-1}
+    ];
+  }
   function defaultShop(){
     var prices={};for(var p in PRODUCTS)prices[p]=PRODUCTS[p].base;
-    return {started:true,money:1000,pop:0,items:[],prices:prices,recipes:["onigiri","drink"],
-      staff:{carrier:0,cashier:0},up:{carry:0,speed:0,plot:0},ingredients:{},sales:0,earned:0};
+    return {started:true,initialStoreV:1,money:1000,pop:10,
+      items:initialSpecs(7).map(function(sp){return makeItem(sp.type,sp.gx,sp.gz,sp.prod,sp.stock)}),
+      prices:prices,recipes:["onigiri","drink","bread"],
+      staff:{carrier:0,cashier:0},up:{carry:0,speed:0,plot:0},
+      ingredients:{rice:2,nori:2,milk:2,fruit:2,flour:2,egg:2},sales:0,earned:0};
+  }
+  function shelfCap(it){return it.type==="fridge"?20:12}
+  /* 空っぽの棚は前の商品を覚えていても別の商品（パン等）を並べ直せる */
+  function canStock(it,prod){
+    return (it.type==="shelf"||it.type==="fridge")&&it.stock<shelfCap(it)&&
+      (!it.prod||it.prod===prod||it.stock===0);
+  }
+  function hasCompatibleShelf(prod){return S.items.some(function(it){return canStock(it,prod)})}
+  function cellFreeData(gx,gz){
+    return !S.items.some(function(it){return it.gx===gx&&it.gz===gz&&it.type!=="floor"});
+  }
+  function addInitialItem(sp){
+    var size=plotSize(),gx=sp.gx,gz=sp.gz;
+    if(gx<0||gz<0||gx>=size||gz>=size||!cellFreeData(gx,gz)){
+      var found=null;
+      for(var z=0;z<size&&!found;z++)for(var x=0;x<size;x++){
+        if(cellFreeData(x,z)){found={gx:x,gz:z};break}
+      }
+      if(!found)return null;
+      gx=found.gx;gz=found.gz;
+    }
+    var item=makeItem(sp.type,gx,gz,sp.prod,sp.stock);
+    S.items.push(item);
+    return item;
+  }
+  /* 既存セーブにも初期店舗を一度だけ無料で付与する（所持金・進捗は減らさない。
+     すでに建てた家具はそのまま、足りない基本設備だけ空きマスに足す） */
+  function ensureInitialStore(){
+    ["onigiri","drink","bread"].forEach(function(r){
+      if(S.recipes.indexOf(r)<0)S.recipes.push(r);
+    });
+    if(S.initialStoreV===1)return;
+    var specs=initialSpecs(plotSize());
+    var byType=function(t){return specs.filter(function(sp){return sp.type===t})};
+    var count=function(t){return S.items.filter(function(it){return it.type===t}).length};
+    var shelfLike=count("shelf")+count("fridge");
+    if(shelfLike<1)addInitialItem(byType("shelf")[0]);
+    if(!hasCompatibleShelf("bread")){
+      var empty=S.items.filter(function(it){
+        return (it.type==="shelf"||it.type==="fridge")&&it.stock===0;
+      })[0];
+      if(empty){empty.prod="bread";empty.stock=6}
+      else addInitialItem(byType("shelf")[1]);
+    }
+    if(count("fridge")<1)addInitialItem(byType("fridge")[0]);
+    if(count("bench")<1)addInitialItem(byType("bench")[0]);
+    if(count("register")<1)addInitialItem(byType("register")[0]);
+    if(count("sign")<1)addInitialItem(byType("sign")[0]);
+    if(S.items.length<6){
+      addInitialItem(byType("shelf")[2]);
+      addInitialItem(byType("table")[0]);
+      addInitialItem(byType("plant")[0]);
+    }
+    /* 何も並んでいなければ、すぐ売れるよう初期在庫を入れる */
+    var stocked=S.items.some(function(it){
+      return (it.type==="shelf"||it.type==="fridge")&&it.prod&&it.stock>0;
+    });
+    if(!stocked){
+      var fills=[["bread",6],["onigiri",6],["drink",8]],fi=0;
+      S.items.forEach(function(it){
+        if(fi<fills.length&&(it.type==="shelf"||it.type==="fridge")&&it.stock===0){
+          it.prod=fills[fi][0];it.stock=fills[fi][1];fi++;
+        }
+      });
+    }
+    var starter={rice:2,nori:2,milk:2,fruit:2,flour:2,egg:2};
+    for(var ing in starter){
+      S.ingredients[ing]=Math.max(S.ingredients[ing]||0,starter[ing]);
+    }
+    S.pop=Math.max(S.pop||0,10);
+    S.initialStoreV=1;
   }
   function loadState(){
     if(hub.shop&&hub.shop.started){
       S=hub.shop;
       var d=defaultShop();
+      var hadInitialStoreV=S.initialStoreV;
       for(var k in d)if(S[k]===undefined)S[k]=d[k];
-      for(var p in PRODUCTS)if(!S.prices[p])S.prices[p]=PRODUCTS[p].base;
+      /* 旧セーブに初期店舗フラグだけ先に付くと付与が止まるので、無かったら消す */
+      if(hadInitialStoreV===undefined)delete S.initialStoreV;
+      if(!Array.isArray(S.items))S.items=[];
+      if(!Array.isArray(S.recipes))S.recipes=[];
+      if(!S.prices||typeof S.prices!=="object")S.prices={};
+      if(!S.ingredients||typeof S.ingredients!=="object")S.ingredients={};
+      if(!S.staff||typeof S.staff!=="object")S.staff={carrier:0,cashier:0};
+      if(!S.up||typeof S.up!=="object")S.up={carry:0,speed:0,plot:0};
+      ["carrier","cashier"].forEach(function(k){
+        if(!(S.staff[k]>=0))S.staff[k]=0;
+      });
+      ["carry","speed","plot"].forEach(function(k){
+        if(!(S.up[k]>=0))S.up[k]=0;
+      });
+      S.up.plot=Math.min(2,Math.floor(S.up.plot));
+      ["money","pop","sales","earned"].forEach(function(k){
+        if(typeof S[k]!=="number"||!isFinite(S[k]))S[k]=d[k];
+      });
+      S.items=S.items.filter(function(it){
+        return it&&FURN[it.type]&&isFinite(it.gx)&&isFinite(it.gz);
+      });
+      S.items.forEach(function(it){
+        it.gx=Math.floor(it.gx);it.gz=Math.floor(it.gz);
+        it.rot=((Math.floor(it.rot)||0)%4+4)%4;
+        it.stock=Math.max(0,Math.floor(it.stock)||0);
+        if(!PRODUCTS[it.prod])it.prod=null;
+        if(!it.id)it.id=makeItem(it.type,it.gx,it.gz).id;
+      });
+      S.recipes=S.recipes.filter(function(r){return !!PRODUCTS[r]});
+      for(var ing2 in S.ingredients){
+        if(!INGS[ing2]||!(S.ingredients[ing2]>0))delete S.ingredients[ing2];
+        else S.ingredients[ing2]=Math.floor(S.ingredients[ing2]);
+      }
+      for(var p in PRODUCTS){
+        if(!(S.prices[p]>0)||!isFinite(S.prices[p]))S.prices[p]=PRODUCTS[p].base;
+      }
+      ensureInitialStore();
+      hub.shop=S;saveHub();
     }else{
       S=defaultShop();
       hub.shop=S;saveHub();
@@ -11627,13 +11762,14 @@ var SHOP=(function(){
     $("shopTopMoney").textContent="¥"+fmtN(S.money);
     $("shopTopPop").textContent="人気 ☆"+Math.floor(S.pop/20)+"・売上 "+fmtN(S.sales)+"個";
     if(typeof refreshPadAfford==="function")refreshPadAfford();
+    if(buildMode&&typeof renderBuildBar==="function")renderBuildBar();
   }
   /* ---------- three 基本 ---------- */
   var player,customers=[],staffs=[],boxes=[],itemMeshes={},ghost=null,particles=[];
   var camYaw=0,camPitch=.4,camDist=8.4,camDistCur=8.4,camFocus=null;
   var buildMode=false,buildSel="shelf",buildRot=0,buildCell=null,buildFollow=true;
   var joy={x:0,y:0,active:false,id:null,ox:0,oy:0},keys={},carry=[],actionNow=null;
-  var spawnBoxT=0,spawnCustT=3,cashierT=0,elapsed=0;
+  var spawnBoxT=0,spawnCustT=1,cashierT=0,elapsed=0,seededBoxes=false;
   var autoT=0,checkoutT=0,objectiveT=0,toastTimer=null;
   var pads=[],padGroup=null,padStandKey=null,padStandT=0,padLock=false;
   var palletPos=new THREE.Vector3(-11.5,0,-2);
@@ -11668,7 +11804,21 @@ var SHOP=(function(){
     g.fillText("¥"+fmtN(price),262,118);
     var tex=new THREE.CanvasTexture(cv);tex.colorSpace=THREE.SRGBColorSpace;
     var sp=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,transparent:true,depthWrite:false}));
-    sp.scale.set(3.4,1.36,1);
+    sp.scale.set(2.9,1.16,1);
+    return sp;
+  }
+  function wideTextSprite(text,w,h){
+    var cv=document.createElement("canvas");cv.width=720;cv.height=180;
+    var g=cv.getContext("2d");
+    g.fillStyle="rgba(255,243,224,.97)";
+    g.beginPath();g.roundRect(8,8,704,164,36);g.fill();
+    g.lineWidth=10;g.strokeStyle="#ff4d7e";g.stroke();
+    g.fillStyle="#26305e";g.font="800 82px sans-serif";
+    g.textAlign="center";g.textBaseline="middle";
+    g.fillText(text,360,96);
+    var tex=new THREE.CanvasTexture(cv);tex.colorSpace=THREE.SRGBColorSpace;
+    var sp=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,transparent:true,depthWrite:false}));
+    sp.scale.set(w||6,h||1.5,1);
     return sp;
   }
   function makeAvatar(shirt,pants,skin,hair){
@@ -11782,6 +11932,67 @@ var SHOP=(function(){
     itemMeshes[item.id]=g;
     refreshStockVisual(item);
   }
+  /* 最初から建っている店舗の建物（壁・入口・看板・ひさし・透ける屋根）。
+     敷地の外側に建てるので、既存家具とは重ならない。正面中央と西側ドアが入口。 */
+  function buildStoreShell(pg,size){
+    var edge=size*CELL/2,w=size*CELL+1.25;
+    function glass(bw,bh,bd,x,y,z,op){
+      var m=new THREE.Mesh(new THREE.BoxGeometry(bw,bh,bd),
+        new THREE.MeshStandardMaterial({color:0x9fd8ff,roughness:.18,metalness:.05,
+          transparent:true,opacity:op==null?.34:op,depthWrite:false}));
+      m.position.set(x,y,z);pg.add(m);return m;
+    }
+    /* 床スラブと入口マット */
+    var slab=box(w,.2,w,0xe8dcc4,0,-.13,0,pg);slab.castShadow=false;
+    var matIn=box(5.4,.05,1.7,0xff4d7e,0,.025,edge+.55,pg);matIn.castShadow=false;
+    /* 奥の壁 */
+    box(w,3.15,.36,0xfff1d6,0,1.57,-edge-.48,pg);
+    box(w,.34,.46,0xff8a3d,0,3.28,-edge-.48,pg);
+    [-.32,0,.32].forEach(function(f){
+      glass(2.5,1.15,.08,f*w,2.25,-edge-.68,.5);
+    });
+    /* 東の壁 */
+    box(.36,3.15,w,0xfff1d6,edge+.48,1.57,0,pg);
+    box(.46,.34,w,0xff8a3d,edge+.48,3.28,0,pg);
+    [-.28,.12].forEach(function(f){
+      glass(.08,1.15,2.5,edge+.68,2.25,f*w,.5);
+    });
+    /* 西の壁（倉庫へ出られるドアのすき間つき） */
+    var z0=-edge-.62,z1=edge+.62,gap0=1.05,gap1=3.15;
+    box(.36,3.15,gap0-z0,0xfff1d6,-edge-.48,1.57,(z0+gap0)/2,pg);
+    box(.36,3.15,z1-gap1,0xfff1d6,-edge-.48,1.57,(gap1+z1)/2,pg);
+    box(.44,.5,gap1-gap0,0xff8a3d,-edge-.48,2.95,(gap0+gap1)/2,pg);
+    box(.46,.34,w,0xff8a3d,-edge-.48,3.28,0,pg);
+    var doorSp=textSprite("🚪",.8);doorSp.position.set(-edge-.85,2.45,(gap0+gap1)/2);pg.add(doorSp);
+    /* 正面：柱・ガラス・入口（中央は開いている） */
+    [-1,1].forEach(function(sgn){
+      box(.5,3.55,.5,0xff8a3d,sgn*(edge+.48),1.77,edge+.48,pg);
+      var gw=edge-2.15;
+      glass(gw,2.72,.12,sgn*(2.62+gw/2),1.42,edge+.48,.3);
+      box(gw,.24,.24,0x3b6ea5,sgn*(2.62+gw/2),2.86,edge+.48,pg);
+      box(gw,.3,.24,0x3b6ea5,sgn*(2.62+gw/2),.15,edge+.48,pg);
+    });
+    /* 正面の梁と大きな看板 */
+    box(w,.82,.48,0xff4d7e,0,3.42,edge+.48,pg);
+    var sign=wideTextSprite("ぼくの店",6.4,1.6);
+    sign.position.set(0,3.48,edge+1.05);pg.add(sign);
+    /* しましまのひさし */
+    var segN=10,segW=w/segN;
+    for(var i=0;i<segN;i++){
+      var aw=box(segW+.03,.14,1.75,i%2?0xffffff:0xff5c7a,
+        -w/2+segW*(i+.5),2.92,edge+1.28,pg);
+      aw.rotation.x=-.34;
+    }
+    /* 中が見える透けた屋根と照明 */
+    var roof=glass(w,.1,w,0,3.68,0,.15);roof.castShadow=false;
+    box(w,.18,.3,0xff8a3d,0,3.62,-edge-.48,pg);
+    [-.3,0,.3].forEach(function(fx){
+      [-.28,.18].forEach(function(fz){
+        var lamp=box(1.5,.09,.42,0xfff6c9,fx*w,3.34,fz*w,pg);
+        lamp.castShadow=false;
+      });
+    });
+  }
   function rebuildPlot(){
     /* 敷地の床 */
     if(scene.userData.plotG)scene.remove(scene.userData.plotG);
@@ -11796,6 +12007,7 @@ var SHOP=(function(){
     box(size*CELL+.3,.22,.3,0xff8a3d,0,.02,edge+.1,pg);
     box(.3,.22,size*CELL+.3,0xff8a3d,-edge-.1,.02,0,pg);
     box(.3,.22,size*CELL+.3,0xff8a3d,edge+.1,.02,0,pg);
+    buildStoreShell(pg,size);
     scene.add(pg);scene.userData.plotG=pg;
     if(padGroup)buildPads();
     /* 家具を置き直す */
@@ -11862,7 +12074,7 @@ var SHOP=(function(){
     /* プレイヤー */
     var av=makeAvatar(0x12b5a5,0x2a3a9e,0xffd9b3,0x3a2a1a);
     scene.add(av.g);
-    player={av:av,pos:new THREE.Vector3(0,0,10.4),vy:0,y:0,face:Math.PI};
+    player={av:av,pos:new THREE.Vector3(1.8,0,plotSize()*CELL/2+4.2),vy:0,y:0,face:Math.PI};
     av.g.position.copy(player.pos);av.g.rotation.y=Math.PI;
     camFocus=player.pos.clone();
     rebuildPlot();
@@ -11894,18 +12106,33 @@ var SHOP=(function(){
     var sp=textSprite(icon,.72);sp.position.set(0,1.12,0);g.add(sp);
     return g;
   }
-  function spawnBox(){
+  function spawnBox(forceKind,forceId){
     var palletBoxes=boxes.filter(function(b){return b.state==="pallet"});
     if(palletBoxes.length>=6)return;
-    var kind,id;
-    if(Math.random()<.34){kind="prod";id=choice(["onigiri","drink","bread"])}
-    else{
-      kind="ing";
-      var pool=["rice","nori","egg","milk","fruit","flour"];
-      if(S.recipes.indexOf("bento")>=0)pool.push("meat","veg","meat");
-      if(S.recipes.indexOf("sushi")>=0)pool.push("fish","fish");
-      if(S.recipes.indexOf("ramen")>=0)pool.push("meat");
-      id=choice(pool);
+    var kind=forceKind,id=forceId;
+    if(!kind){
+      if(Math.random()<.34){
+        kind="prod";
+        id=choice(["onigiri","drink","bread"].filter(function(r){
+          return S.recipes.indexOf(r)>=0;
+        }));
+      }else{
+        kind="ing";
+        /* 解放済みレシピの材料だけを出す。足りない材料（小麦・卵など）は多めに出して
+           「材料が来なくてパンが作れない」を防ぐ */
+        var pool=[];
+        RECIPES.forEach(function(r){
+          if(S.recipes.indexOf(r.id)<0)return;
+          Object.keys(r.need).forEach(function(k){
+            var have=(S.ingredients[k]||0)+boxes.filter(function(b){
+              return b.kind==="ing"&&b.id===k&&b.state!=="staff";
+            }).length;
+            pool.push(k);
+            if(have<2)pool.push(k,k);
+          });
+        });
+        id=choice(pool.length?pool:["flour","egg"]);
+      }
     }
     var idx=palletBoxes.length;
     var mesh=boxMesh(kind,id);
@@ -11939,6 +12166,32 @@ var SHOP=(function(){
     });
   }
   function registers(){return S.items.filter(function(it){return it.type==="register"})}
+  function storeEdge(){return plotSize()*CELL/2}
+  function insideStore(pos){
+    var e=storeEdge();
+    return Math.abs(pos.x)<e+.48&&pos.z<e+.48&&pos.z>-e-.48;
+  }
+  function entranceWay(from,to){
+    var e=storeEdge(),x=clamp(from.x,-2,2);
+    if(insideStore(from)===insideStore(to))return [to];
+    if(from.x<-e&&insideStore(to)){
+      return [new THREE.Vector3(-e-1.7,0,2.1),new THREE.Vector3(-e+1.3,0,2.1),to];
+    }
+    if(insideStore(from)&&to.x<-e){
+      return [new THREE.Vector3(-e+1.3,0,2.1),new THREE.Vector3(-e-1.7,0,2.1),to];
+    }
+    if(insideStore(from)){
+      return [new THREE.Vector3(x,0,e-1.2),new THREE.Vector3(x,0,e+2.1),to];
+    }
+    return [new THREE.Vector3(x,0,e+2.1),new THREE.Vector3(x,0,e-1.2),to];
+  }
+  function leaveWay(pos){
+    var e=storeEdge(),x=clamp(pos.x,-2,2);
+    var way=[];
+    if(insideStore(pos))way.push(new THREE.Vector3(x,0,e-1.2),new THREE.Vector3(x,0,e+2.1));
+    way.push(new THREE.Vector3(pos.x+rand(-8,8),0,13.2));
+    return way;
+  }
   function spawnCustomer(){
     if(customers.length>=14)return;
     var av=makeAvatar(choice(CUST_COLORS),choice(CUST_COLORS),choice([0xffd9b3,0xffe3c2,0xc98a5e]),choice([0x22262e,0x6b3a1a,0xd8b25a,0xff5c7a]));
@@ -11950,10 +12203,10 @@ var SHOP=(function(){
     if(shelves.length&&registers().length){
       var sh=choice(shelves);
       cust.shelf=sh;cust.prod=sh.prod;
-      cust.way=[new THREE.Vector3(cust.pos.x,0,8.6),frontOf(sh)];
+      cust.way=entranceWay(cust.pos,frontOf(sh));
       cust.state="toShelf";
     }else{
-      cust.way=[new THREE.Vector3(rand(-4,4),0,8.2)];
+      cust.way=[new THREE.Vector3(rand(-2,2),0,storeEdge()+2.3)];
       cust.state="look";
       cust.wait=rand(2,3.4);
     }
@@ -11986,7 +12239,7 @@ var SHOP=(function(){
     burst3(cust.pos.clone().add(new THREE.Vector3(0,2.2,0)),0xff8ab5,8);
     sTone(1180,.1,"square",.05);sTone(1560,.16,"square",.05,null,.07);
     cust.state="leave";
-    cust.way=[new THREE.Vector3(cust.pos.x,0,9),new THREE.Vector3(cust.pos.x+rand(-8,8),0,13.2)];
+    cust.way=leaveWay(cust.pos);
     saveShop();
   }
   function burst3(pos,color,n){
@@ -12010,7 +12263,7 @@ var SHOP=(function(){
             var ratio=S.prices[c.prod]/PRODUCTS[c.prod].base;
             if(ratio>1.9&&Math.random()<.55){
               S.pop=clamp(S.pop-.5,0,100);
-              c.state="leave";c.way=[new THREE.Vector3(c.pos.x,0,9),new THREE.Vector3(c.pos.x+rand(-8,8),0,13.2)];
+              c.state="leave";c.way=leaveWay(c.pos);
               burst3(c.pos.clone().add(new THREE.Vector3(0,2.4,0)),0x9aa3b8,6);
             }else{
               sh.stock--;refreshStockVisual(sh);saveShop();
@@ -12020,7 +12273,7 @@ var SHOP=(function(){
               c.state="toQueue";
             }
           }else{
-            c.state="leave";c.way=[new THREE.Vector3(c.pos.x,0,9),new THREE.Vector3(c.pos.x+rand(-8,8),0,13.2)];
+            c.state="leave";c.way=leaveWay(c.pos);
           }
         }
       }else if(c.state==="toQueue"||c.state==="queue"){
@@ -12030,7 +12283,7 @@ var SHOP=(function(){
         c.patience-=dt;
         if(c.patience<=0){
           S.pop=clamp(S.pop-1.2,0,100);
-          c.state="leave";c.way=[new THREE.Vector3(c.pos.x,0,9),new THREE.Vector3(c.pos.x+rand(-8,8),0,13.2)];
+          c.state="leave";c.way=leaveWay(c.pos);
           burst3(c.pos.clone().add(new THREE.Vector3(0,2.4,0)),0xff5c7a,8);
           saveShop();
         }
@@ -12040,7 +12293,7 @@ var SHOP=(function(){
           idlePose(c.av,t,false);c.wait-=dt;
           if(c.wait<=0){
             S.pop=clamp(S.pop-.25,0,100);
-            c.state="leave";c.way=[new THREE.Vector3(c.pos.x+rand(-8,8),0,13.2)];
+            c.state="leave";c.way=leaveWay(c.pos);
           }
         }
       }else if(c.state==="leave"){
@@ -12048,6 +12301,17 @@ var SHOP=(function(){
         else{scene.remove(c.av.g);customers.splice(i,1)}
       }
     }
+  }
+  function moveAlong(ent,dt,speed,target,key){
+    if(ent.routeKey!==key){
+      ent.routeKey=key;
+      ent.way=entranceWay(ent.pos,target);
+    }
+    if(ent.way&&ent.way.length>1){
+      if(moveToward(ent,ent.way[0],dt,speed))ent.way.shift();
+      return false;
+    }
+    return moveToward(ent,target,dt,speed);
   }
   /* ---------- 店員AI ---------- */
   function updateStaff(dt,t){
@@ -12073,8 +12337,8 @@ var SHOP=(function(){
       }else if(st.state==="toBox"){
         if(!st.box||st.box.state!=="pallet"){st.state="idle";st.wait=.4;return}
         var bp=st.box.mesh.position.clone();bp.y=0;
-        if(moveToward(st,bp,dt,3.6)){
-          st.box.state="staff";
+        if(moveAlong(st,dt,3.6,bp,"box:"+bp.x.toFixed(1)+","+bp.z.toFixed(1))){
+          st.box.state="staff";st.routeKey=null;
           st.av.g.add(st.box.mesh);
           st.box.mesh.position.set(0,.92,.78);
           st.state="deliver";
@@ -12082,13 +12346,10 @@ var SHOP=(function(){
       }else if(st.state==="deliver"){
         var b=st.box,dest=null,act=null;
         if(b.kind==="prod"){
-          var sh=S.items.filter(function(it){
-            return (it.type==="shelf"||it.type==="fridge")&&(!it.prod||it.prod===b.id)&&
-              it.stock<(it.type==="fridge"?20:12);
-          })[0];
+          var sh=S.items.filter(function(it){return canStock(it,b.id)})[0];
           if(sh){dest=frontOf(sh);act=function(){
             if(!sh.prod)sh.prod=b.id;
-            sh.stock=Math.min(sh.type==="fridge"?20:12,sh.stock+1);
+            sh.stock=Math.min(shelfCap(sh),sh.stock+1);
             refreshStockVisual(sh);saveShop();
           }}
         }else{
@@ -12102,10 +12363,10 @@ var SHOP=(function(){
           act=function(){b.state="ground";scene.add(b.mesh);b.mesh.position.set(palletPos.x+2.6,0,palletPos.z+rand(-1,1))};
         }
         st.carryProd=true;
-        if(moveToward(st,dest,dt,3.6)){
+        if(moveAlong(st,dt,3.6,dest,"deliver:"+b.kind+":"+b.id+":"+dest.x.toFixed(1)+","+dest.z.toFixed(1))){
           if(act)act();
           if(b.state==="staff"){scene.remove(b.mesh);boxes.splice(boxes.indexOf(b),1)}
-          st.box=null;st.carryProd=false;st.state="idle";st.wait=.3;
+          st.box=null;st.carryProd=false;st.state="idle";st.wait=.3;st.routeKey=null;
         }
       }
     });
@@ -12123,7 +12384,7 @@ var SHOP=(function(){
   function collide(pos){
     var edge=plotSize()*CELL/2;
     pos.x=clamp(pos.x,-16.5,edge+3.4);
-    pos.z=clamp(pos.z,-edge-2.6,edge+3.7);
+    pos.z=clamp(pos.z,-edge-2.6,edge+5.2);
     S.items.forEach(function(it){
       if(it.type==="floor")return;
       var cx=cellToWorld(it.gx),cz=cellToWorld(it.gz);
@@ -12136,6 +12397,19 @@ var SHOP=(function(){
         else pos.z=cz+Math.sign(dz||1)*(hd+.42);
       }
     });
+    /* 店舗の壁（正面中央の入口と西側ドアは通れる） */
+    var se=storeEdge(),wx=se+.48,wz=se+.48;
+    if(pos.z<wz+.2&&pos.z>-wz-.2&&!(pos.x<0&&pos.z>1.05&&pos.z<3.15)){
+      if(Math.abs(Math.abs(pos.x)-wx)<.44){
+        pos.x=Math.sign(pos.x||1)*(wx+(Math.abs(pos.x)>wx?.44:-.44));
+      }
+    }
+    if(Math.abs(pos.x)<wx+.2&&Math.abs(pos.z+wz)<.44){
+      pos.z=-wz+(pos.z>-wz?.44:-.44);
+    }
+    if(Math.abs(pos.x)>2.62&&Math.abs(pos.x)<wx+.2&&Math.abs(pos.z-wz)<.44){
+      pos.z=wz+(pos.z>wz?.44:-.44);
+    }
     /* 倉庫 */
     if(pos.x<-11.4&&pos.z>-6.2&&pos.z<2.2)pos.x=-11.4;
   }
@@ -12209,23 +12483,24 @@ var SHOP=(function(){
       autoHint();
       return;
     }
-    /* 棚に近づくと自動で並べる */
-    var prodBox=carry.filter(function(b){return b.kind==="prod"})[0];
-    if(prodBox){
-      var shelf=null,bd=3.7;
+    /* 棚に近づくと自動で並べる（持っている商品のうち、近くの棚に合うものから。
+       空っぽの棚は前の商品と違っても並べ直せる） */
+    var prodBox=null,shelf=null,bd=3.7;
+    carry.forEach(function(b){
+      if(b.kind!=="prod")return;
       S.items.forEach(function(it){
-        if(it.type!=="shelf"&&it.type!=="fridge")return;
-        if(it.prod&&it.prod!==prodBox.id)return;
-        if(it.stock>=(it.type==="fridge"?20:12))return;
+        if(!canStock(it,b.id))return;
         var d=Math.hypot(p.x-cellToWorld(it.gx),p.z-cellToWorld(it.gz));
-        if(d<bd){bd=d;shelf=it}
+        if(d<bd){bd=d;shelf=it;prodBox=b}
       });
+    });
+    if(prodBox&&shelf){
       if(shelf){
         var m=0;
         carry.slice().forEach(function(b){
           if(b.kind!=="prod"||b.id!==prodBox.id)return;
-          if(shelf.stock>=(shelf.type==="fridge"?20:12))return;
-          if(!shelf.prod)shelf.prod=prodBox.id;
+          if(shelf.stock>=shelfCap(shelf))return;
+          if(!shelf.prod||shelf.stock===0)shelf.prod=prodBox.id;
           shelf.stock++;m++;
           scene.remove(b.mesh);boxes.splice(boxes.indexOf(b),1);
           carry.splice(carry.indexOf(b),1);
@@ -12278,13 +12553,26 @@ var SHOP=(function(){
     var hasBench=S.items.some(function(i){return i.type==="bench"});
     var queueHead=customers.filter(function(c){return c.state==="queue"})[0];
     var text;
-    if(!hasShelf||!hasReg)text="🟩 パッドに立って建てよう";
-    else if(queueHead)text="🧾 レジに立とう";
-    else if(carry.some(function(b){return b.kind==="prod"}))text="🗄️ 棚に近づこう";
-    else if(carry.some(function(b){return b.kind==="ing"}))text=hasBench?"🍳 作業台へ運ぼう":"🟩 作業台パッドに立とう";
-    else if(!stockedShelves().length)text="📦 左の倉庫で段ボールを抱えよう";
-    else if(!hasBench)text="🟩 作業台パッドに立とう";
-    else text="🏪 営業中　人気 ☆"+Math.floor(S.pop/20);
+    var prodCarry=carry.filter(function(b){return b.kind==="prod"})[0];
+    var ingCarry=carry.filter(function(b){return b.kind==="ing"})[0];
+    if(!hasShelf)text="🟩 棚がないよ。パッドに立つか🔨建築で棚を置こう";
+    else if(!hasReg)text="🟩 レジがないよ。パッドに立つか🔨建築でレジを置こう";
+    else if(queueHead)text="🧾 お客さんがレジで待ってるよ。レジに立とう";
+    else if(prodCarry){
+      var P=PRODUCTS[prodCarry.id];
+      text=hasCompatibleShelf(prodCarry.id)?
+        P.icon+" "+P.name+"は"+P.name+"の棚か空き棚に近づくと並ぶよ":
+        P.icon+" "+P.name+"を並べる空き棚がないよ。🔨建築かパッドで棚を増やそう";
+    }
+    else if(ingCarry){
+      var I=INGS[ingCarry.id];
+      text=hasBench?
+        I.icon+" "+I.name+"は作業台に近づくと置けるよ。🍳で商品を作ろう":
+        "🟩 作業台がないよ。パッドに立つか🔨建築で作業台を置こう";
+    }
+    else if(!stockedShelves().length)text="📦 棚が空っぽ。左の倉庫で段ボールを抱えるか、🍳で作ろう";
+    else if(!hasBench)text="🟩 作業台がないよ。パッドに立つか🔨建築で作業台を置こう";
+    else text="🏪 営業中！お客さん "+customers.length+"人・人気 ☆"+Math.floor(S.pop/20)+"・拡張は店の右のパッド";
     $("shopObjective").textContent=text;
   }
   /* ---------- タイクーン式 購入パッド ---------- */
@@ -12354,11 +12642,11 @@ var SHOP=(function(){
     padGroup=new THREE.Group();scene.add(padGroup);
     pads=[];
     var edge=plotSize()*CELL/2;
-    var xs=[-3.9,0,3.9];
+    var zs=[-3.9,0,3.9];
     padOffers().forEach(function(offer,i){
       var afford=S.money>=offer.cost;
       var g=new THREE.Group();
-      g.position.set(xs[i],0,edge+1.25);
+      g.position.set(edge+2.35,0,zs[i]);
       var base=new THREE.Mesh(
         new THREE.CylinderGeometry(1.5,1.62,.16,30),
         new THREE.MeshStandardMaterial({color:afford?0x22c55e:0x7d879c,
@@ -12369,10 +12657,10 @@ var SHOP=(function(){
         new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.9}));
       ring.rotation.x=Math.PI/2;ring.position.y=.18;g.add(ring);
       var label=padLabelSprite(offer.icon,offer.name,offer.cost,afford);
-      label.position.y=2.8;g.add(label);
+      label.position.y=2.35;g.add(label);
       padGroup.add(g);
       pads.push({offer:offer,g:g,base:base,label:label,afford:afford,
-        pos:new THREE.Vector3(xs[i],0,edge+1.25)});
+        pos:new THREE.Vector3(edge+2.35,0,zs[i])});
     });
     padStandKey=null;padStandT=0;
     hidePadPrompt();
@@ -12387,7 +12675,7 @@ var SHOP=(function(){
       pad.base.material.emissive.setHex(afford?0x0d6e35:0x222838);
       pad.g.remove(pad.label);
       pad.label=padLabelSprite(pad.offer.icon,pad.offer.name,pad.offer.cost,afford);
-      pad.label.position.y=2.8;pad.g.add(pad.label);
+      pad.label.position.y=2.35;pad.g.add(pad.label);
     });
   }
   function hidePadPrompt(){
@@ -12435,7 +12723,7 @@ var SHOP=(function(){
     pads.forEach(function(pad,i){
       var pulse=1+Math.sin(t*3.2+i*1.4)*.035;
       pad.base.scale.set(pulse,1,pulse);
-      pad.label.position.y=2.8+Math.sin(t*2.2+i)*.07;
+      pad.label.position.y=2.35+Math.sin(t*2.2+i)*.07;
     });
     if(buildMode||sheetsOpen()){hidePadPrompt();padStandT=0;return}
     var standing=null;
@@ -12473,9 +12761,9 @@ var SHOP=(function(){
     Object.keys(FURN).forEach(function(type){
       var F=FURN[type];
       var b=document.createElement("button");
-      b.className="bitem"+(buildSel===type?" on":"");
-      b.innerHTML='<span class="bic">'+F.icon+'</span>'+F.name+'<small>¥'+fmtN(F.cost)+'</small>';
-      b.disabled=S.money<F.cost;
+      b.className="bitem"+(buildSel===type?" on":"")+(S.money<F.cost?" lack":"");
+      b.innerHTML='<span class="bic">'+F.icon+'</span>'+F.name+'<small>¥'+fmtN(F.cost)+
+        (S.money<F.cost?"・あと¥"+fmtN(F.cost-S.money):"")+'</small>';
       b.title=F.desc;
       b.addEventListener("click",function(){buildSel=type;sTone(760,.06,"sine",.04);renderBuildBar();updateGhost()});
       row.appendChild(b);
@@ -12486,7 +12774,9 @@ var SHOP=(function(){
     del.addEventListener("click",function(){buildSel="delete";renderBuildBar();updateGhost()});
     row.appendChild(del);
     $("buildPlaceBtn").textContent=buildSel==="delete"?"ここを撤去する":
-      "ここに置く（"+FURN[buildSel].name+" ¥"+fmtN(FURN[buildSel].cost)+"）";
+      (S.money<FURN[buildSel].cost?
+        FURN[buildSel].name+"はあと ¥"+fmtN(FURN[buildSel].cost-S.money)+" 必要":
+        "ここに置く（"+FURN[buildSel].name+" ¥"+fmtN(FURN[buildSel].cost)+"）");
   }
   function defaultBuildCell(){
     var gx=worldToCell(player.pos.x+Math.sin(player.face)*CELL);
@@ -12549,7 +12839,7 @@ var SHOP=(function(){
       return;
     }
     var F=FURN[buildSel];
-    if(S.money<F.cost){setHint("お金が足りない！売って稼ごう");sTone(200,.12,"square",.06);return}
+    if(S.money<F.cost){setHint(F.name+"にはあと ¥"+fmtN(F.cost-S.money)+" 必要。売って稼ごう");sTone(200,.12,"square",.06);return}
     if(cellOccupied(gx,gz,buildSel==="floor")){
       setHint("そこは埋まってるよ");sTone(200,.12,"square",.06);return;
     }
@@ -12575,25 +12865,45 @@ var SHOP=(function(){
   function canCraft(r){
     return Object.keys(r.need).every(function(k){return (S.ingredients[k]||0)>=r.need[k]});
   }
+  function missingText(r){
+    return Object.keys(r.need).filter(function(k){
+      return (S.ingredients[k]||0)<r.need[k];
+    }).map(function(k){
+      return INGS[k].icon+INGS[k].name+"あと"+(r.need[k]-(S.ingredients[k]||0))+"個";
+    }).join("・");
+  }
   function openCraft(){
     clearShopInput();
     var bench=nearestItem(["bench"],4.2);
     $("craftSub").textContent=bench?
       "材料は倉庫の段ボールを作業台まで運ぶとたまるよ。作った商品は段ボールで出てくる。":
-      "作業台の近くで作れるよ。材料は倉庫から運んでね。";
+      "⚠ 作業台から遠いよ。作業台の近くで開くと作れるよ（材料は倉庫から運んでね）。";
     var list=$("craftList");list.innerHTML="";
     RECIPES.forEach(function(r){
       var P=PRODUCTS[r.id];
       var unlocked=S.recipes.indexOf(r.id)>=0;
       var row=document.createElement("div");row.className="srow";
-      var btn;
+      var btn,reason,reasonOk=false;
       if(!unlocked){
         btn='<button class="sbuy" data-unlock="'+r.id+'" '+(S.money<r.unlock?"disabled":"")+'>解放 ¥'+fmtN(r.unlock)+'</button>';
+        reason=S.money<r.unlock?
+          "解放にはあと ¥"+fmtN(r.unlock-S.money)+" 必要（売って稼ごう）":
+          "解放できるよ。材料は "+needText(r.need);
+        reasonOk=S.money>=r.unlock;
+      }else if(!bench){
+        btn='<button class="sbuy" data-craft="'+r.id+'" disabled>作る</button>';
+        reason="作業台の近くで作れるよ";
+      }else if(!canCraft(r)){
+        btn='<button class="sbuy" data-craft="'+r.id+'" disabled>作る</button>';
+        reason="材料が足りない："+missingText(r)+"（倉庫の段ボールを作業台へ運ぼう）";
       }else{
-        btn='<button class="sbuy" data-craft="'+r.id+'" '+((!bench||!canCraft(r))?"disabled":"")+'>作る</button>';
+        btn='<button class="sbuy" data-craft="'+r.id+'">作る</button>';
+        reason="作れるよ！できたら抱えて棚に並べよう";
+        reasonOk=true;
       }
       row.innerHTML='<span class="sic">'+P.icon+'</span><div class="smain"><h3>'+P.name+
-        ' <small style="color:#ffe45e">売値 ¥'+fmtN(S.prices[r.id])+'</small></h3><p>'+needText(r.need)+'</p></div>'+btn;
+        ' <small style="color:#ffe45e">売値 ¥'+fmtN(S.prices[r.id])+'</small></h3><p>'+needText(r.need)+
+        '</p><p class="reason'+(reasonOk?" ok":"")+'">'+reason+'</p></div>'+btn;
       list.appendChild(row);
     });
     list.querySelectorAll("[data-craft]").forEach(function(b){
@@ -12610,7 +12920,9 @@ var SHOP=(function(){
         burst3(mesh.position.clone().add(new THREE.Vector3(0,1.4,0)),0xffe45e,16);
         sTone(784,.14,"triangle",.09);sTone(1175,.2,"triangle",.09,null,.09);
         saveShop();openCraft();
-        setHint(PRODUCTS[r.id].name+"ができた！持って棚に並べよう");
+        setHint(carry.length>=carryCapacity()?
+          PRODUCTS[r.id].name+"ができた！手がいっぱいだから、棚に並べてから抱えよう":
+          PRODUCTS[r.id].name+"ができた！とじて抱えて棚に並べよう");
       });
     });
     list.querySelectorAll("[data-unlock]").forEach(function(b){
@@ -12620,6 +12932,7 @@ var SHOP=(function(){
         S.money-=r.unlock;S.recipes.push(r.id);
         sTone(1046,.18,"triangle",.1);sTone(1568,.24,"triangle",.1,null,.1);
         saveShop();openCraft();
+        setHint(PRODUCTS[r.id].name+"のレシピ解放！材料を作業台へ運ぼう");
       });
     });
     $("craftSheet").hidden=false;
@@ -12642,18 +12955,22 @@ var SHOP=(function(){
     });
     html+='<h3 style="margin:12px 0 6px">店員・強化</h3>';
     var carryCost=600*(S.up.carry+1),speedCost=500*(S.up.speed+1),plotCost=2500*(S.up.plot+1);
-    html+=manageRow("🧑‍🤝‍🧑","運搬係（"+S.staff.carrier+"/3人）","倉庫から棚・作業台へ自動で運ぶ",
+    var lack=function(cost,maxed){
+      if(maxed)return "（MAX）";
+      return S.money<cost?"（あと ¥"+fmtN(cost-S.money)+" 必要）":"";
+    };
+    html+=manageRow("🧑‍🤝‍🧑","運搬係（"+S.staff.carrier+"/3人）","倉庫から棚・作業台へ自動で運ぶ"+lack(1500,S.staff.carrier>=3),
       '<button class="sbuy" data-buy="carrier" '+((S.money<1500||S.staff.carrier>=3)?"disabled":"")+'>雇う ¥1,500</button>');
-    html+=manageRow("🧾","レジ係（"+S.staff.cashier+"/2人）","自動で会計してくれる",
+    html+=manageRow("🧾","レジ係（"+S.staff.cashier+"/2人）","自動で会計してくれる"+lack(1500,S.staff.cashier>=2),
       '<button class="sbuy" data-buy="cashier" '+((S.money<1500||S.staff.cashier>=2)?"disabled":"")+'>雇う ¥1,500</button>');
-    html+=manageRow("💪","持てる数アップ（今"+carryCapacity()+"個）","段ボールをまとめて運べる",
+    html+=manageRow("💪","持てる数アップ（今"+carryCapacity()+"個）","段ボールをまとめて運べる"+lack(carryCost,S.up.carry>=4),
       '<button class="sbuy" data-buy="carry" '+((S.money<carryCost||S.up.carry>=4)?"disabled":"")+'>¥'+fmtN(carryCost)+'</button>');
-    html+=manageRow("👟","足が速くなる（Lv."+S.up.speed+"）","移動速度アップ",
+    html+=manageRow("👟","足が速くなる（Lv."+S.up.speed+"）","移動速度アップ"+lack(speedCost,S.up.speed>=4),
       '<button class="sbuy" data-buy="speed" '+((S.money<speedCost||S.up.speed>=4)?"disabled":"")+'>¥'+fmtN(speedCost)+'</button>');
-    html+=manageRow("🏗️","店を拡張（今"+plotSize()+"×"+plotSize()+"マス）","敷地が広くなる",
+    html+=manageRow("🏗️","店を拡張（今"+plotSize()+"×"+plotSize()+"マス）","敷地が広くなる"+lack(plotCost,S.up.plot>=2),
       '<button class="sbuy" data-buy="plot" '+((S.money<plotCost||S.up.plot>=2)?"disabled":"")+'>¥'+fmtN(plotCost)+'</button>');
     html+='<h3 style="margin:12px 0 6px">両替</h3>';
-    html+=manageRow("¥","コインに両替","店のお金 ¥1,000 → 共通コイン 50枚",
+    html+=manageRow("¥","コインに両替","店のお金 ¥1,000 → 共通コイン 50枚"+lack(1000,false),
       '<button class="sbuy" data-buy="exchange" '+(S.money<1000?"disabled":"")+'>両替する</button>');
     if(S.money<200){
       html+=manageRow("🆘","おこづかい","お金がピンチの時だけ ¥300 もらえる",
@@ -12979,8 +13296,15 @@ var SHOP=(function(){
     camera.lookAt(player.pos.x,1.55,player.pos.z);
     if(!loop)loop=makeLoop(frame);
     loop.start();
-    /* 初期段ボール */
-    if(!boxes.length){spawnBox();spawnBox();spawnBox()}
+    /* 初期段ボール：パンの材料とパンそのものを置いて、すぐ試せるように */
+    if(!boxes.length&&!seededBoxes){
+      seededBoxes=true;
+      spawnBox("ing","flour");spawnBox("ing","egg");spawnBox("prod","bread");
+    }
+    /* 開いたらすぐお客さんが来る（在庫がある時） */
+    if(!customers.length&&stockedShelves().length&&registers().length){
+      spawnCustomer();spawnCustomer();spawnCustT=4.5;
+    }else if(spawnCustT>1.2)spawnCustT=1.2;
   }
   function stop(){
     if(loop)loop.stop();
