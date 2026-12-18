@@ -32,14 +32,21 @@ service cloud.firestore {
     // 武器1000種の所有は weaponBits（1000bitを16進250文字）と
     // weaponLevels（Lv.2以上の武器だけ "番号:Lv" の疎な文字列）で保存する。
     // 自作技（技工房）は customSkills（最大40個のリスト。技名・文章・
-    // ランク・価格・熟練Lv/EXP・使用/命中/撃破数）と equippedSkills
-    // （装備中、最大2個）で保存する。技の性能はクライアントが文章から
-    // 再鑑定して決めるため、保存値を書き換えても威力は変わらない。
+    // ランク・価格・熟練Lv/EXP・使用/命中/撃破数・絵の圧縮ストローク）と
+    // equippedSkills（装備中、最大2個）で保存する。技の性能はクライアントが
+    // 文章と絵から再鑑定して決めるため、保存値を書き換えても威力は変わらない。
+    // 自作武器（武器工房）は customWeapons（最大40個。武器名・文章・絵・
+    // ランク・価格・性能・熟練Lv/EXP・使用/命中/撃破数）で保存する（v4）。
+    // 絵は0..63座標の圧縮ストロークで1つ約1.8KB以下。
     // 旧形式（weaponsマップ・最大37種）と v2 形式も移行期間は受け付ける。
+    // ステージは全60（unlocked<=60、stars<=60件）、ミッションは最大64件。
+    // この上限変更もルールの再公開が必要。再公開前はクライアントが
+    // 旧上限（18ステージ分）に収めて保存し、STAGE19以降の進行は
+    // 端末バックアップに残して再公開後にクラウドへ移す。
     function validSaveCommon(s) {
       return s.get('coins', -1) is int && s.get('coins', -1) >= 0 && s.get('coins', -1) <= 99999999 &&
         s.get('gems', -1) is int && s.get('gems', -1) >= 0 && s.get('gems', -1) <= 9999999 &&
-        s.get('unlocked', 0) is int && s.get('unlocked', 0) >= 1 && s.get('unlocked', 0) <= 18 &&
+        s.get('unlocked', 0) is int && s.get('unlocked', 0) >= 1 && s.get('unlocked', 0) <= 60 &&
         s.get('best', -1) is int && s.get('best', -1) >= 0 && s.get('best', -1) <= 999999999 &&
         s.get('totalKills', -1) is int && s.get('totalKills', -1) >= 0 && s.get('totalKills', -1) <= 999999999 &&
         s.get('totalClears', -1) is int && s.get('totalClears', -1) >= 0 && s.get('totalClears', -1) <= 999999999 &&
@@ -47,8 +54,8 @@ service cloud.firestore {
         s.get('playerLevel', 0) is int && s.get('playerLevel', 0) >= 1 && s.get('playerLevel', 0) <= 99 &&
         s.get('playerXp', -1) is int && s.get('playerXp', -1) >= 0 && s.get('playerXp', -1) <= 1000000 &&
         s.get('owned', {}) is map && s.get('owned', {}).size() <= 12 &&
-        s.get('stars', {}) is map && s.get('stars', {}).size() <= 18 &&
-        s.get('missions', {}) is map && s.get('missions', {}).size() <= 40 &&
+        s.get('stars', {}) is map && s.get('stars', {}).size() <= 60 &&
+        s.get('missions', {}) is map && s.get('missions', {}).size() <= 64 &&
         s.get('equipped', '') is string && s.get('equipped', '').size() <= 32 &&
         s.get('equippedWeapon', '') is string && s.get('equippedWeapon', '').size() <= 32;
     }
@@ -121,8 +128,38 @@ service cloud.firestore {
         s.get('weaponPityNew', -1) is int && s.get('weaponPityNew', -1) >= 0 && s.get('weaponPityNew', -1) <= 24;
     }
 
+    function validSaveV4(s) {
+      return s is map &&
+        s.keys().hasOnly(['coins', 'gems', 'owned', 'equipped', 'unlocked',
+                          'stars', 'best', 'totalKills', 'totalClears',
+                          'gachaPulls', 'playerLevel', 'playerXp',
+                          'saveVersion', 'weaponBits', 'weaponLevels',
+                          'customSkills', 'equippedSkills', 'customWeapons',
+                          'equippedWeapon', 'missions',
+                          'weaponPitySSR', 'weaponPityUR', 'weaponPityNew']) &&
+        s.keys().hasAll(['coins', 'gems', 'owned', 'equipped', 'unlocked',
+                         'stars', 'best', 'totalKills', 'totalClears',
+                         'gachaPulls', 'playerLevel', 'playerXp',
+                         'saveVersion', 'weaponBits', 'weaponLevels',
+                         'customSkills', 'equippedSkills', 'customWeapons',
+                         'equippedWeapon', 'missions',
+                         'weaponPitySSR', 'weaponPityUR', 'weaponPityNew']) &&
+        validSaveCommon(s) &&
+        s.get('saveVersion', 0) is int && s.get('saveVersion', 0) == 4 &&
+        s.get('weaponBits', '') is string && s.get('weaponBits', '').size() == 250 &&
+        s.get('weaponBits', '').matches('^[0-9a-f]{250}$') &&
+        s.get('weaponLevels', '') is string && s.get('weaponLevels', '').size() <= 8000 &&
+        s.get('weaponLevels', '').matches('^([0-9]{1,3}:[2-5](,[0-9]{1,3}:[2-5])*)?$') &&
+        s.get('customSkills', []) is list && s.get('customSkills', []).size() <= 40 &&
+        s.get('equippedSkills', []) is list && s.get('equippedSkills', []).size() <= 2 &&
+        s.get('customWeapons', []) is list && s.get('customWeapons', []).size() <= 40 &&
+        s.get('weaponPitySSR', -1) is int && s.get('weaponPitySSR', -1) >= 0 && s.get('weaponPitySSR', -1) <= 79 &&
+        s.get('weaponPityUR', -1) is int && s.get('weaponPityUR', -1) >= 0 && s.get('weaponPityUR', -1) <= 299 &&
+        s.get('weaponPityNew', -1) is int && s.get('weaponPityNew', -1) >= 0 && s.get('weaponPityNew', -1) <= 24;
+    }
+
     function validSave(s) {
-      return validSaveV3(s) || validSaveV2(s) || validSaveLegacy(s);
+      return validSaveV4(s) || validSaveV3(s) || validSaveV2(s) || validSaveLegacy(s);
     }
 
     function validUserDoc(d) {

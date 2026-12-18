@@ -4,9 +4,9 @@
 単一HTML（`index.html`）だけで動きます。GitHub Pages: https://ryoya0320.github.io/coin-daisakusen/
 
 ## 遊び方
-- ホームからステージ（全18個）を選んで出勤。制限時間まで生き残ればクリア。
+- ホームからステージ（全60個・全10章）を選んで出勤。章ごとに開閉でき、「つぎはここ」の章が最初に開く。制限時間まで生き残ればクリア。
   ステージごとにギミック（タイムセール／強風／雷雨／氷の床／停電・暗闇／熱々ゾーン／
-  電車通過／磁気嵐／閉店アナウンス）、敵構成（魔女の遠距離攻撃・ロボ・ゾンビ等）、
+  電車通過／磁気嵐／閉店アナウンス／毒霧／隕石雨／重力異常）、敵構成（魔女・UFO・ドラゴンの遠距離攻撃、ロボ・ゾンビ・クラゲ・ミミック・黒騎士等）、
   ボス技（突進・弾幕・召喚・爆発ゾーンの予告付き）が変わります。
   敵を倒すと必殺フィーバーがたまり、宝箱ではリスクと報酬のイベント選択、
   シナジーが揃うと進化カード、ホームにはミッション報酬があります
@@ -66,11 +66,58 @@
   宝石・アイテムの吸い寄せ、時間停止、状態異常解除、シールドも付く。
   ゲスト・一般ユーザー・付与されていない管理者には技名や詳細を出さず、
   技工房／コレクションに付与条件だけを表示する
+- 武器は「武器工房」で自分で作れる。武器名（任意）と説明の自由文＋絵を
+  AI鑑定し、ランク（F〜LR）・攻撃力・攻撃間隔・射程・貫通・会心率・
+  特殊効果（爆発／雷連鎖／凍結／燃焼／毒／衝撃波／HP吸収）・コイン価格・
+  鑑定理由が決まる。同じ文章・同じ絵は同じ結果で、連射×全画面×ワンパンの
+  組み合わせは価格へ厳しく上乗せする。購入すると自作武器（最大40個）として
+  所有でき、通常武器と同じく装備して通常攻撃に使える。装備画面の
+  武器コレクションに自作武器も出て、戦闘力比較・検索・絞り込み（自作／
+  レアリティ）ができる。使って倒すほど熟練EXPがたまりLv.100まで育ち、
+  性能が伸びる（節目強化あり）。例文チップ8個と、ランクを選んで
+  重複なしで例を自動生成する機能も技工房と同じく付いている
+- 技工房・武器工房どちらも「絵を描いて作る」に対応。指で描けるキャンバス
+  （色12色・太さ3段階・消しゴム・全部消す・1つ戻す）があり、描いた絵が
+  その武器／技のアイコン・見た目になる（コレクション・装備中表示・
+  プレイ中の弾／エフェクトにも反映）。AI鑑定は文章＋絵の両方を見て、
+  絵の色（赤=炎・青=水・水色=氷・黄=雷・紫=闇・緑=毒・白金=光など）と
+  描き込み量・線の長さ・色数・大きさから属性と強さの一部が決まり、
+  鑑定理由にも「絵から○○属性」と出る。絵だけでも鑑定・購入でき
+  （名前は自動生成）、文字だけでも従来どおり作れる。絵は圧縮ストローク
+  （1つ約1.8KB以下）でローカル＋クラウドに保存する
+- 見た目は属性（炎・氷・雷・闇・光・毒・水・風・地）×武器の形
+  （剣・槍・弓・銃・杖・鎌・拳など）×レアリティで変わる。アイコンは
+  属性グラデーションのSVG＋漢字で、SSRは金の輝き、URはオーラと粒子、
+  LRは虹色の輝きが付く。弾・斬撃・技エフェクトも属性ごとに形が変わり
+  （炎は燃え上がる、氷は結晶、雷は稲妻、毒は泡、光は柱、闇は渦、
+  隕石は落下軌跡、ビームは光線、回復は緑の光、時間停止は画面の色変化）。
+  専用技No.1001のブラックホールは黒い中心・降着円盤の光の輪・
+  渦巻いて吸い込まれる粒子と光の筋・重力レンズっぽいリング・
+  吸い込まれる敵と弾が伸びる演出・終了時の大爆発付き。
+  プレイヤーの攻撃では敵はノックバックしない（自作武器でも同じ。
+  ブラックホールの引き寄せは技の仕様として残る）
 - 店員は店員ガチャ（全12人・1回150コイン／宝石15個）。排出率はSSR 3%／SR 12%／R 30%／N 55%
   （10連はR以上1つ確定、プレイヤーLv.3解放）。ダブるとレベルアップ（最大Lv.5）、
-  Lv.5ダブりは60コイン返還。通常攻撃の武器データ（全1000種）は既存セーブ互換と
-  管理者付与用に内部で保持するが、入手は技工房の自作技が中心になる
+  Lv.5ダブりは60コイン返還。通常攻撃の武器カタログ（全1000種）は
+  装備画面のコレクションで装備でき、管理者付与もできる
 - ステージを遊ぶとプレイヤーレベルが上がり、称号・報酬・解放要素（Lv.3で店員ガチャ10連）が付きます
+
+
+## ステージ60化（2026-12-18）
+- 全18ステージ → 全60ステージ・全10章。第4章「店の裏側」（冷凍庫の最奥・バックヤード・本部ビル）、
+  第5章「眠らない街」（駐車場の向こう・商店街裏通り・夜景タワー）、第6章「夜の幹線」（高速SA・港・海底トンネル）、
+  第7章「極限の売店」（雪山・氷河・溶岩洞窟・オーロラ高原）、第8章「星空の配送網」（月面・火星・ブラックホール近傍店）、
+  第9章「異世界コンビニ」（魔王城売店・浮遊島・龍の宝物庫）、第10章「真・終焉編」（裏コンビニ〜真・終焉コンビニ宇宙本店）
+- 新敵: クラゲ／ミミック／UFO／ドラゴン／黒騎士。新ギミック: 毒霧／隕石雨／重力異常。
+  ボスは章ごとに新しい技（渦巻き弾幕・包囲爆発・十字弾幕、全部予告付き）と見た目（王冠・光輪・結晶・メカ・翼・角・幽霊）が増える
+- 難易度はSTAGE18から緩やかに伸ばし（敵HP倍率40→約718、報酬3,000→約35,000コイン）、
+  敵の速度・接触ダメージ・出現数には上限を付けて即死級にしない
+- 既存セーブのクリア・星・解放はそのまま保持。全18クリア済みの人はSTAGE19からすぐ遊べる
+  （解放はクリア済み星からも復元する）
+- ミッションに第4〜10章クリア・星60/120/180個を追加
+- **Firestoreルールの再公開が必要です**（unlocked<=60、stars<=60件、missions<=64件）。
+  再公開まではクラウド保存が旧上限（18ステージ分）に自動で収まり、STAGE19以降の進行と
+  自作武器はこの端末のバックアップに残って、再公開後の次の保存でクラウドへ移ります
 
 ## アカウントとセーブ
 - ゲストのまま遊ぶと、この端末にローカルセーブされます
@@ -79,14 +126,17 @@
   別の端末でも続きから遊べます（新規アカウントにはゲストの進行が引き継がれます）
 - ログイン中はゲストのローカルセーブを上書きしません。ログアウトするとゲストの続きに戻れます
 - 自作技は `customSkills`（最大40個。技名16文字・文章120文字まで、ランク・価格・
-  熟練Lv/EXP・使用/命中/撃破数）と `equippedSkills`（装備中、最大2個）で保存します
-  （セーブ形式 `saveVersion: 3`）。技の性能は読み込み時に文章から再鑑定して決めるため、
-  保存値を書き換えても威力は変わりません。入力文はHTMLとして解釈されないよう
+  熟練Lv/EXP・使用/命中/撃破数・絵の圧縮ストローク）と `equippedSkills`
+  （装備中、最大2個）、自作武器は `customWeapons`（最大40個。武器名・文章・絵・
+  ランク・価格・性能・熟練Lv/EXP・使用/命中/撃破数）で保存します
+  （セーブ形式 `saveVersion: 4`）。技・武器の性能は読み込み時に文章と絵から
+  再鑑定して決めるため、保存値を書き換えても威力は変わりません
+  （購入時点の価格・性能は守られます）。入力文はHTMLとして解釈されないよう
   エスケープして表示します
 - 武器1000種の所有は `weaponBits`（1000bitを16進250文字）と `weaponLevels`
   （Lv.2以上の武器だけ `番号:Lv` の疎な文字列）で保存します。全1000種Lv.5でも約6KBです。
-  旧形式（`weapons` マップ・最大37種）と v2 形式のセーブは、自作技が空の状態で
-  そのまま引き継いで v3 へ自動移行します
+  旧形式（`weapons` マップ・最大37種）と v2／v3 形式のセーブは、
+  そのまま引き継いで v4 へ自動移行します（既存の武器・自作技・専用技は壊れません）
 - パスワードは Firebase Auth が管理し、アプリ側では保存しません
 - `index.html` 内の Firebase Web 設定（apiKey など）は公開前提のクライアント設定で、
   秘密鍵ではありません。アクセス制御は下の Firestore セキュリティルールで行います
@@ -123,6 +173,15 @@
 ## セットアップ手順（Firebase 側で必要な作業）
 
 ### 現在の状態（2026-12-18 時点）
+- 武器工房（自作武器＋AI鑑定＋熟練Lv.100）と、技工房・武器工房の
+  お絵描き作成が入り、セーブ形式が `saveVersion: 4`
+  （v3 の内容＋`customWeapons`）に変わりました。
+  **Firestoreルールの再公開が必要です**（下の手順1）。
+  再公開までは、ログイン中のクラウド保存は v3 形式へ自動フォールバックし、
+  進行データはクラウドに保存され続けます。自作武器だけはこの端末の
+  バックアップに残り（画面の保存状態に表示）、再公開後の次の保存で
+  クラウドへ移行します。ゲストのローカルセーブと自作技の絵は
+  再公開前でもそのまま保存できます。
 - 専用技に表示ナンバー No.1001 を付け、管理画面の付与欄を武器付与より上へ移しました。
   付与判定はサーバーから直接読み直し（キャッシュの古い「なし」で付与されない対策）、
   `exclusiveSkill` の型ゆれ（boolean／文字列 "true"／1）も受け付け、タブ移動・
@@ -202,6 +261,7 @@
 ## Firestore セキュリティルール全文
 
 ```
+
 rules_version = '2';
 
 // 深夜2時のコンビニ・サバイバル（Firebaseプロジェクト: konbini-survival）
@@ -236,14 +296,21 @@ service cloud.firestore {
     // 武器1000種の所有は weaponBits（1000bitを16進250文字）と
     // weaponLevels（Lv.2以上の武器だけ "番号:Lv" の疎な文字列）で保存する。
     // 自作技（技工房）は customSkills（最大40個のリスト。技名・文章・
-    // ランク・価格・熟練Lv/EXP・使用/命中/撃破数）と equippedSkills
-    // （装備中、最大2個）で保存する。技の性能はクライアントが文章から
-    // 再鑑定して決めるため、保存値を書き換えても威力は変わらない。
+    // ランク・価格・熟練Lv/EXP・使用/命中/撃破数・絵の圧縮ストローク）と
+    // equippedSkills（装備中、最大2個）で保存する。技の性能はクライアントが
+    // 文章と絵から再鑑定して決めるため、保存値を書き換えても威力は変わらない。
+    // 自作武器（武器工房）は customWeapons（最大40個。武器名・文章・絵・
+    // ランク・価格・性能・熟練Lv/EXP・使用/命中/撃破数）で保存する（v4）。
+    // 絵は0..63座標の圧縮ストロークで1つ約1.8KB以下。
     // 旧形式（weaponsマップ・最大37種）と v2 形式も移行期間は受け付ける。
+    // ステージは全60（unlocked<=60、stars<=60件）、ミッションは最大64件。
+    // この上限変更もルールの再公開が必要。再公開前はクライアントが
+    // 旧上限（18ステージ分）に収めて保存し、STAGE19以降の進行は
+    // 端末バックアップに残して再公開後にクラウドへ移す。
     function validSaveCommon(s) {
       return s.get('coins', -1) is int && s.get('coins', -1) >= 0 && s.get('coins', -1) <= 99999999 &&
         s.get('gems', -1) is int && s.get('gems', -1) >= 0 && s.get('gems', -1) <= 9999999 &&
-        s.get('unlocked', 0) is int && s.get('unlocked', 0) >= 1 && s.get('unlocked', 0) <= 18 &&
+        s.get('unlocked', 0) is int && s.get('unlocked', 0) >= 1 && s.get('unlocked', 0) <= 60 &&
         s.get('best', -1) is int && s.get('best', -1) >= 0 && s.get('best', -1) <= 999999999 &&
         s.get('totalKills', -1) is int && s.get('totalKills', -1) >= 0 && s.get('totalKills', -1) <= 999999999 &&
         s.get('totalClears', -1) is int && s.get('totalClears', -1) >= 0 && s.get('totalClears', -1) <= 999999999 &&
@@ -251,8 +318,8 @@ service cloud.firestore {
         s.get('playerLevel', 0) is int && s.get('playerLevel', 0) >= 1 && s.get('playerLevel', 0) <= 99 &&
         s.get('playerXp', -1) is int && s.get('playerXp', -1) >= 0 && s.get('playerXp', -1) <= 1000000 &&
         s.get('owned', {}) is map && s.get('owned', {}).size() <= 12 &&
-        s.get('stars', {}) is map && s.get('stars', {}).size() <= 18 &&
-        s.get('missions', {}) is map && s.get('missions', {}).size() <= 40 &&
+        s.get('stars', {}) is map && s.get('stars', {}).size() <= 60 &&
+        s.get('missions', {}) is map && s.get('missions', {}).size() <= 64 &&
         s.get('equipped', '') is string && s.get('equipped', '').size() <= 32 &&
         s.get('equippedWeapon', '') is string && s.get('equippedWeapon', '').size() <= 32;
     }
@@ -325,8 +392,38 @@ service cloud.firestore {
         s.get('weaponPityNew', -1) is int && s.get('weaponPityNew', -1) >= 0 && s.get('weaponPityNew', -1) <= 24;
     }
 
+    function validSaveV4(s) {
+      return s is map &&
+        s.keys().hasOnly(['coins', 'gems', 'owned', 'equipped', 'unlocked',
+                          'stars', 'best', 'totalKills', 'totalClears',
+                          'gachaPulls', 'playerLevel', 'playerXp',
+                          'saveVersion', 'weaponBits', 'weaponLevels',
+                          'customSkills', 'equippedSkills', 'customWeapons',
+                          'equippedWeapon', 'missions',
+                          'weaponPitySSR', 'weaponPityUR', 'weaponPityNew']) &&
+        s.keys().hasAll(['coins', 'gems', 'owned', 'equipped', 'unlocked',
+                         'stars', 'best', 'totalKills', 'totalClears',
+                         'gachaPulls', 'playerLevel', 'playerXp',
+                         'saveVersion', 'weaponBits', 'weaponLevels',
+                         'customSkills', 'equippedSkills', 'customWeapons',
+                         'equippedWeapon', 'missions',
+                         'weaponPitySSR', 'weaponPityUR', 'weaponPityNew']) &&
+        validSaveCommon(s) &&
+        s.get('saveVersion', 0) is int && s.get('saveVersion', 0) == 4 &&
+        s.get('weaponBits', '') is string && s.get('weaponBits', '').size() == 250 &&
+        s.get('weaponBits', '').matches('^[0-9a-f]{250}$') &&
+        s.get('weaponLevels', '') is string && s.get('weaponLevels', '').size() <= 8000 &&
+        s.get('weaponLevels', '').matches('^([0-9]{1,3}:[2-5](,[0-9]{1,3}:[2-5])*)?$') &&
+        s.get('customSkills', []) is list && s.get('customSkills', []).size() <= 40 &&
+        s.get('equippedSkills', []) is list && s.get('equippedSkills', []).size() <= 2 &&
+        s.get('customWeapons', []) is list && s.get('customWeapons', []).size() <= 40 &&
+        s.get('weaponPitySSR', -1) is int && s.get('weaponPitySSR', -1) >= 0 && s.get('weaponPitySSR', -1) <= 79 &&
+        s.get('weaponPityUR', -1) is int && s.get('weaponPityUR', -1) >= 0 && s.get('weaponPityUR', -1) <= 299 &&
+        s.get('weaponPityNew', -1) is int && s.get('weaponPityNew', -1) >= 0 && s.get('weaponPityNew', -1) <= 24;
+    }
+
     function validSave(s) {
-      return validSaveV3(s) || validSaveV2(s) || validSaveLegacy(s);
+      return validSaveV4(s) || validSaveV3(s) || validSaveV2(s) || validSaveLegacy(s);
     }
 
     function validUserDoc(d) {
