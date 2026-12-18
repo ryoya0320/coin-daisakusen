@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
-<meta name="build" content="2026-12-19-shop-tycoon" />
+<meta name="build" content="2026-12-19-shop-compact-fix" />
 <script>
 /* iPhoneのピンチ／ダブルタップ拡大を全画面で抑止する。
    縦スクロール・ドラッグ移動・ボタン・入力欄は通常どおり使えるよう、
@@ -9687,6 +9687,49 @@ requestAnimationFrame(loop);
   .gpanel h2{font-size:22px}.gpanel .gscore{font-size:34px}
 }
 @media(prefers-reduced-motion:reduce){.rotatePhone{animation:none;transform:rotate(-90deg)}}
+
+/* ============ 店づくり コンパクト化（情報量・でかさ対策） ============ */
+#gs-shop .gtop{position:absolute;top:0;left:0;z-index:7;background:transparent;border-bottom:0;
+  padding:calc(6px + env(safe-area-inset-top,0px)) 0 0 calc(8px + env(safe-area-inset-left,0px));pointer-events:none}
+#gs-shop .gname,#gs-shop .gstat{display:none}
+#gs-shop .gback{pointer-events:auto;min-height:32px;padding:4px 10px;font-size:12px;border-radius:10px;
+  background:rgba(5,8,28,.72);backdrop-filter:blur(3px)}
+#shopCounters{left:calc(78px + env(safe-area-inset-left,0px));top:calc(6px + env(safe-area-inset-top,0px));max-width:40vw}
+#shopCounters span{font-size:12.5px;padding:3px 9px;border-radius:10px;border-width:1px}
+#shopCounters .cash,#shopCounters .pop{display:none}
+#shopObjective{left:calc(8px + env(safe-area-inset-left,0px));top:calc(42px + env(safe-area-inset-top,0px));
+  font-size:11.5px;padding:4px 9px;border-radius:11px;border-width:1px;max-width:44vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#shopHint{top:calc(42px + env(safe-area-inset-top,0px));font-size:11.5px;padding:4px 11px;border-radius:11px;border-width:1px;max-width:52vw}
+#shopMenuBtn{position:absolute;right:calc(8px + env(safe-area-inset-right,0px));top:calc(6px + env(safe-area-inset-top,0px));
+  z-index:6;width:44px;height:40px;padding:2px 0;border-radius:12px;font-size:16px;line-height:1.05}
+#shopMenuBtn small{display:block;font-size:8px;font-weight:800}
+.shopTopBtns{top:calc(52px + env(safe-area-inset-top,0px));right:calc(8px + env(safe-area-inset-right,0px));gap:5px;display:none}
+.shopTopBtns.open{display:flex}
+.shopTopBtns .sbtn{width:44px;height:42px;font-size:16px;border-radius:12px;border-width:1.5px}
+#joyBase{width:96px;height:96px;left:calc(14px + env(safe-area-inset-left,0px));
+  bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+#joyKnob{width:44px;height:44px}
+#shopJumpBtn{width:60px;height:60px;font-size:24px;right:calc(14px + env(safe-area-inset-right,0px));
+  bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));border-width:2px}
+#shopJumpBtn small{font-size:8.5px}
+#shopActionBtn{right:calc(84px + env(safe-area-inset-right,0px));
+  bottom:calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  min-width:112px;min-height:48px;font-size:14.5px;border-radius:14px;border-width:2px}
+#shopPrompt{bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  width:min(250px,52vw);font-size:13px;padding:6px 10px 8px;border-radius:13px;border-width:1.5px}
+#shopPrompt .bar{height:6px;margin-top:5px}
+#shopCarry{bottom:calc(8px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));gap:4px}
+#shopCarry .slot{width:34px;height:34px;border-radius:10px;font-size:18px;border-width:1.5px}
+#shopCarry .slot small{font-size:7.5px}
+@media(orientation:landscape) and (max-height:540px){
+  #shopObjective{top:calc(40px + env(safe-area-inset-top,0px));font-size:11px;max-width:46vw}
+  #shopHint{top:calc(40px + env(safe-area-inset-top,0px));font-size:11px}
+  #joyBase{width:92px;height:92px}
+  #shopJumpBtn{width:58px;height:58px;font-size:23px}
+  #shopActionBtn{bottom:calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));min-height:46px;min-width:108px;font-size:14px}
+  #shopPrompt{bottom:calc(80px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));font-size:12.5px}
+  .shopTopBtns .sbtn{width:42px;height:40px}
+}
 </style>
 <!-- ============ ゲームハブ ============ -->
 <div class="overlay" id="hub" hidden>
@@ -9852,7 +9895,8 @@ requestAnimationFrame(loop);
       <div id="shopCounters"><span id="shopMoney">💰 ¥0</span><span class="cash" id="shopCash">💵 回収 ¥0</span><span class="pop" id="shopPop">☆0</span></div>
       <div id="shopObjective">🏪 開店中！お客さんが来るよ</div>
       <div id="shopHint" hidden></div>
-      <div class="shopTopBtns">
+      <button class="sbtn" id="shopMenuBtn" aria-label="メニュー">☰<small>メニュー</small></button>
+      <div class="shopTopBtns" id="shopMenu">
         <button class="sbtn" id="shopManageBtn" aria-label="経営">📋<small>経営</small></button>
         <button class="sbtn" id="shopCraftBtn" aria-label="商品を作る">🍳<small>作る</small></button>
         <button class="sbtn" id="shopHireBtn" aria-label="店員を雇う">🧑<small>雇用</small></button>
@@ -11714,6 +11758,44 @@ var SHOP=(function(){
     S.pop=Math.max(S.pop||0,10);
     S.initialStoreV=1;
   }
+  function isDoorCell(gx,gz){
+    var size=plotSize();
+    /* 正面入口の内側2マスと、西の裏口のマスは空けておく */
+    if(gz>=size-2&&Math.abs(cellToWorld(gx))<1.1)return true;
+    var westGz=Math.round(2.1/CELL+(size-1)/2);
+    if(gx===0&&gz===westGz)return true;
+    return false;
+  }
+  function normalizeItems(){
+    var size=plotSize(),seenId={},occupied={},floors={};
+    function freeCellNear(gx,gz){
+      var best=null,bd=1e9;
+      for(var z=0;z<size;z++)for(var x=0;x<size;x++){
+        if(occupied[x+","+z]||isDoorCell(x,z))continue;
+        var d=(x-gx)*(x-gx)+(z-gz)*(z-gz);
+        if(d<bd){bd=d;best={gx:x,gz:z}}
+      }
+      return best;
+    }
+    S.items=S.items.filter(function(it){
+      if(seenId[it.id])it.id=makeItem(it.type,it.gx,it.gz).id;
+      seenId[it.id]=1;
+      it.gx=clamp(it.gx,0,size-1);it.gz=clamp(it.gz,0,size-1);
+      if(it.type==="floor"){
+        var fk=it.gx+","+it.gz;
+        if(floors[fk])return false;
+        floors[fk]=1;return true;
+      }
+      var key=it.gx+","+it.gz;
+      if(occupied[key]||isDoorCell(it.gx,it.gz)){
+        var cell=freeCellNear(it.gx,it.gz);
+        if(!cell)return false;
+        it.gx=cell.gx;it.gz=cell.gz;key=it.gx+","+it.gz;
+      }
+      occupied[key]=1;
+      return true;
+    });
+  }
   function loadState(){
     if(hub.shop&&hub.shop.started){
       S=hub.shop;
@@ -11757,6 +11839,7 @@ var SHOP=(function(){
         if(!(S.prices[p]>0)||!isFinite(S.prices[p]))S.prices[p]=PRODUCTS[p].base;
       }
       ensureInitialStore();
+      normalizeItems();
       hub.shop=S;saveHub();
     }else{
       S=defaultShop();
@@ -11785,7 +11868,7 @@ var SHOP=(function(){
   }
   /* ---------- three 基本 ---------- */
   var player,customers=[],staffs=[],boxes=[],itemMeshes={},ghost=null,particles=[];
-  var camYaw=0,camPitch=.46,camDist=10.6,camDistCur=10.6,camFocus=null;
+  var camYaw=0,camPitch=.92,camDist=15,camDistCur=15,camFocus=null;
   var buildMode=false,buildSel="shelf",buildRot=0,buildCell=null,buildFollow=true;
   var joy={x:0,y:0,active:false,id:null,ox:0,oy:0},keys={},carry=[],actionNow=null;
   var spawnBoxT=0,spawnCustT=1,cashierT=0,elapsed=0,seededBoxes=false;
@@ -11824,7 +11907,7 @@ var SHOP=(function(){
     g.fillText("¥"+fmtN(price),262,118);
     var tex=new THREE.CanvasTexture(cv);tex.colorSpace=THREE.SRGBColorSpace;
     var sp=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,transparent:true,depthWrite:false}));
-    sp.scale.set(3.3,1.32,1);
+    sp.scale.set(1.75,.7,1);
     return sp;
   }
   function wideTextSprite(text,w,h){
@@ -11881,30 +11964,30 @@ var SHOP=(function(){
       box(1.9,2.1,.14,0x8a5a33,0,1.05,-.42,g);
       [-.88,.88].forEach(function(x){box(.14,2.1,.95,0xa06a3a,x,1.05,0,g)});
       [.18,.82,1.46,2.06].forEach(function(y){box(1.9,.1,.95,0xc98d4e,0,y,0,g)});
-      box(1.98,.16,1.02,0xff4d7e,0,2.2,0,g);
+      box(1.98,.16,1.02,0xa06a3a,0,2.2,0,g);box(1.98,.17,.1,0xff4d7e,0,2.2,.48,g);
     }else if(type==="fridge"){
       box(1.7,2.5,1,0xdfe9f5,0,1.25,0,g);
       box(1.44,1.9,.08,0x9fd8ff,0,1.42,.52,g);
       box(1.7,.34,1.02,0x38c8ff,0,2.62,0,g);
-      var sp=textSprite("🧊",.7);sp.position.set(0,2.62,.62);g.add(sp);
+      var sp=textSprite("🧊",.45);sp.position.set(0,2.62,.62);g.add(sp);
     }else if(type==="register"){
       box(1.9,1.02,1,0xff8a3d,0,.51,0,g);
       box(2,.12,1.1,0xfff3e0,0,1.08,0,g);
       box(.72,.58,.1,0x22262e,-.4,1.52,-.18,g).rotation.x=-.24;
       box(.6,.44,.04,0x7CFC9B,-.4,1.52,-.12,g).rotation.x=-.24;
       box(.62,.3,.62,0x3a4157,.48,1.3,0,g);
-      var sp2=textSprite("🧾",.62);sp2.position.set(.48,1.95,0);g.add(sp2);
+      var sp2=textSprite("🧾",.42);sp2.position.set(.48,1.8,0);g.add(sp2);
     }else if(type==="bench"){
       box(2,.14,1.1,0xd8dee9,0,1.02,0,g);
       [[-.88,-.42],[.88,-.42],[-.88,.42],[.88,.42]].forEach(function(p){box(.14,1,.14,0x7d93ad,p[0],.5,p[1],g)});
       var pot=new THREE.Mesh(new THREE.CylinderGeometry(.42,.36,.42,18),mat(0x3a4157,.4));
       pot.position.set(-.45,1.32,0);pot.castShadow=true;g.add(pot);
       box(.8,.1,.8,0xff5c7a,.48,1.14,0,g);
-      var sp3=textSprite("🍳",.66);sp3.position.set(0,2.15,0);g.add(sp3);
+      var sp3=textSprite("🍳",.42);sp3.position.set(0,1.95,0);g.add(sp3);
     }else if(type==="sign"){
       box(.18,2.6,.18,0x8a5a33,0,1.3,0,g);
       box(2.1,1.05,.16,0xfff3e0,0,2.7,0,g);
-      var sp4=textSprite("🏪",1.05);sp4.position.set(0,2.7,.16);g.add(sp4);
+      var sp4=textSprite("🏪",.8);sp4.position.set(0,2.7,.16);g.add(sp4);
     }else if(type==="wall"){
       box(2,2.5,.24,0xf2e3c8,0,1.25,0,g);
       box(2.06,.22,.34,0xff8a3d,0,2.58,0,g);
@@ -11921,8 +12004,8 @@ var SHOP=(function(){
     }else if(type==="table"){
       box(1.7,.13,1.7,0xfff3e0,0,.98,0,g);
       [[-.7,-.7],[.7,-.7],[-.7,.7],[.7,.7]].forEach(function(p){box(.15,.95,.15,0xa06a3a,p[0],.48,p[1],g)});
-      var um=new THREE.Mesh(new THREE.ConeGeometry(1.25,.55,10),mat(0xff4d7e,.8));
-      um.position.y=2.15;um.castShadow=true;g.add(um);
+      var um=new THREE.Mesh(new THREE.ConeGeometry(.95,.45,10),mat(0xff4d7e,.8));
+      um.position.y=2.0;um.castShadow=true;g.add(um);
       box(.1,1.25,.1,0x8a5a33,0,1.55,0,g);
     }
     return g;
@@ -11941,12 +12024,13 @@ var SHOP=(function(){
       var m=box(.34,.36,.34,P.c,-.66+col*.44,y,.12,sg);
       m.castShadow=false;
     }
-    var sp=textSprite(P.icon,.72);sp.position.set(0,item.type==="fridge"?3.25:2.85,0);sg.add(sp);
+    var sp=textSprite(P.icon,.45);sp.position.set(0,item.type==="fridge"?3.1:2.62,0);sg.add(sp);
     g.add(sg);g.userData.stockG=sg;
   }
   function addItemMesh(item){
     var g=furnitureMesh(item.type);
     g.position.set(cellToWorld(item.gx),0,cellToWorld(item.gz));
+    g.scale.set(1,1,1);
     g.rotation.y=item.rot*Math.PI/2;
     scene.add(g);
     itemMeshes[item.id]=g;
@@ -11983,7 +12067,7 @@ var SHOP=(function(){
     box(.36,3.15,z1-gap1,0xfff1d6,-edge-.48,1.57,(gap1+z1)/2,pg);
     box(.44,.5,gap1-gap0,0xff8a3d,-edge-.48,2.95,(gap0+gap1)/2,pg);
     box(.46,.34,w,0xff8a3d,-edge-.48,3.28,0,pg);
-    var doorSp=textSprite("🚪",.8);doorSp.position.set(-edge-.85,2.45,(gap0+gap1)/2);pg.add(doorSp);
+    var doorSp=textSprite("🚪",.55);doorSp.position.set(-edge-.85,2.45,(gap0+gap1)/2);pg.add(doorSp);
     /* 正面：柱・ガラス・入口（中央は開いている） */
     [-1,1].forEach(function(sgn){
       box(.5,3.55,.5,0xff8a3d,sgn*(edge+.48),1.77,edge+.48,pg);
@@ -11993,14 +12077,14 @@ var SHOP=(function(){
       box(gw,.3,.24,0x3b6ea5,sgn*(2.62+gw/2),.15,edge+.48,pg);
     });
     /* 正面の梁と大きな看板 */
-    box(w,.82,.48,0xff4d7e,0,3.42,edge+.48,pg);
-    var sign=wideTextSprite("ぼくの店",6.4,1.6);
-    sign.position.set(0,3.48,edge+1.05);pg.add(sign);
+    box(w,.5,.4,0xff4d7e,0,3.58,edge+.48,pg);
+    var sign=wideTextSprite("ぼくの店",3.8,.95);
+    sign.position.set(0,3.58,edge+.8);pg.add(sign);
     /* しましまのひさし */
     var segN=10,segW=w/segN;
     for(var i=0;i<segN;i++){
-      var aw=box(segW+.03,.14,1.75,i%2?0xffffff:0xff5c7a,
-        -w/2+segW*(i+.5),2.92,edge+1.28,pg);
+      var aw=box(segW+.03,.12,1.05,i%2?0xffffff:0xff5c7a,
+        -w/2+segW*(i+.5),3.08,edge+.95,pg);
       aw.rotation.x=-.34;
     }
     /* 中が見える透けた屋根と照明 */
@@ -12008,7 +12092,7 @@ var SHOP=(function(){
     box(w,.18,.3,0xff8a3d,0,3.62,-edge-.48,pg);
     [-.3,0,.3].forEach(function(fx){
       [-.28,.18].forEach(function(fz){
-        var lamp=box(1.5,.09,.42,0xfff6c9,fx*w,3.34,fz*w,pg);
+        var lamp=box(.8,.07,.3,0xfff6c9,fx*w,3.6,fz*w,pg);
         lamp.castShadow=false;
       });
     });
@@ -12066,7 +12150,7 @@ var SHOP=(function(){
     box(6,4.4,7,0xb8c6dc,0,2.2,0,wh);
     box(6.6,.5,7.6,0x3b6ea5,0,4.65,0,wh);
     box(.16,2.8,3.4,0x5a6b85,3.05,1.4,0,wh);
-    var whSign=textSprite("📦",1.5,"rgba(255,243,224,.95)");whSign.position.set(3.3,4,0);wh.add(whSign);
+    var whSign=textSprite("📦",1.0,"rgba(255,243,224,.95)");whSign.position.set(3.3,4,0);wh.add(whSign);
     /* パレット */
     box(3.4,.22,3.4,0xa06a3a,palletPos.x,.11,palletPos.z,scene);
     /* 木・岩・雲 */
@@ -12094,7 +12178,7 @@ var SHOP=(function(){
     /* プレイヤー */
     var av=makeAvatar(0x12b5a5,0x2a3a9e,0xffd9b3,0x3a2a1a);
     scene.add(av.g);
-    player={av:av,pos:new THREE.Vector3(1.8,0,plotSize()*CELL/2+4.2),vy:0,y:0,face:Math.PI};
+    player={av:av,pos:new THREE.Vector3(0,0,plotSize()*CELL/2-3.4),vy:0,y:0,face:Math.PI};
     av.g.position.copy(player.pos);av.g.rotation.y=Math.PI;
     camFocus=player.pos.clone();
     rebuildPlot();
@@ -12113,7 +12197,12 @@ var SHOP=(function(){
     }
     for(i=0;i<S.staff.cashier;i++){
       var av2=makeAvatar(0xff5c7a,0x2a3a9e,0xffe3c2,0x6b3a1a);
-      av2.g.position.set(3+i*1.6,0,-5);scene.add(av2.g);
+      var reg0=registers()[0];
+      if(reg0){
+        var rd=[[0,1],[1,0],[0,-1],[-1,0]][reg0.rot%4];
+        av2.g.position.set(cellToWorld(reg0.gx)-rd[0]*1.7+i*1.2,0,cellToWorld(reg0.gz)-rd[1]*1.7);
+      }else av2.g.position.set(i*1.6,0,-4);
+      scene.add(av2.g);
       staffs.push({kind:"cashier",av:av2,pos:av2.g.position,state:"idle",target:null,box:null,wait:0});
     }
   }
@@ -12178,7 +12267,7 @@ var SHOP=(function(){
   function frontOf(item){
     var dirs=[[0,1],[1,0],[0,-1],[-1,0]];
     var d=dirs[item.rot%4];
-    return new THREE.Vector3(cellToWorld(item.gx)+d[0]*1.75,0,cellToWorld(item.gz)+d[1]*1.75);
+    return new THREE.Vector3(cellToWorld(item.gx)+d[0]*1.55,0,cellToWorld(item.gz)+d[1]*1.55);
   }
   function stockedShelves(){
     return S.items.filter(function(it){
@@ -12206,7 +12295,7 @@ var SHOP=(function(){
     g.fillText("¥"+fmtN(amt),258,80);
     var tex=new THREE.CanvasTexture(cv);tex.colorSpace=THREE.SRGBColorSpace;
     var sp=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,transparent:true,depthWrite:false}));
-    sp.scale.set(2.7,.96,1);return sp;
+    sp.scale.set(1.7,.6,1);return sp;
   }
   function refreshCashPile(){
     if(!scene||!S)return;
@@ -12219,11 +12308,11 @@ var SHOP=(function(){
       cashGroup.userData.tier=tier;
       while(cashGroup.children.length)cashGroup.remove(cashGroup.children[0]);
       cashLabel=null;cashLabelAmt=-1;
-      var pad=new THREE.Mesh(new THREE.CylinderGeometry(1.25,1.38,.14,28),
+      var pad=new THREE.Mesh(new THREE.CylinderGeometry(.85,.95,.14,28),
         new THREE.MeshStandardMaterial({color:0x16a34a,roughness:.45,
           emissive:0x0d6e35,emissiveIntensity:.7}));
       pad.position.y=.07;pad.receiveShadow=true;cashGroup.add(pad);
-      var ring=new THREE.Mesh(new THREE.TorusGeometry(.92,.05,10,32),
+      var ring=new THREE.Mesh(new THREE.TorusGeometry(.62,.04,10,32),
         new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.9}));
       ring.rotation.x=Math.PI/2;ring.position.y=.16;cashGroup.add(ring);
       var bills=[0,2,4,7,11][tier];
@@ -12232,7 +12321,7 @@ var SHOP=(function(){
           (i%3-1)*.14,.24+i*.14,(i%2? .1:-.1),cashGroup);
         b.rotation.y=(i%3-1)*.28;
       }
-      var moneyIc=textSprite("💵",.85);moneyIc.position.y=1.15;cashGroup.add(moneyIc);
+      var moneyIc=textSprite("💵",.55);moneyIc.position.y=.95;cashGroup.add(moneyIc);
       if(tier>0){
         var coin=new THREE.Mesh(new THREE.CylinderGeometry(.3,.3,.12,18),
           mat(0xffcf3f,.35));
@@ -12241,7 +12330,7 @@ var SHOP=(function(){
     }
     if(amt>0&&cashLabelAmt!==amt){
       if(cashLabel)cashGroup.remove(cashLabel);
-      cashLabel=cashLabelSprite(amt);cashLabel.position.y=1.85;
+      cashLabel=cashLabelSprite(amt);cashLabel.position.y=1.5;
       cashGroup.add(cashLabel);cashLabelAmt=amt;
     }else if(amt<=0&&cashLabel){
       cashGroup.remove(cashLabel);cashLabel=null;cashLabelAmt=-1;
@@ -12250,18 +12339,18 @@ var SHOP=(function(){
   /* ---------- 次の目的を示す矢印マーカー ---------- */
   function buildGuide(){
     guideGroup=new THREE.Group();
-    var cone=new THREE.Mesh(new THREE.ConeGeometry(.55,1.15,20),
+    var cone=new THREE.Mesh(new THREE.ConeGeometry(.34,.75,20),
       new THREE.MeshBasicMaterial({color:0xffe45e,transparent:true,opacity:.96,depthTest:false}));
-    cone.rotation.x=Math.PI;cone.position.y=3.5;cone.renderOrder=999;
+    cone.rotation.x=Math.PI;cone.position.y=2.9;cone.renderOrder=999;
     cone.name="guideCone";guideGroup.add(cone);
-    var ring=new THREE.Mesh(new THREE.TorusGeometry(1.05,.09,10,36),
+    var ring=new THREE.Mesh(new THREE.TorusGeometry(.72,.06,10,36),
       new THREE.MeshBasicMaterial({color:0x7CFC9B,transparent:true,opacity:.95,depthTest:false}));
     ring.rotation.x=Math.PI/2;ring.position.y=.22;ring.renderOrder=999;
     ring.name="guideRing";guideGroup.add(ring);
-    var beam=new THREE.Mesh(new THREE.CylinderGeometry(.16,.16,3.2,12,1,true),
+    var beam=new THREE.Mesh(new THREE.CylinderGeometry(.09,.09,2.6,12,1,true),
       new THREE.MeshBasicMaterial({color:0xffe45e,transparent:true,opacity:.28,
         depthTest:false,side:THREE.DoubleSide}));
-    beam.position.y=1.8;beam.renderOrder=998;guideGroup.add(beam);
+    beam.position.y=1.45;beam.renderOrder=998;guideGroup.add(beam);
     guideGroup.visible=false;scene.add(guideGroup);
   }
   function storeEdge(){return plotSize()*CELL/2}
@@ -12269,31 +12358,34 @@ var SHOP=(function(){
     var e=storeEdge();
     return Math.abs(pos.x)<e+.48&&pos.z<e+.48&&pos.z>-e-.48;
   }
-  function entranceWay(from,to){
-    var e=storeEdge(),x=clamp(from.x,-2,2);
+  /* 客は必ず正面入口、店員だけ西の裏口（倉庫側）を使う */
+  function entranceWay(from,to,who){
+    var e=storeEdge(),x=clamp(from.x,-1.6,1.6);
     if(insideStore(from)===insideStore(to))return [to];
-    if(from.x<-e&&insideStore(to)){
-      return [new THREE.Vector3(-e-1.7,0,2.1),new THREE.Vector3(-e+1.3,0,2.1),to];
-    }
-    if(insideStore(from)&&to.x<-e){
-      return [new THREE.Vector3(-e+1.3,0,2.1),new THREE.Vector3(-e-1.7,0,2.1),to];
+    if(who==="staff"){
+      if(!insideStore(from)&&insideStore(to)){
+        return [new THREE.Vector3(-e-1.7,0,2.1),new THREE.Vector3(-e+1.4,0,2.1),to];
+      }
+      if(insideStore(from)&&!insideStore(to)){
+        return [new THREE.Vector3(-e+1.4,0,2.1),new THREE.Vector3(-e-1.7,0,2.1),to];
+      }
     }
     if(insideStore(from)){
-      return [new THREE.Vector3(x,0,e-1.2),new THREE.Vector3(x,0,e+2.1),to];
+      return [new THREE.Vector3(x,0,e-1.4),new THREE.Vector3(x,0,e+2.4),to];
     }
-    return [new THREE.Vector3(x,0,e+2.1),new THREE.Vector3(x,0,e-1.2),to];
+    return [new THREE.Vector3(x,0,e+2.4),new THREE.Vector3(x,0,e-1.4),to];
   }
   function leaveWay(pos){
-    var e=storeEdge(),x=clamp(pos.x,-2,2);
+    var e=storeEdge(),x=clamp(pos.x,-1.6,1.6);
     var way=[];
-    if(insideStore(pos))way.push(new THREE.Vector3(x,0,e-1.2),new THREE.Vector3(x,0,e+2.1));
-    way.push(new THREE.Vector3(pos.x+rand(-8,8),0,13.2));
+    if(insideStore(pos))way.push(new THREE.Vector3(x,0,e-1.4),new THREE.Vector3(x,0,e+2.4));
+    way.push(new THREE.Vector3(rand(-11,11),0,13.4));
     return way;
   }
   function spawnCustomer(){
     if(customers.length>=14)return;
     var av=makeAvatar(choice(CUST_COLORS),choice(CUST_COLORS),choice([0xffd9b3,0xffe3c2,0xc98a5e]),choice([0x22262e,0x6b3a1a,0xd8b25a,0xff5c7a]));
-    av.g.position.set(rand(-16,16),0,12.6);
+    av.g.position.set(rand(-11,11),0,12.8);
     scene.add(av.g);
     var cust={av:av,pos:av.g.position,state:"enter",target:null,way:[],wait:0,
       patience:rand(26,40),prod:null,price:0,face:0,speed:rand(2.5,3.3)};
@@ -12301,7 +12393,7 @@ var SHOP=(function(){
     if(shelves.length&&registers().length){
       var sh=choice(shelves);
       cust.shelf=sh;cust.prod=sh.prod;
-      cust.way=entranceWay(cust.pos,frontOf(sh));
+      cust.way=entranceWay(cust.pos,frontOf(sh),"cust");
       cust.state="toShelf";
     }else{
       cust.way=[new THREE.Vector3(rand(-2,2),0,storeEdge()+2.3)];
@@ -12309,6 +12401,33 @@ var SHOP=(function(){
       cust.wait=rand(2,3.4);
     }
     customers.push(cust);
+  }
+  function collideNPC(pos,allowWest){
+    var se=storeEdge(),wx=se+.48,wz=se+.48,r=.34;
+    S.items.forEach(function(it){
+      if(it.type==="floor"||it.type==="plant"||it.type==="sign")return;
+      var cx=cellToWorld(it.gx),cz=cellToWorld(it.gz);
+      var hw=it.type==="wall"&&(it.rot%2===1)?.3:.88;
+      var hd=it.type==="wall"&&(it.rot%2===0)?.3:.88;
+      var dx=pos.x-cx,dz=pos.z-cz;
+      if(Math.abs(dx)<hw+r&&Math.abs(dz)<hd+r){
+        var px=hw+r-Math.abs(dx),pz=hd+r-Math.abs(dz);
+        if(px<pz)pos.x=cx+Math.sign(dx||1)*(hw+r);
+        else pos.z=cz+Math.sign(dz||1)*(hd+r);
+      }
+    });
+    /* 店舗の壁：正面中央（客）と西ドア（店員のみ）だけ通れる */
+    if(pos.z<wz&&pos.z>-wz){
+      if(Math.abs(Math.abs(pos.x)-wx)<r&&!(allowWest&&pos.x<0&&pos.z>1.05&&pos.z<3.15)){
+        pos.x=Math.sign(pos.x||1)*(wx+(Math.abs(pos.x)>wx?r:-r));
+      }
+    }
+    if(Math.abs(pos.x)<wx&&Math.abs(pos.z+wz)<r){
+      pos.z=-wz+(pos.z>-wz?r:-r);
+    }
+    if(Math.abs(pos.x)>2.62&&Math.abs(pos.x)<wx&&Math.abs(pos.z-wz)<r){
+      pos.z=wz+(pos.z>wz?r:-r);
+    }
   }
   function moveToward(ent,target,dt,speed){
     var dx=target.x-ent.pos.x,dz=target.z-ent.pos.z;
@@ -12319,6 +12438,7 @@ var SHOP=(function(){
     ent.face=Math.atan2(dx,dz);
     ent.av.g.rotation.y=ent.face;
     swing(ent.av,dt,sp,!!ent.carryProd);
+    collideNPC(ent.pos,ent.kind==="carrier"||ent.kind==="cashier");
     return false;
   }
   function queueSlot(idx){
@@ -12327,7 +12447,7 @@ var SHOP=(function(){
     var dirs=[[0,1],[1,0],[0,-1],[-1,0]];
     var d=dirs[reg.rot%4];
     var base=frontOf(reg);
-    return new THREE.Vector3(base.x+d[0]*idx*1.35,0,base.z+d[1]*idx*1.35);
+    return new THREE.Vector3(base.x+d[0]*idx*1.05,0,base.z+d[1]*idx*1.05);
   }
   function checkout(cust){
     S.cash=(S.cash||0)+cust.price;S.sales++;S.earned+=cust.price;
@@ -12349,6 +12469,15 @@ var SHOP=(function(){
     }
   }
   function updateCustomers(dt,t){
+    for(var a=0;a<customers.length;a++)for(var b=a+1;b<customers.length;b++){
+      var ca=customers[a],cb=customers[b];
+      var ddx=cb.pos.x-ca.pos.x,ddz=cb.pos.z-ca.pos.z,dd=Math.hypot(ddx,ddz);
+      if(dd>0.01&&dd<.85){
+        var push=(.85-dd)/2;
+        ca.pos.x-=ddx/dd*push;ca.pos.z-=ddz/dd*push;
+        cb.pos.x+=ddx/dd*push;cb.pos.z+=ddz/dd*push;
+      }
+    }
     var queue=customers.filter(function(c){return c.state==="queue"||c.state==="toQueue"});
     for(var i=customers.length-1;i>=0;i--){
       var c=customers[i];
@@ -12403,7 +12532,7 @@ var SHOP=(function(){
   function moveAlong(ent,dt,speed,target,key){
     if(ent.routeKey!==key){
       ent.routeKey=key;
-      ent.way=entranceWay(ent.pos,target);
+      ent.way=entranceWay(ent.pos,target,"staff");
     }
     if(ent.way&&ent.way.length>1){
       if(moveToward(ent,ent.way[0],dt,speed))ent.way.shift();
@@ -12486,13 +12615,13 @@ var SHOP=(function(){
     S.items.forEach(function(it){
       if(it.type==="floor")return;
       var cx=cellToWorld(it.gx),cz=cellToWorld(it.gz);
-      var hw=it.type==="wall"&&(it.rot%2===1)?.32:.92;
-      var hd=it.type==="wall"&&(it.rot%2===0)?.32:.92;
+      var hw=it.type==="wall"&&(it.rot%2===1)?.3:.88;
+      var hd=it.type==="wall"&&(it.rot%2===0)?.3:.88;
       var dx=pos.x-cx,dz=pos.z-cz;
-      if(Math.abs(dx)<hw+.42&&Math.abs(dz)<hd+.42){
-        var px=hw+.42-Math.abs(dx),pz=hd+.42-Math.abs(dz);
-        if(px<pz)pos.x=cx+Math.sign(dx||1)*(hw+.42);
-        else pos.z=cz+Math.sign(dz||1)*(hd+.42);
+      if(Math.abs(dx)<hw+.34&&Math.abs(dz)<hd+.34){
+        var px=hw+.34-Math.abs(dx),pz=hd+.34-Math.abs(dz);
+        if(px<pz)pos.x=cx+Math.sign(dx||1)*(hw+.34);
+        else pos.z=cz+Math.sign(dz||1)*(hd+.34);
       }
     });
     /* 店舗の壁（正面中央の入口と西側ドアは通れる） */
@@ -12564,7 +12693,7 @@ var SHOP=(function(){
         burst3(p.clone().add(new THREE.Vector3(0,2.6,0)),0xffe45e,12);
         sTone(988,.12,"triangle",.08);sTone(1319,.16,"triangle",.08,null,.07);
         sTone(1568,.2,"triangle",.07,null,.14);
-        setHint("💵 現金 ¥"+fmtN(got)+" 回収！");
+        setHint("💵 +¥"+fmtN(got));
         saveShop();autoHint();
         return;
       }
@@ -12575,7 +12704,7 @@ var SHOP=(function(){
     if(reg&&queueHead&&checkoutT<=0){
       checkoutT=.85;
       checkout(queueHead);
-      setHint("🧾 会計 ¥"+fmtN(queueHead.price)+"　💵レジ横にたまったよ");
+      setHint("🧾 ¥"+fmtN(queueHead.price));
       return;
     }
     /* 作業台に近づくと材料を自動で置く */
@@ -12656,11 +12785,11 @@ var SHOP=(function(){
     var el=$("shopHint");
     el.textContent=text;el.hidden=false;
     clearTimeout(toastTimer);
-    toastTimer=setTimeout(function(){el.hidden=true},2300);
+    toastTimer=setTimeout(function(){el.hidden=true},1600);
   }
   function autoHint(){
     if(buildMode){
-      $("shopObjective").textContent="🔨 前のマスに置けるよ";guideTarget=null;return;
+      $("shopObjective").textContent="🔨 置く場所をえらんでね";guideTarget=null;return;
     }
     var hasShelf=S.items.some(function(i){return i.type==="shelf"||i.type==="fridge"});
     var reg=registers()[0],bench=S.items.filter(function(i){return i.type==="bench"})[0];
@@ -12674,10 +12803,10 @@ var SHOP=(function(){
     if(!hasShelf||!reg||!bench){
       var miss=!hasShelf?["shelf","棚"]:(!reg?["register","レジ"]:["bench","作業台"]);
       var mp=padFor(miss[0]);
-      text="➡️ 🟩 "+miss[1]+"のパッドに立とう（店の前）";
+      text="🟩 "+miss[1]+"パッドへ";
       target=mp?mp.pos:null;
     }else if(queueHead){
-      text="➡️ 🧾 お客さんがレジで待ってるよ。レジに立とう";
+      text="🧾 レジへ";
       target=frontOf(reg);
     }else if(prodCarry){
       var P=PRODUCTS[prodCarry.id],best=null,bd=1e9;
@@ -12687,40 +12816,38 @@ var SHOP=(function(){
         if(d<bd){bd=d;best=it}
       });
       if(best){
-        text="➡️ "+P.icon+" "+P.name+"を棚に並べよう（近づくだけ）";
+        text=P.icon+" 棚へ並べよう";
         target=frontOf(best);
       }else{
         var sp=padFor("shelf");
-        text="➡️ 🟩 "+P.name+"の空き棚がないよ。棚のパッドに立とう";
+        text="🟩 棚パッドへ";
         target=sp?sp.pos:null;
       }
     }else if(ingCarry){
       var I=INGS[ingCarry.id];
-      text="➡️ "+I.icon+" "+I.name+"を作業台に運ぼう";
+      text=I.icon+" 作業台へ";
       target=frontOf(bench);
     }else if((S.cash||0)>0){
-      text="➡️ 💵 現金 ¥"+fmtN(S.cash)+" がレジ横に！歩いて回収しよう";
+      text="💵 現金 ¥"+fmtN(S.cash)+" 回収";
       target=collectorPos();
     }else if(!stockedShelves().length){
-      text="➡️ 📦 棚が空っぽ。左の倉庫で段ボールを抱えよう";
+      text="📦 倉庫へ";
       target=palletPos.clone();
     }else{
       var totalStock=stockedShelves().reduce(function(a,it){return a+it.stock},0);
       var affordPad=pads.filter(function(pd){return S.money>=pd.offer.cost})[0];
       if(totalStock<=5){
-        text="➡️ 📦 在庫が少ないよ。倉庫で段ボールを抱えよう";
+        text="📦 倉庫へ";
         target=palletPos.clone();
       }else if(affordPad){
-        text="➡️ 🟩 "+affordPad.offer.icon+" "+affordPad.offer.name+
-          " ¥"+fmtN(affordPad.offer.cost)+" のパッドに立とう（店の前）";
+        text="🟩 "+affordPad.offer.name+" ¥"+fmtN(affordPad.offer.cost)+" パッドへ";
         target=affordPad.pos;
       }else if(pads.length){
         var next=pads.slice().sort(function(x,y){return x.offer.cost-y.offer.cost})[0];
-        text="🏪 営業中！あと ¥"+fmtN(next.offer.cost-S.money)+" で "+
-          next.offer.icon+" "+next.offer.name+" が買えるよ";
+        text="🏪 あと¥"+fmtN(next.offer.cost-S.money)+"で"+next.offer.name;
         target=next.pos;
       }else{
-        text="🏪 営業中！お客さん "+customers.length+"人";
+        text="🏪 営業中 "+customers.length+"人";
         target=frontOf(reg);
       }
     }
@@ -12780,11 +12907,11 @@ var SHOP=(function(){
       var gz=rows[r];if(gz<0||gz>=size)continue;
       for(var c=0;c<gxPref.length;c++){
         var gx=gxPref[c];if(gx<0||gx>=size)continue;
-        if(!cellOccupied(gx,gz,type==="floor"))return {gx:gx,gz:gz};
+        if(!cellOccupied(gx,gz,type==="floor")&&!isDoorCell(gx,gz))return {gx:gx,gz:gz};
       }
     }
     for(var z=0;z<size;z++)for(var x=0;x<size;x++){
-      if(!cellOccupied(x,z,type==="floor"))return {gx:x,gz:z};
+      if(!cellOccupied(x,z,type==="floor")&&!isDoorCell(x,z))return {gx:x,gz:z};
     }
     return null;
   }
@@ -12794,22 +12921,22 @@ var SHOP=(function(){
     padGroup=new THREE.Group();scene.add(padGroup);
     pads=[];
     var edge=plotSize()*CELL/2;
-    var xs=[-5.2,0,5.2],padZ=edge+3.1;
+    var xs=[-5.4,0,5.4],padZ=edge+4.9;
     padOffers().forEach(function(offer,i){
       var afford=S.money>=offer.cost;
       var g=new THREE.Group();
       g.position.set(xs[i],0,padZ);
       var base=new THREE.Mesh(
-        new THREE.CylinderGeometry(1.5,1.62,.16,30),
+        new THREE.CylinderGeometry(1.05,1.16,.16,30),
         new THREE.MeshStandardMaterial({color:afford?0x22c55e:0xef4444,
           roughness:.45,emissive:afford?0x0d6e35:0x7f1d1d,emissiveIntensity:.85}));
       base.position.y=.08;base.receiveShadow=true;g.add(base);
       var ring=new THREE.Mesh(
-        new THREE.TorusGeometry(1.18,.055,10,36),
+        new THREE.TorusGeometry(.82,.045,10,36),
         new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.9}));
       ring.rotation.x=Math.PI/2;ring.position.y=.18;g.add(ring);
       var label=padLabelSprite(offer.icon,offer.name,offer.cost,afford);
-      label.position.y=2.35;g.add(label);
+      label.position.y=1.3;label.visible=false;g.add(label);
       padGroup.add(g);
       pads.push({offer:offer,g:g,base:base,label:label,afford:afford,
         pos:new THREE.Vector3(xs[i],0,padZ)});
@@ -12827,7 +12954,7 @@ var SHOP=(function(){
       pad.base.material.emissive.setHex(afford?0x0d6e35:0x7f1d1d);
       pad.g.remove(pad.label);
       pad.label=padLabelSprite(pad.offer.icon,pad.offer.name,pad.offer.cost,afford);
-      pad.label.position.y=2.35;pad.g.add(pad.label);
+      pad.label.position.y=1.3;pad.label.visible=false;pad.g.add(pad.label);
     });
   }
   function hidePadPrompt(){
@@ -12876,17 +13003,22 @@ var SHOP=(function(){
     pads.forEach(function(pad,i){
       var pulse=1+Math.sin(t*3.2+i*1.4)*.035;
       pad.base.scale.set(pulse,1,pulse);
-      pad.label.position.y=2.35+Math.sin(t*2.2+i)*.07;
+      var pd=Math.hypot(player.pos.x-pad.pos.x,player.pos.z-pad.pos.z);
+      pad.label.visible=pd<8;
+      if(pad.label.visible){
+        pad.label.position.y=1.3+Math.sin(t*2.2+i)*.05;
+        pad.label.material.opacity=clamp((8-pd)/2.5,0,1);
+      }
     });
     if(buildMode||sheetsOpen()){hidePadPrompt();padStandT=0;return}
     var standing=null;
     pads.forEach(function(pad){
       var d=Math.hypot(player.pos.x-pad.pos.x,player.pos.z-pad.pos.z);
-      if(d<1.5)standing=pad;
+      if(d<1.15)standing=pad;
     });
     if(!standing){
       if(pads.every(function(pad){
-        return Math.hypot(player.pos.x-pad.pos.x,player.pos.z-pad.pos.z)>2.1;
+        return Math.hypot(player.pos.x-pad.pos.x,player.pos.z-pad.pos.z)>1.8;
       }))padLock=false;
       padStandKey=null;padStandT=0;hidePadPrompt();
       return;
@@ -12955,9 +13087,10 @@ var SHOP=(function(){
       ghost.traverse(function(o){
         if(o.isMesh){o.material=o.material.clone();o.material.transparent=true;o.material.opacity=.62;o.castShadow=false}
       });
-      ghost.position.set(cellToWorld(buildCell.gx),.02,cellToWorld(buildCell.gz));
+      ghost.position.set(cellToWorld(buildCell.gx),0,cellToWorld(buildCell.gz));
       ghost.rotation.y=buildRot*Math.PI/2;
-      var ok=!cellOccupied(buildCell.gx,buildCell.gz,buildSel==="floor")&&S.money>=FURN[buildSel].cost;
+      var ok=!cellOccupied(buildCell.gx,buildCell.gz,buildSel==="floor")&&
+        !(buildSel!=="floor"&&isDoorCell(buildCell.gx,buildCell.gz))&&S.money>=FURN[buildSel].cost;
       if(!ok)ghost.traverse(function(o){if(o.isMesh&&o.material.color)o.material.color.setHex(0xff5c7a)});
     }
     scene.add(ghost);
@@ -12994,6 +13127,9 @@ var SHOP=(function(){
     }
     var F=FURN[buildSel];
     if(S.money<F.cost){setHint(F.name+"にはあと ¥"+fmtN(F.cost-S.money)+" 必要。売って稼ごう");sTone(200,.12,"square",.06);return}
+    if(buildSel!=="floor"&&isDoorCell(gx,gz)){
+      setHint("入口はあけておこう");sTone(200,.12,"square",.06);return;
+    }
     if(cellOccupied(gx,gz,buildSel==="floor")){
       setHint("そこは埋まってるよ");sTone(200,.12,"square",.06);return;
     }
@@ -13231,14 +13367,14 @@ var SHOP=(function(){
       if(Math.hypot(x-pt.sx,y-pt.sy)>9)pt.moved=true;
       if(pt.role==="joy"){
         var dx=x-joy.ox,dy=y-joy.oy;
-        var d=Math.hypot(dx,dy),max=56;
+        var d=Math.hypot(dx,dy),max=46;
         if(d>max){
           /* スティックの土台も指についてくる（戻すとすぐ止まれる） */
           joy.ox=x-dx/d*max;joy.oy=y-dy/d*max;
           showJoyBase(joy.ox,joy.oy);
           dx=x-joy.ox;dy=y-joy.oy;d=max;
         }
-        joy.x=dx/max;joy.y=dy/max;
+        if(d<5){joy.x=0;joy.y=0}else{joy.x=dx/max;joy.y=dy/max}
         $("joyKnob").style.transform=
           "translate(calc(-50% + "+dx+"px),calc(-50% + "+dy+"px))";
         if(buildMode)buildFollow=true;
@@ -13248,12 +13384,12 @@ var SHOP=(function(){
           pt.x=x;pt.y=y;
           var nd=Math.hypot(cams[0].x-cams[1].x,cams[0].y-cams[1].y);
           if(pinchDist>0&&nd>0){
-            camDist=clamp(camDist*pinchDist/nd,6,20);
+            camDist=clamp(camDist*pinchDist/nd,7,22);
           }
           pinchDist=nd;
         }else{
           camYaw-=(x-pt.x)*.0075;
-          camPitch=clamp(camPitch+(y-pt.y)*.0048,.16,1.08);
+          camPitch=clamp(camPitch+(y-pt.y)*.0048,.22,1.15);
           pt.x=x;pt.y=y;
         }
       }
@@ -13304,6 +13440,10 @@ var SHOP=(function(){
     $("shopActionBtn").addEventListener("click",function(){
       if(actionNow){var fn=actionNow.fn;actionNow=null;$("shopActionBtn").hidden=true;fn()}
     });
+    $("shopMenuBtn").addEventListener("click",function(){
+      sTone(760,.06,"sine",.04);$("shopMenu").classList.toggle("open");
+    });
+    $("shopMenu").addEventListener("click",function(){$("shopMenu").classList.remove("open")});
     $("shopBuildBtn").addEventListener("click",function(){
       sTone(880,.07,"triangle",.05);setBuildMode(!buildMode);
     });
@@ -13368,10 +13508,10 @@ var SHOP=(function(){
     if(keys["w"]||keys["arrowup"])mz-=1;
     if(keys["s"]||keys["arrowdown"])mz+=1;
     var mag=Math.hypot(mx,mz);
-    if(mag>.1&&!sheetsOpen()){
+    if(mag>.07&&!sheetsOpen()){
       var tilt=Math.min(1,mag);
       mx/=mag;mz/=mag;
-      var speed=(2.5+4.1*tilt)*(1+S.up.speed*.16);
+      var speed=(1.1+5.9*Math.pow(tilt,1.15))*(1+S.up.speed*.16);
       var vx=(mx*Math.cos(camYaw)+mz*Math.sin(camYaw));
       var vz=(-mx*Math.sin(camYaw)+mz*Math.cos(camYaw));
       player.pos.x+=vx*speed*dt;
@@ -13397,19 +13537,19 @@ var SHOP=(function(){
     /* 向きをなめらかに */
     var cur=player.av.g.rotation.y;
     var diff=((player.face-cur+Math.PI*3)%(Math.PI*2))-Math.PI;
-    player.av.g.rotation.y=cur+diff*Math.min(1,dt*14);
+    player.av.g.rotation.y=cur+diff*Math.min(1,dt*18);
     /* カメラ（滑らか追従・ピンチで距離が変わる） */
-    var targetDist=buildMode?Math.max(camDist,13.5):camDist;
+    var targetDist=buildMode?Math.max(camDist,15):camDist;
     camDistCur+=(targetDist-camDistCur)*Math.min(1,dt*6);
-    var pitch=buildMode?Math.max(camPitch,.68):camPitch;
+    var pitch=buildMode?Math.max(camPitch,.92):camPitch;
     if(!camFocus)camFocus=player.pos.clone();
-    camFocus.lerp(player.pos,Math.min(1,dt*9));
+    camFocus.lerp(player.pos,Math.min(1,dt*12));
     var back=Math.cos(pitch)*camDistCur;
     var camTarget=new THREE.Vector3(
       camFocus.x+Math.sin(camYaw)*back,
       Math.sin(pitch)*camDistCur+.6,
       camFocus.z+Math.cos(camYaw)*back);
-    camera.position.lerp(camTarget,Math.min(1,dt*8));
+    camera.position.lerp(camTarget,Math.min(1,dt*10));
     camera.lookAt(camFocus.x,1.55,camFocus.z);
     /* 雲 */
     scene.children.forEach(function(o){
@@ -13452,7 +13592,7 @@ var SHOP=(function(){
         guideGroup.position.set(guideTarget.x,0,guideTarget.z);
         var cone=guideGroup.getObjectByName("guideCone");
         var ring=guideGroup.getObjectByName("guideRing");
-        if(cone){cone.position.y=3.45+Math.sin(t*4.2)*.28;cone.rotation.y=t*2.4}
+        if(cone){cone.position.y=2.9+Math.sin(t*4.2)*.2;cone.rotation.y=t*2.4}
         if(ring){var rp=1+Math.sin(t*4.2)*.13;ring.scale.set(rp,rp,1)}
       }
     }
@@ -13468,13 +13608,13 @@ var SHOP=(function(){
       var mg=itemMeshes[mid];
       if(mg.userData.popT!==undefined&&mg.userData.popT<1){
         mg.userData.popT=Math.min(1,mg.userData.popT+dt*2.1);
-        var pk=mg.userData.popT,c1=1.70158,c3=c1+1;
-        var sc=1+c3*Math.pow(pk-1,3)+c1*Math.pow(pk-1,2);
+        var pk=mg.userData.popT;
+        var sc=.55+.45*(1-Math.pow(1-pk,3));
         mg.scale.set(sc,sc,sc);
         if(pk>=1)mg.scale.set(1,1,1);
       }
     }
-    if(cashLabel)cashLabel.position.y=1.85+Math.sin(t*2.6)*.08;
+    if(cashLabel)cashLabel.position.y=1.5+Math.sin(t*2.6)*.06;
     renderer.render(scene,camera);
   }
   function start(){
@@ -13484,6 +13624,11 @@ var SHOP=(function(){
     padLock=true;
     setBuildMode(false);
     $("craftSheet").hidden=true;$("manageSheet").hidden=true;
+    $("shopMenu").classList.remove("open");
+    /* 入口の内側から、店全体が見える引きのカメラで開始 */
+    player.pos.set(0,0,storeEdge()-3.4);player.y=0;player.vy=0;player.face=Math.PI;
+    player.av.g.position.copy(player.pos);player.av.g.rotation.y=Math.PI;
+    camYaw=0;camPitch=.92;camDist=15;camDistCur=15;
     syncMoney();updateCarryUI();buildPads();autoHint();
     /* カメラをキャラの後ろにスナップ（入った瞬間から見やすい） */
     camFocus=player.pos.clone();
