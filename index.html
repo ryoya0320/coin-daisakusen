@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
-<meta name="build" content="2026-12-18-ex-no1001-dur5-fix4" />
+<meta name="build" content="2026-12-18-no-knockback" />
 <script>
 /* iPhoneのピンチ／ダブルタップ拡大を全画面で抑止する。
    縦スクロール・ドラッグ移動・ボタン・入力欄は通常どおり使えるよう、
@@ -839,7 +839,7 @@
             <div class="rule"><div class="ic">◆</div><p>宝石を集めて<br><span>レベルアップ</span></p></div>
             <div class="rule"><div class="ic">✎</div><p>文章で技を作り<br><span>AI鑑定で買う</span></p></div>
           </div>
-          <p class="fine">PCは WASD / 矢印キーでも移動OK。エリアは画面よりずっと広いよ。右下のミニマップで自分の位置を確認してね。敵を倒すと右下の「必殺」ゲージがたまって、満タンでタップすると画面の敵を吹き飛ばせるよ。宝箱を拾うとイベント選択が出ることもあるよ。強化の一覧は一時停止画面で見られるよ。技は「技工房」で文章を書いて作るよ。AIが文章の強さを鑑定してランク（F〜LR）とコイン価格を決めるから、強い言葉ほど強くて高い技になる。買った技は2つまで装備できて、プレイ中は左下のボタンで発動。使って倒すほど熟練度がたまってLv.100まで「極めて」いけるよ（節目で追加強化あり）。店員は「店員ガチャ」で手に入るよ。</p>
+          <p class="fine">PCは WASD / 矢印キーでも移動OK。エリアは画面よりずっと広いよ。右下のミニマップで自分の位置を確認してね。敵を倒すと右下の「必殺」ゲージがたまって、満タンでタップすると画面の敵に大ダメージを与えられるよ。宝箱を拾うとイベント選択が出ることもあるよ。強化の一覧は一時停止画面で見られるよ。技は「技工房」で文章を書いて作るよ。AIが文章の強さを鑑定してランク（F〜LR）とコイン価格を決めるから、強い言葉ほど強くて高い技になる。買った技は2つまで装備できて、プレイ中は左下のボタンで発動。使って倒すほど熟練度がたまってLv.100まで「極めて」いけるよ（節目で追加強化あり）。店員は「店員ガチャ」で手に入るよ。</p>
         </details>
       </div>
 
@@ -3066,7 +3066,12 @@ function shoot(s){
   sfx.shoot();
   return true;
 }
-function damageEnemy(e,dmg,crit,kbx,kby){
+/* プレイヤーの攻撃（通常攻撃・自作技・必殺フィーバー・爆発など）では
+   敵をノックバックさせない。kbx/kbyは受け取っても使わない。
+   allowKb=true の時だけ吹き飛ぶのは、プレイヤー由来でないもの
+   （爆発エリートの自爆、電車帯・ボス爆発ゾーン等のステージギミック）だけ。
+   ブラックホール／吸い込み技の引き寄せは技の仕様として別処理で残す。 */
+function damageEnemy(e,dmg,crit,kbx,kby,allowKb){
   if(e.dead)return;
   if(e.shieldHp>0){
     var absorbed=Math.min(e.shieldHp,dmg*.75);
@@ -3074,7 +3079,7 @@ function damageEnemy(e,dmg,crit,kbx,kby){
     if(e.shieldHp<=0){floater(e.x,e.y-e.r-18,"バリア破壊！","#8be9fd",14,true);burst(e.x,e.y,"#8be9fd",20,220,5);sfx.shield()}
   }
   e.hp-=dmg;e.hitFlash=.09;
-  if(kbx!==undefined){e.kbx+=kbx;e.kby+=kby}
+  if(allowKb&&kbx!==undefined){e.kbx+=kbx;e.kby+=kby}
   if(crit||dmg>=60||Math.random()<.4)
     floater(e.x,e.y-e.r-4,Math.round(dmg),crit?"#ffe45e":"rgba(255,255,255,.92)",crit?18:12);
   if(e.hp<=0){e.dead=true;killEnemy(e)}
@@ -3106,7 +3111,7 @@ function killEnemy(e){
     floater(e.x,e.y-40,"爆発！","#ffb03a",17,true);
     if(dist2(e.x,e.y,G.px,G.py)<Math.pow(120*S,2))hurtPlayer(16);
     G.enemies.slice().forEach(function(o){
-      if(o!==e&&!o.dead&&dist2(e.x,e.y,o.x,o.y)<Math.pow(130*S+o.r,2))damageEnemy(o,120,false,(o.x-e.x)*3,(o.y-e.y)*3);
+      if(o!==e&&!o.dead&&dist2(e.x,e.y,o.x,o.y)<Math.pow(130*S+o.r,2))damageEnemy(o,120,false,(o.x-e.x)*3,(o.y-e.y)*3,true);
     });
   }
   if(e.eliteKind==="splitter"&&!e.small){
@@ -3278,7 +3283,7 @@ function activateFever(){
   G.invuln=Math.max(G.invuln,1.4);G.slowmo=.22;G.shake=14;G.flash=.18;
   sfx.boom();sfx.ssr();if(navigator.vibrate)navigator.vibrate([50,40,90]);
   burst(G.px,G.py,"#ffe45e",70,420,7);burst(G.px,G.py,"#ff8a3d",46,320,6);
-  toast("✦ 必殺フィーバー！","画面の敵を吹き飛ばした！");
+  toast("✦ 必殺フィーバー！","画面の敵に大ダメージ！");
   var s2=st(),dmg=Math.max(260,s2.dmg*9);
   G.enemyShots=[];
   G.enemies.slice().forEach(function(e){
@@ -4068,7 +4073,7 @@ function updateZones(dt){
       sfx.boom();G.shake=Math.max(G.shake,7);
       burst(G.px,z.y,"#ffe45e",26,340,6);
       if(inZone({x:G.px,y:G.py}))hurtPlayer(z.dmg);
-      G.enemies.slice().forEach(function(e){if(!e.dead&&inZone(e))damageEnemy(e,220,true,(e.x-G.px)*2,0)});
+      G.enemies.slice().forEach(function(e){if(!e.dead&&inZone(e))damageEnemy(e,220,true,(e.x-G.px)*2,0,true)});
     }else{
       burst(z.x,z.y,z.kind==="rain"?"#8be9fd":z.kind==="hot"?"#ff8a3d":"#ff5c7a",30,300,6);
       if(z.kind==="rain"){sfx.zap();G.bolts.push({x1:z.x,y1:z.y-260,x2:z.x,y2:z.y,life:.2})}
@@ -4076,7 +4081,7 @@ function updateZones(dt){
       G.shake=Math.max(G.shake,4);
       if(inZone({x:G.px,y:G.py}))hurtPlayer(z.dmg);
       G.enemies.slice().forEach(function(e){
-        if(!e.dead&&inZone(e))damageEnemy(e,z.kind==="bossBlast"?90:150,false,(e.x-z.x)*2.4,(e.y-z.y)*2.4);
+        if(!e.dead&&inZone(e))damageEnemy(e,z.kind==="bossBlast"?90:150,false,(e.x-z.x)*2.4,(e.y-z.y)*2.4,true);
       });
     }
     if(state!=="playing")return;
