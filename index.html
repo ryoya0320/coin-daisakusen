@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
-<meta name="build" content="2026-12-19-shop-compact-fix" />
+<meta name="build" content="2026-12-19-shop-carry-customer-fix" />
 <script>
 /* iPhoneのピンチ／ダブルタップ拡大を全画面で抑止する。
    縦スクロール・ドラッグ移動・ボタン・入力欄は通常どおり使えるよう、
@@ -12209,6 +12209,7 @@ var SHOP=(function(){
   /* ---------- 段ボール ---------- */
   function boxMesh(kind,id){
     var g=new THREE.Group();
+    g.userData.carryBox=true;
     box(.78,.62,.78,0xc98d4e,0,.31,0,g);
     box(.82,.1,.82,0xa06a3a,0,.64,0,g);
     var icon=kind==="prod"?PRODUCTS[id].icon:INGS[id].icon;
@@ -12250,11 +12251,51 @@ var SHOP=(function(){
     boxes.push({kind:kind,id:id,mesh:mesh,state:"pallet"});
   }
   function carryCapacity(){return 1+S.up.carry}
+  /* 箱の見た目は「今持っている箱」だけを頭上に残す。
+     棚へ並べる／作業台へ置く時は親（プレイヤー）から外す。
+     scene.remove() ではプレイヤーの子になった箱は消えず、
+     持っていないのに頭上に山が残るバグになる。 */
+  function removeBoxMesh(b){
+    if(b&&b.mesh&&b.mesh.parent)b.mesh.parent.remove(b.mesh);
+  }
+  function validateCarry(){
+    var seen=[];
+    carry=carry.filter(function(b){
+      if(!b||seen.indexOf(b)>=0||boxes.indexOf(b)<0||b.state!=="carried"){
+        removeBoxMesh(b);return false;
+      }
+      seen.push(b);return true;
+    });
+    while(carry.length>carryCapacity()){
+      var extra=carry.pop();
+      extra.state="ground";extra.noPickup=elapsed+3;
+      if(player){
+        scene.add(extra.mesh);
+        extra.mesh.position.set(player.pos.x+1.2,0,player.pos.z);
+      }else removeBoxMesh(extra);
+    }
+  }
   function attachCarryVisual(){
+    if(!player)return;
+    validateCarry();
+    /* 持っていない箱の見た目が頭上に残っていたら全部外す（既存セッションの不整合も直す） */
+    player.av.g.children.slice().forEach(function(ch){
+      if(ch.userData&&ch.userData.carryBox&&
+         !carry.some(function(b){return b.mesh===ch})){
+        player.av.g.remove(ch);
+      }
+    });
     carry.forEach(function(b,i){
       if(b.mesh.parent!==player.av.g)player.av.g.add(b.mesh);
       b.mesh.position.set(0,2.72+i*.66,0);
       b.mesh.rotation.y=0;
+    });
+  }
+  function pruneStaffVisual(st){
+    st.av.g.children.slice().forEach(function(ch){
+      if(ch.userData&&ch.userData.carryBox&&(!st.box||st.box.mesh!==ch)){
+        st.av.g.remove(ch);
+      }
     });
   }
   function detachBox(b,pos){
@@ -12382,23 +12423,176 @@ var SHOP=(function(){
     way.push(new THREE.Vector3(rand(-11,11),0,13.4));
     return way;
   }
+  /* ---------- 経路探索（家具・壁をよけて通路を通る） ----------
+     直進＋押し戻しだけだと客同士・家具の角で永久に止まるので、
+     0.5マスの格子で入口→棚→レジ列→出口の経路を引く。 */
+  var queueSeq=0;
+  function navBlocked(x,z,allowWest){
+    var e=storeEdge(),wx=e+.48,wz=e+.48,r=.42,i,it,cx,cz,hw,hd;
+    for(i=0;i<S.items.length;i++){
+      it=S.items[i];
+      if(it.type==="floor"||it.type==="plant"||it.type==="sign")continue;
+      cx=cellToWorld(it.gx);cz=cellToWorld(it.gz);
+      hw=(it.type==="wall"&&(it.rot%2===1)?.3:.88)+r;
+      hd=(it.type==="wall"&&(it.rot%2===0)?.3:.88)+r;
+      if(Math.abs(x-cx)<hw&&Math.abs(z-cz)<hd)return true;
+    }
+    if(Math.abs(z+wz)<r&&Math.abs(x)<wx+r)return true;              /* 奥の壁 */
+    if(Math.abs(z-wz)<r&&Math.abs(x)<wx+r&&Math.abs(x)>2.2)return true; /* 正面（中央入口だけ開く） */
+    if(Math.abs(x-wx)<r&&Math.abs(z)<wz)return true;                /* 東の壁 */
+    if(Math.abs(x+wx)<r&&Math.abs(z)<wz&&
+       !(allowWest&&z>1.05&&z<3.15))return true;                    /* 西の壁（店員だけ裏口） */
+    if(x<-11.2&&x>-17.8&&z>-5.8&&z<1.8)return true;                /* 倉庫 */
+    return false;
+  }
+  function nearestFreePoint(pt,allowWest){
+    if(!navBlocked(pt.x,pt.z,allowWest))return pt.clone();
+    for(var rad=.5;rad<=4;rad+=.5){
+      for(var a=0;a<16;a++){
+        var x=pt.x+Math.cos(a/16*Math.PI*2)*rad;
+        var z=pt.z+Math.sin(a/16*Math.PI*2)*rad;
+        if(!navBlocked(x,z,allowWest))return new THREE.Vector3(x,0,z);
+      }
+    }
+    return pt.clone();
+  }
+  function navLOS(x0,z0,x1,z1,allowWest){
+    var d=Math.hypot(x1-x0,z1-z0),steps=Math.max(1,Math.ceil(d/.2));
+    for(var i=1;i<steps;i++){
+      if(navBlocked(x0+(x1-x0)*i/steps,z0+(z1-z0)*i/steps,allowWest))return false;
+    }
+    return true;
+  }
+  function findPath(from,to,allowWest){
+    var e=storeEdge(),step=.5;
+    var minX=Math.min(-13,-e-2.5),maxX=Math.max(13,e+2.5);
+    var minZ=-e-2.5,maxZ=Math.max(14.5,e+3.5);
+    var nx=Math.floor((maxX-minX)/step)+1,nz=Math.floor((maxZ-minZ)/step)+1;
+    var start=nearestFreePoint(from,allowWest),goal=nearestFreePoint(to,allowWest);
+    function ix(x){return clamp(Math.round((x-minX)/step),0,nx-1)}
+    function iz(z){return clamp(Math.round((z-minZ)/step),0,nz-1)}
+    var sx=ix(start.x),sz=iz(start.z),gx=ix(goal.x),gz=iz(goal.z);
+    var prev=new Int32Array(nx*nz).fill(-2);
+    var q=[sz*nx+sx];prev[sz*nx+sx]=-1;
+    var dirs=[[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]];
+    function freeCell(cx,cz){
+      if(cx<0||cz<0||cx>=nx||cz>=nz)return false;
+      return !navBlocked(minX+cx*step,minZ+cz*step,allowWest);
+    }
+    for(var qi=0;qi<q.length;qi++){
+      var cur=q[qi],cx=cur%nx,cz=Math.floor(cur/nx);
+      if(cx===gx&&cz===gz)break;
+      for(var di=0;di<dirs.length;di++){
+        var dx=dirs[di][0],dz=dirs[di][1],tx=cx+dx,tz=cz+dz;
+        if(tx<0||tz<0||tx>=nx||tz>=nz)continue;
+        if(prev[tz*nx+tx]!==-2)continue;
+        if(!freeCell(tx,tz))continue;
+        if(dx&&dz&&(!freeCell(cx+dx,cz)||!freeCell(cx,cz+dz)))continue;
+        prev[tz*nx+tx]=cur;q.push(tz*nx+tx);
+      }
+    }
+    if(prev[gz*nx+gx]===-2)return [goal];
+    var pts=[],node=gz*nx+gx;
+    while(node!==-1){
+      pts.push(new THREE.Vector3(minX+(node%nx)*step,0,minZ+Math.floor(node/nx)*step));
+      node=prev[node];
+    }
+    pts.reverse();
+    if(pts.length)pts[pts.length-1]=goal;
+    /* 見通せる区間は直線にまとめる */
+    var smooth=[],curPt=from.clone(),idx=0;
+    while(idx<pts.length){
+      var far=idx;
+      for(var j=pts.length-1;j>idx;j--){
+        if(navLOS(curPt.x,curPt.z,pts[j].x,pts[j].z,allowWest)){far=j;break}
+      }
+      smooth.push(pts[far]);curPt=pts[far];idx=far+1;
+    }
+    return smooth;
+  }
+  function setPath(ent,goal,allowWest){
+    ent.goal=goal.clone();
+    ent.pathTarget=goal.clone();
+    ent.path=findPath(ent.pos,goal,allowWest);
+    ent.stuckT=0;ent.stuckX=ent.pos.x;ent.stuckZ=ent.pos.z;
+  }
+  function followPath(ent,dt,speed,arriveR){
+    var target=ent.pathTarget;
+    if(target&&Math.hypot(ent.pos.x-target.x,ent.pos.z-target.z)<=(arriveR||.45)){
+      return true;
+    }
+    if(!ent.path||!ent.path.length)return true;
+    while(ent.path.length&&
+          Math.hypot(ent.pos.x-ent.path[0].x,ent.pos.z-ent.path[0].z)<.34){
+      ent.path.shift();
+    }
+    if(!ent.path.length)return true;
+    moveToward(ent,ent.path[0],dt,speed);
+    return !!(target&&Math.hypot(ent.pos.x-target.x,ent.pos.z-target.z)<=(arriveR||.45));
+  }
+  /* 進めていないままなら経路を引き直し、それでもだめなら安全な通路へ戻す */
+  function stuckWatchdog(ent,dt,active,allowWest){
+    if(!active||!ent.goal){
+      ent.stuckT=0;ent.stuckX=ent.pos.x;ent.stuckZ=ent.pos.z;return;
+    }
+    if(ent.stuckX===undefined){ent.stuckX=ent.pos.x;ent.stuckZ=ent.pos.z;ent.stuckT=0}
+    ent.stuckT+=dt;
+    if(ent.stuckT<1.8)return;
+    var moved=Math.hypot(ent.pos.x-ent.stuckX,ent.pos.z-ent.stuckZ);
+    ent.stuckT=0;ent.stuckX=ent.pos.x;ent.stuckZ=ent.pos.z;
+    if(moved>=.35){ent.repaths=0;return}
+    ent.repaths=(ent.repaths||0)+1;
+    if(ent.repaths>=3){
+      var e=storeEdge();
+      var safe=insideStore(ent.goal)?
+        new THREE.Vector3(0,0,e-1.7):new THREE.Vector3(0,0,e+2.8);
+      safe=nearestFreePoint(safe,allowWest);
+      ent.pos.copy(safe);
+      ent.repaths=0;
+    }
+    setPath(ent,ent.goal,allowWest);
+  }
+  function shelfStandPoint(sh){
+    var dirs=[[0,1],[1,0],[0,-1],[-1,0]],d=dirs[sh.rot%4];
+    var same=customers.filter(function(c){
+      return c.state==="toShelf"&&c.shelf===sh;
+    }).length;
+    var offsets=[0,-.75,.75,-1.15,1.15,-.4,.4];
+    var off=offsets[same%offsets.length];
+    var base=frontOf(sh);
+    return new THREE.Vector3(base.x+d[1]*off,0,base.z-d[0]*off);
+  }
+  function setLeave(c){
+    c.state="leave";c.leaveT=0;
+    setPath(c,new THREE.Vector3(rand(-11,11),0,13.4),false);
+  }
+  function queueOrder(){
+    return customers.filter(function(c){
+      return c.state==="queue"||c.state==="toQueue";
+    }).sort(function(a,b){return (a.joinSeq||0)-(b.joinSeq||0)});
+  }
+  function queueHeadCust(){
+    var q=queueOrder();
+    return q.length&&q[0].state==="queue"?q[0]:null;
+  }
   function spawnCustomer(){
     if(customers.length>=14)return;
     var av=makeAvatar(choice(CUST_COLORS),choice(CUST_COLORS),choice([0xffd9b3,0xffe3c2,0xc98a5e]),choice([0x22262e,0x6b3a1a,0xd8b25a,0xff5c7a]));
     av.g.position.set(rand(-11,11),0,12.8);
     scene.add(av.g);
     var cust={av:av,pos:av.g.position,state:"enter",target:null,way:[],wait:0,
-      patience:rand(26,40),prod:null,price:0,face:0,speed:rand(2.5,3.3)};
+      patience:rand(34,50),prod:null,price:0,face:0,speed:rand(2.5,3.3),
+      path:null,pathTarget:null,goal:null,age:0,leaveT:0,joinSeq:0,repaths:0};
     var shelves=stockedShelves();
     if(shelves.length&&registers().length){
       var sh=choice(shelves);
       cust.shelf=sh;cust.prod=sh.prod;
-      cust.way=entranceWay(cust.pos,frontOf(sh),"cust");
       cust.state="toShelf";
+      setPath(cust,shelfStandPoint(sh),false);
     }else{
-      cust.way=[new THREE.Vector3(rand(-2,2),0,storeEdge()+2.3)];
       cust.state="look";
       cust.wait=rand(2,3.4);
+      setPath(cust,new THREE.Vector3(rand(-2,2),0,storeEdge()+2.3),false);
     }
     customers.push(cust);
   }
@@ -12447,7 +12641,16 @@ var SHOP=(function(){
     var dirs=[[0,1],[1,0],[0,-1],[-1,0]];
     var d=dirs[reg.rot%4];
     var base=frontOf(reg);
-    return new THREE.Vector3(base.x+d[0]*idx*1.05,0,base.z+d[1]*idx*1.05);
+    /* 列は入口の外へ伸ばさず、レジ前の通路に沿って横へ曲げる */
+    var perp=[-d[1],d[0]];
+    var x=base.x+perp[0]*idx*1.05,z=base.z+perp[1]*idx*1.05;
+    var lim=storeEdge()-.8,over=0;
+    if(x<-lim){over=-lim-x;x=-lim}
+    if(x>lim){over=x-lim;x=lim}
+    if(z<-lim){over=-lim-z;z=-lim}
+    if(z>lim){over=z-lim;z=lim}
+    if(over>0){x-=d[0]*over;z-=d[1]*over}
+    return new THREE.Vector3(x,0,z);
   }
   function checkout(cust){
     S.cash=(S.cash||0)+cust.price;S.sales++;S.earned+=cust.price;
@@ -12456,8 +12659,7 @@ var SHOP=(function(){
     burst3(cust.pos.clone().add(new THREE.Vector3(0,2.4,0)),0xffe45e,12);
     burst3(cust.pos.clone().add(new THREE.Vector3(0,2.2,0)),0xff8ab5,8);
     sTone(1180,.1,"square",.05);sTone(1560,.16,"square",.05,null,.07);
-    cust.state="leave";
-    cust.way=leaveWay(cust.pos);
+    setLeave(cust);
     saveShop();
   }
   function burst3(pos,color,n){
@@ -12469,87 +12671,119 @@ var SHOP=(function(){
     }
   }
   function updateCustomers(dt,t){
+    /* 客同士の押し合い。列で待っている客は動かさず、動く側だけよける。
+       押し出した後は家具・壁の外へ戻す。 */
     for(var a=0;a<customers.length;a++)for(var b=a+1;b<customers.length;b++){
       var ca=customers[a],cb=customers[b];
       var ddx=cb.pos.x-ca.pos.x,ddz=cb.pos.z-ca.pos.z,dd=Math.hypot(ddx,ddz);
-      if(dd>0.01&&dd<.85){
-        var push=(.85-dd)/2;
-        ca.pos.x-=ddx/dd*push;ca.pos.z-=ddz/dd*push;
-        cb.pos.x+=ddx/dd*push;cb.pos.z+=ddz/dd*push;
+      if(dd>0.01&&dd<.8){
+        var push=.8-dd;
+        var aWait=ca.state==="queue",bWait=cb.state==="queue";
+        if(aWait&&bWait)continue;
+        if(aWait){cb.pos.x+=ddx/dd*push;cb.pos.z+=ddz/dd*push}
+        else if(bWait){ca.pos.x-=ddx/dd*push;ca.pos.z-=ddz/dd*push}
+        else{
+          ca.pos.x-=ddx/dd*push/2;ca.pos.z-=ddz/dd*push/2;
+          cb.pos.x+=ddx/dd*push/2;cb.pos.z+=ddz/dd*push/2;
+        }
+        collideNPC(ca.pos,false);collideNPC(cb.pos,false);
       }
     }
-    var queue=customers.filter(function(c){return c.state==="queue"||c.state==="toQueue"});
+    var queue=queueOrder();
     for(var i=customers.length-1;i>=0;i--){
       var c=customers[i];
+      c.age=(c.age||0)+dt;
+      /* 旧セッションの客など、経路が無ければ今の目的へ引き直す */
+      if(!c.path&&!c.goal){
+        if(c.state==="toShelf"&&c.shelf)setPath(c,shelfStandPoint(c.shelf),false);
+        else if(c.state==="leave")setLeave(c);
+        else if(c.state==="look")setPath(c,new THREE.Vector3(0,0,storeEdge()+2.3),false);
+      }
       if(c.state==="toShelf"){
-        if(c.way.length){if(moveToward(c,c.way[0],dt,c.speed))c.way.shift()}
-        else{
+        if(c.age>55){setLeave(c)}
+        else if(followPath(c,dt,c.speed,.5)){
           var sh=c.shelf;
-          if(sh&&sh.stock>0&&sh.prod===c.prod){
+          if(sh&&sh.stock>0&&sh.prod===c.prod&&
+             Math.hypot(c.pos.x-cellToWorld(sh.gx),c.pos.z-cellToWorld(sh.gz))<3.2){
             /* 高すぎると買わないことも */
             var ratio=S.prices[c.prod]/PRODUCTS[c.prod].base;
             if(ratio>1.9&&Math.random()<.55){
               S.pop=clamp(S.pop-.5,0,100);
-              c.state="leave";c.way=leaveWay(c.pos);
+              setLeave(c);
               burst3(c.pos.clone().add(new THREE.Vector3(0,2.4,0)),0x9aa3b8,6);
             }else{
               sh.stock--;refreshStockVisual(sh);saveShop();
               c.price=S.prices[c.prod];c.carryProd=true;
               var sp=textSprite(PRODUCTS[c.prod].icon,.6);
               sp.position.set(0,2.95,0);c.av.g.add(sp);c.prodSprite=sp;
-              c.state="toQueue";
+              c.state="toQueue";c.joinSeq=++queueSeq;
+              c.path=null;c.pathTarget=null;c.goal=null;c.repaths=0;
             }
           }else{
-            c.state="leave";c.way=leaveWay(c.pos);
+            setLeave(c);
           }
         }
+        stuckWatchdog(c,dt,c.state==="toShelf",false);
       }else if(c.state==="toQueue"||c.state==="queue"){
         var idx=queue.indexOf(c);
         var slot=queueSlot(Math.max(0,idx));
-        if(moveToward(c,slot,dt,c.speed)){c.state="queue";idlePose(c.av,t,true)}
+        /* 前が進んで自分の場所が変わったら、そこへ詰める経路を引き直す */
+        if(!c.pathTarget||
+           Math.hypot(slot.x-c.pathTarget.x,slot.z-c.pathTarget.z)>.55){
+          setPath(c,slot,false);
+        }
+        var arrived=followPath(c,dt,c.speed,.42);
+        c.state=arrived?"queue":"toQueue";
+        if(arrived)idlePose(c.av,t,true);
+        stuckWatchdog(c,dt,!arrived,false);
         c.patience-=dt;
         if(c.patience<=0){
           S.pop=clamp(S.pop-1.2,0,100);
-          c.state="leave";c.way=leaveWay(c.pos);
+          setLeave(c);
           burst3(c.pos.clone().add(new THREE.Vector3(0,2.4,0)),0xff5c7a,8);
           saveShop();
         }
       }else if(c.state==="look"){
-        if(c.way.length){if(moveToward(c,c.way[0],dt,c.speed))c.way.shift()}
-        else{
+        if(followPath(c,dt,c.speed,.5)){
           idlePose(c.av,t,false);c.wait-=dt;
           if(c.wait<=0){
             S.pop=clamp(S.pop-.25,0,100);
-            c.state="leave";c.way=leaveWay(c.pos);
+            setLeave(c);
           }
         }
+        stuckWatchdog(c,dt,c.state==="look"&&c.wait>0&&
+          Math.hypot(c.pos.x-(c.goal?c.goal.x:0),c.pos.z-(c.goal?c.goal.z:0))>.6,false);
       }else if(c.state==="leave"){
-        if(c.way.length){if(moveToward(c,c.way[0],dt,c.speed*1.15))c.way.shift()}
-        else{scene.remove(c.av.g);customers.splice(i,1)}
+        c.leaveT=(c.leaveT||0)+dt;
+        var gone=followPath(c,dt,c.speed*1.15,.6);
+        stuckWatchdog(c,dt,!gone,false);
+        if(gone||c.leaveT>30){scene.remove(c.av.g);customers.splice(i,1)}
       }
     }
   }
   function moveAlong(ent,dt,speed,target,key){
-    if(ent.routeKey!==key){
+    if(ent.routeKey!==key||!ent.pathTarget||
+       Math.hypot(target.x-ent.pathTarget.x,target.z-ent.pathTarget.z)>.55){
       ent.routeKey=key;
-      ent.way=entranceWay(ent.pos,target,"staff");
+      setPath(ent,target,true);
     }
-    if(ent.way&&ent.way.length>1){
-      if(moveToward(ent,ent.way[0],dt,speed))ent.way.shift();
-      return false;
-    }
-    return moveToward(ent,target,dt,speed);
+    var arrived=followPath(ent,dt,speed,.45);
+    stuckWatchdog(ent,dt,!arrived,true);
+    return arrived;
   }
   /* ---------- 店員AI ---------- */
   function updateStaff(dt,t){
     staffs.forEach(function(st){
+      pruneStaffVisual(st);
       if(st.kind==="cashier"){
         var reg=registers()[0];
         if(reg){
           var dirs=[[0,1],[1,0],[0,-1],[-1,0]];
           var d=dirs[reg.rot%4];
           var behind=new THREE.Vector3(cellToWorld(reg.gx)-d[0]*1.7,0,cellToWorld(reg.gz)-d[1]*1.7);
-          if(moveToward(st,behind,dt,3.2))idlePose(st.av,t,false);
+          if(moveAlong(st,dt,3.2,behind,"cashier:"+behind.x.toFixed(1)+","+behind.z.toFixed(1))){
+            idlePose(st.av,t,false);
+          }
         }else idlePose(st.av,t,false);
         return;
       }
@@ -12592,7 +12826,7 @@ var SHOP=(function(){
         st.carryProd=true;
         if(moveAlong(st,dt,3.6,dest,"deliver:"+b.kind+":"+b.id+":"+dest.x.toFixed(1)+","+dest.z.toFixed(1))){
           if(act)act();
-          if(b.state==="staff"){scene.remove(b.mesh);boxes.splice(boxes.indexOf(b),1)}
+          if(b.state==="staff"){removeBoxMesh(b);boxes.splice(boxes.indexOf(b),1)}
           st.box=null;st.carryProd=false;st.state="idle";st.wait=.3;st.routeKey=null;
         }
       }
@@ -12602,7 +12836,7 @@ var SHOP=(function(){
       cashierT-=dt;
       if(cashierT<=0){
         cashierT=2.4;
-        var head=customers.filter(function(c){return c.state==="queue"})[0];
+        var head=queueHeadCust();
         if(head)checkout(head);
       }
     }
@@ -12651,6 +12885,7 @@ var SHOP=(function(){
   }
   /* ---------- 近づくだけで自動（Robloxタイクーン式） ---------- */
   function updateCarryUI(){
+    attachCarryVisual();
     var el=$("shopCarry");if(!el)return;
     el.innerHTML="";
     for(var i=0;i<carryCapacity();i++){
@@ -12699,7 +12934,7 @@ var SHOP=(function(){
       }
     }
     /* レジに立つと自動会計 */
-    var queueHead=customers.filter(function(c){return c.state==="queue"})[0];
+    var queueHead=queueHeadCust();
     var reg=nearestItem(["register"],3.5);
     if(reg&&queueHead&&checkoutT<=0){
       checkoutT=.85;
@@ -12714,7 +12949,7 @@ var SHOP=(function(){
       carry.slice().forEach(function(b){
         if(b.kind!=="ing")return;
         S.ingredients[b.id]=(S.ingredients[b.id]||0)+1;n++;
-        scene.remove(b.mesh);boxes.splice(boxes.indexOf(b),1);
+        removeBoxMesh(b);boxes.splice(boxes.indexOf(b),1);
         carry.splice(carry.indexOf(b),1);
       });
       attachCarryVisual();updateCarryUI();saveShop();
@@ -12744,7 +12979,7 @@ var SHOP=(function(){
       fly.position.set(p.x,3.1,p.z);fly.castShadow=true;scene.add(fly);
       flyers.push({m:fly,from:fly.position.clone(),
         to:new THREE.Vector3(cellToWorld(shelf.gx),1.7,cellToWorld(shelf.gz)),t:0});
-      scene.remove(prodBox.mesh);boxes.splice(boxes.indexOf(prodBox),1);
+      removeBoxMesh(prodBox);boxes.splice(boxes.indexOf(prodBox),1);
       carry.splice(carry.indexOf(prodBox),1);
       refreshStockVisual(shelf);attachCarryVisual();updateCarryUI();saveShop();
       sTone(880,.09,"triangle",.06,1320);
@@ -12793,7 +13028,7 @@ var SHOP=(function(){
     }
     var hasShelf=S.items.some(function(i){return i.type==="shelf"||i.type==="fridge"});
     var reg=registers()[0],bench=S.items.filter(function(i){return i.type==="bench"})[0];
-    var queueHead=customers.filter(function(c){return c.state==="queue"})[0];
+    var queueHead=queueHeadCust();
     var prodCarry=carry.filter(function(b){return b.kind==="prod"})[0];
     var ingCarry=carry.filter(function(b){return b.kind==="ing"})[0];
     var text,target=null;
@@ -13575,6 +13810,7 @@ var SHOP=(function(){
     }
     /* 自動アクション＋購入パッド＋インタラクト表示 */
     if(!buildMode&&!sheetsOpen())updateAuto(dt);
+    attachCarryVisual();
     updatePads(dt,t);
     actionNow=computeAction();
     var btn=$("shopActionBtn");
@@ -13629,6 +13865,11 @@ var SHOP=(function(){
     player.pos.set(0,0,storeEdge()-3.4);player.y=0;player.vy=0;player.face=Math.PI;
     player.av.g.position.copy(player.pos);player.av.g.rotation.y=Math.PI;
     camYaw=0;camPitch=.92;camDist=15;camDistCur=15;
+    validateCarry();attachCarryVisual();
+    customers.forEach(function(c){
+      c.path=null;c.pathTarget=null;c.goal=null;c.stuckT=0;c.repaths=0;
+      if(c.state==="toQueue"||c.state==="queue")c.state="toQueue";
+    });
     syncMoney();updateCarryUI();buildPads();autoHint();
     /* カメラをキャラの後ろにスナップ（入った瞬間から見やすい） */
     camFocus=player.pos.clone();
